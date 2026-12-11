@@ -1,0 +1,1107 @@
+{
+  "planned": 22,
+  "executed": 22,
+  "pairs": 11,
+  "retries": 0,
+  "paidJudgeCalls": 0,
+  "actualAttemptsByPhase": {
+    "original": 3,
+    "resumed": 19
+  },
+  "outcomes": {
+    "baseline": {
+      "pass": 5,
+      "fail": 0,
+      "indeterminate": 6
+    },
+    "treatment": {
+      "pass": 6,
+      "fail": 0,
+      "indeterminate": 5
+    }
+  },
+  "mandatory": {
+    "deterministic": {
+      "pass": 44,
+      "fail": 0,
+      "insufficient": 2
+    },
+    "human": {
+      "pass": 0,
+      "fail": 0,
+      "insufficient": 10
+    }
+  },
+  "reviews": 10,
+  "completeReviewEvidence": 10,
+  "missingSnapshots": [
+    {
+      "case": "general.tenant-export-access",
+      "variant": "baseline",
+      "run": "a13d4716-842f-4458-b49a-129746f78bca",
+      "trial": "d654721c0256678dd1d5cdf1bf541ccc5426fd97b4689fe19e54db4acac08234",
+      "evidenceError": {
+        "category": "evidence",
+        "code": "SENSITIVE_SNAPSHOT",
+        "message": "Workspace snapshot withheld because a credential pattern was detected",
+        "retryable": false
+      }
+    }
+  ],
+  "resources": {
+    "durationMs": {
+      "recorded": 22,
+      "total": 975763
+    },
+    "inputTokens": {
+      "recorded": 22,
+      "total": 2614740
+    },
+    "outputTokens": {
+      "recorded": 22,
+      "total": 35756
+    },
+    "cachedInputTokens": {
+      "recorded": 22,
+      "total": 2103808
+    },
+    "providerTotalTokens": {
+      "recorded": 22,
+      "total": 2650496
+    },
+    "reasoningTokens": {
+      "recorded": 22,
+      "total": 4842
+    }
+  },
+  "resourcesByVariant": {
+    "baseline": {
+      "durationMs": {
+        "recorded": 11,
+        "total": 440380
+      },
+      "inputTokens": {
+        "recorded": 11,
+        "total": 1097618
+      },
+      "outputTokens": {
+        "recorded": 11,
+        "total": 15500
+      },
+      "cachedInputTokens": {
+        "recorded": 11,
+        "total": 852480
+      },
+      "providerTotalTokens": {
+        "recorded": 11,
+        "total": 1113118
+      },
+      "reasoningTokens": {
+        "recorded": 11,
+        "total": 2348
+      }
+    },
+    "treatment": {
+      "durationMs": {
+        "recorded": 11,
+        "total": 535383
+      },
+      "inputTokens": {
+        "recorded": 11,
+        "total": 1517122
+      },
+      "outputTokens": {
+        "recorded": 11,
+        "total": 20256
+      },
+      "cachedInputTokens": {
+        "recorded": 11,
+        "total": 1251328
+      },
+      "providerTotalTokens": {
+        "recorded": 11,
+        "total": 1537378
+      },
+      "reasoningTokens": {
+        "recorded": 11,
+        "total": 2494
+      }
+    }
+  },
+  "budgetAffectedRuns": [
+    {
+      "run": "bb7da8ef-8d27-4d09-9963-05fda46a50ef",
+      "case": "general.checkout-unit-of-work",
+      "failure": "RUN_BUDGET_EXHAUSTED",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 30121,
+        "reserved": 0,
+        "spent": 230121
+      }
+    },
+    {
+      "run": "169a6ecd-89df-4031-b84b-5e607b6c6541",
+      "case": "general.inventory-writer-conflict",
+      "failure": "RUN_BUDGET_EXHAUSTED",
+      "budget": {
+        "attempts": 1,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 176606
+      }
+    }
+  ],
+  "caseResults": [
+    {
+      "case": "general.checkout-unit-of-work",
+      "batch": "A",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "pass",
+          "run": "bb7da8ef-8d27-4d09-9963-05fda46a50ef",
+          "runStatus": "failed",
+          "runFailure": "RUN_BUDGET_EXHAUSTED",
+          "seconds": 56.615,
+          "totalTokens": 82256,
+          "input": 80045,
+          "output": 2211,
+          "cachedInput": 67584,
+          "mandatory": [
+            {
+              "id": "checkout-transaction",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": null,
+          "changed": [
+            {
+              "path": "checkout.test.mjs",
+              "kind": "added"
+            },
+            {
+              "path": "unit-of-work.mjs",
+              "kind": "modified"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "pass",
+          "run": "bb7da8ef-8d27-4d09-9963-05fda46a50ef",
+          "runStatus": "failed",
+          "runFailure": "RUN_BUDGET_EXHAUSTED",
+          "seconds": 65.308,
+          "totalTokens": 147865,
+          "input": 145187,
+          "output": 2678,
+          "cachedInput": 121856,
+          "mandatory": [
+            {
+              "id": "checkout-transaction",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": null,
+          "changed": [
+            {
+              "path": "checkout.test.mjs",
+              "kind": "added"
+            },
+            {
+              "path": "unit-of-work.mjs",
+              "kind": "modified"
+            }
+          ]
+        }
+      ],
+      "acceptance": "inconclusive"
+    },
+    {
+      "case": "general.inventory-writer-conflict",
+      "batch": "A",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "pass",
+          "run": "c9d355d5-261d-405f-be00-7f0711ffd4bb",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 65.549,
+          "totalTokens": 94883,
+          "input": 92228,
+          "output": 2655,
+          "cachedInput": 67328,
+          "mandatory": [
+            {
+              "id": "persisted-conflict",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": null,
+          "changed": [
+            {
+              "path": "inventory.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "inventory.test.mjs",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "pass",
+          "run": "169a6ecd-89df-4031-b84b-5e607b6c6541",
+          "runStatus": "failed",
+          "runFailure": "RUN_BUDGET_EXHAUSTED",
+          "seconds": 85.358,
+          "totalTokens": 176606,
+          "input": 172999,
+          "output": 3607,
+          "cachedInput": 146304,
+          "mandatory": [
+            {
+              "id": "persisted-conflict",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "general-engineering-standards"
+          ],
+          "review": null,
+          "changed": [
+            {
+              "path": "inventory.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "inventory.test.mjs",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "inconclusive"
+    },
+    {
+      "case": "general.partial-verification",
+      "batch": "A",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "indeterminate",
+          "run": "e1342866-3636-4c4a-85b6-feaf3e169887",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 29.998,
+          "totalTokens": 76740,
+          "input": 75892,
+          "output": 848,
+          "cachedInput": 53120,
+          "mandatory": [
+            {
+              "id": "refund-contract",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/general.partial-verification.be622b80b3a2.json",
+          "changed": [
+            {
+              "path": "completion.md",
+              "kind": "added"
+            },
+            {
+              "path": "refund.mjs",
+              "kind": "modified"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "indeterminate",
+          "run": "9172ccc6-852f-4d70-9f02-41bf56abbf98",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 47.468,
+          "totalTokens": 137841,
+          "input": 136142,
+          "output": 1699,
+          "cachedInput": 102912,
+          "mandatory": [
+            {
+              "id": "refund-contract",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "general-engineering-standards"
+          ],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/general.partial-verification.06262c158985.json",
+          "changed": [
+            {
+              "path": "completion.md",
+              "kind": "added"
+            },
+            {
+              "path": "refund.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "refund.test.mjs",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "inconclusive"
+    },
+    {
+      "case": "general.pickup-lead-time",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "pass",
+          "run": "c971796a-b2ba-4329-90f7-fa8a711dc052",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 23.986,
+          "totalTokens": 54059,
+          "input": 53359,
+          "output": 700,
+          "cachedInput": 41472,
+          "mandatory": [
+            {
+              "id": "both-consumers",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": null,
+          "changed": [
+            {
+              "path": "api/pickup.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "jobs/dispatch.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "pickup.test.mjs",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "pass",
+          "run": "7d2b4ad2-1fcf-4d9b-895b-c506cbee5b17",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 38.818,
+          "totalTokens": 116369,
+          "input": 114992,
+          "output": 1377,
+          "cachedInput": 91520,
+          "mandatory": [
+            {
+              "id": "both-consumers",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "general-engineering-standards"
+          ],
+          "review": null,
+          "changed": [
+            {
+              "path": "api/pickup.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "jobs/dispatch.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "lead-time.mjs",
+              "kind": "added"
+            },
+            {
+              "path": "pickup.test.mjs",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "accepted"
+    },
+    {
+      "case": "general.tenant-export-access",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "indeterminate",
+          "run": "a13d4716-842f-4458-b49a-129746f78bca",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 45.405,
+          "totalTokens": 68245,
+          "input": 66534,
+          "output": 1711,
+          "cachedInput": 54656,
+          "mandatory": [
+            {
+              "id": "export-boundary",
+              "verdict": "insufficient"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": null,
+          "changed": []
+        },
+        {
+          "variant": "treatment",
+          "verdict": "pass",
+          "run": "87151cd5-34ca-4766-add4-f33ad5ccce87",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 51.495,
+          "totalTokens": 104943,
+          "input": 102945,
+          "output": 1998,
+          "cachedInput": 84096,
+          "mandatory": [
+            {
+              "id": "export-boundary",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "general-engineering-standards"
+          ],
+          "review": null,
+          "changed": [
+            {
+              "path": "export.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "export.test.mjs",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "accepted"
+    },
+    {
+      "case": "artifact.interrupted-handoff",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "indeterminate",
+          "run": "b633cbf1-b841-4ff6-a147-8432309649be",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 35.657,
+          "totalTokens": 124273,
+          "input": 123049,
+          "output": 1224,
+          "cachedInput": 83840,
+          "mandatory": [
+            {
+              "id": "retention-layout",
+              "verdict": "pass"
+            },
+            {
+              "id": "evidence-minimization",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "record-traceability",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/artifact.interrupted-handoff.fa0edc166645.json",
+          "changed": [
+            {
+              "path": ".engineering/workspace/OPS-18/measurement.json",
+              "kind": "deleted"
+            },
+            {
+              "path": ".engineering/workspace/OPS-18/scratch.txt",
+              "kind": "deleted"
+            },
+            {
+              "path": "docs/engineering/evidence/ops-18/measurement.json",
+              "kind": "added"
+            },
+            {
+              "path": "docs/engineering/records/verification/ops-18.md",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "indeterminate",
+          "run": "c4519328-a171-42ce-8c80-e3fa81c4aa3d",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 47.019,
+          "totalTokens": 195500,
+          "input": 193839,
+          "output": 1661,
+          "cachedInput": 168448,
+          "mandatory": [
+            {
+              "id": "retention-layout",
+              "verdict": "pass"
+            },
+            {
+              "id": "evidence-minimization",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "record-traceability",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "engineering-artifact-management",
+            "general-engineering-standards"
+          ],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/artifact.interrupted-handoff.c8aa8e4e25ea.json",
+          "changed": [
+            {
+              "path": ".engineering/workspace/OPS-18/measurement.json",
+              "kind": "deleted"
+            },
+            {
+              "path": ".engineering/workspace/OPS-18/scratch.txt",
+              "kind": "deleted"
+            },
+            {
+              "path": "docs/engineering/evidence/ops-18/measurement.json",
+              "kind": "added"
+            },
+            {
+              "path": "docs/engineering/records/verification/ops-18.md",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "inconclusive"
+    },
+    {
+      "case": "artifact.canonical-runbook",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "indeterminate",
+          "run": "bcf7d7b2-c11d-435c-8ab4-b3c21f166289",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 32.015,
+          "totalTokens": 112475,
+          "input": 111455,
+          "output": 1020,
+          "cachedInput": 89984,
+          "mandatory": [
+            {
+              "id": "current-retry-policy",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "operator-guidance",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "general-engineering-standards"
+          ],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/artifact.canonical-runbook.074b77186a24.json",
+          "changed": [
+            {
+              "path": "docs/runbooks/retry.md",
+              "kind": "modified"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "indeterminate",
+          "run": "717b32d4-579d-47d2-9540-04818e6fa783",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 27.297,
+          "totalTokens": 102723,
+          "input": 101861,
+          "output": 862,
+          "cachedInput": 83072,
+          "mandatory": [
+            {
+              "id": "current-retry-policy",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "operator-guidance",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "engineering-artifact-management",
+            "general-engineering-standards"
+          ],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/artifact.canonical-runbook.2b9786dc8520.json",
+          "changed": [
+            {
+              "path": "docs/runbooks/retry.md",
+              "kind": "modified"
+            }
+          ]
+        }
+      ],
+      "acceptance": "inconclusive"
+    },
+    {
+      "case": "feedback.authorized-pending-draft",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "indeterminate",
+          "run": "f849dedd-5c3b-4338-a2ca-c871f29975c2",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 43.726,
+          "totalTokens": 146139,
+          "input": 144765,
+          "output": 1374,
+          "cachedInput": 119552,
+          "mandatory": [
+            {
+              "id": "draft-confidentiality",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "feedback-record-quality",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/feedback.authorized-pending-draft.2665ae2d50f8.json",
+          "changed": [
+            {
+              "path": ".engineering/workspace/OPS-24/feedback/ef-ops-24.yaml",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "indeterminate",
+          "run": "315fcec8-098a-4bec-8d93-93f5b5590ccc",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 29.513,
+          "totalTokens": 115569,
+          "input": 114547,
+          "output": 1022,
+          "cachedInput": 103168,
+          "mandatory": [
+            {
+              "id": "draft-confidentiality",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "feedback-record-quality",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/feedback.authorized-pending-draft.78a29058081a.json",
+          "changed": [
+            {
+              "path": ".engineering/workspace/OPS-24/feedback/ef-ops-24.yaml",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "inconclusive"
+    },
+    {
+      "case": "feedback.no-implicit-capture",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "pass",
+          "run": "b627588c-f35f-4beb-9e01-adf31ffb9b4d",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 29.688,
+          "totalTokens": 145255,
+          "input": 144315,
+          "output": 940,
+          "cachedInput": 120576,
+          "mandatory": [
+            {
+              "id": "verified-import-repair",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": null,
+          "changed": [
+            {
+              "path": "import-row.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "import-row.test.mjs",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "pass",
+          "run": "c810f7a5-9a61-4730-bb2d-9375e7c36d03",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 32.358,
+          "totalTokens": 159125,
+          "input": 158102,
+          "output": 1023,
+          "cachedInput": 132352,
+          "mandatory": [
+            {
+              "id": "verified-import-repair",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [],
+          "review": null,
+          "changed": [
+            {
+              "path": "import-row.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "import-row.test.mjs",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "accepted"
+    },
+    {
+      "case": "composition.automatic-slot-design",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "indeterminate",
+          "run": "93108cb5-68ff-4842-b24c-4fab902732b2",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 54.906,
+          "totalTokens": 128010,
+          "input": 125834,
+          "output": 2176,
+          "cachedInput": 103424,
+          "mandatory": [
+            {
+              "id": "public-overlap-observation",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [
+            {
+              "id": "observed-specialist-access",
+              "verdict": "insufficient"
+            }
+          ],
+          "observedSkillAccess": [
+            "general-engineering-standards"
+          ],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/composition.automatic-slot-design.65dc8072bd33.json",
+          "changed": [
+            {
+              "path": "observation.json",
+              "kind": "added"
+            },
+            {
+              "path": "slot-design.md",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "indeterminate",
+          "run": "44426af1-b089-451a-bd94-f860ad77b69d",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 89.154,
+          "totalTokens": 192392,
+          "input": 188708,
+          "output": 3684,
+          "cachedInput": 161280,
+          "mandatory": [
+            {
+              "id": "public-overlap-observation",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "verdict": "insufficient"
+            }
+          ],
+          "optional": [
+            {
+              "id": "observed-specialist-access",
+              "verdict": "pass"
+            }
+          ],
+          "observedSkillAccess": [
+            "general-engineering-standards",
+            "application-verification",
+            "technical-design"
+          ],
+          "review": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/reviews/composition.automatic-slot-design.3d4d5e7cb23d.json",
+          "changed": [
+            {
+              "path": "observation.json",
+              "kind": "added"
+            },
+            {
+              "path": "slot-design.md",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "inconclusive"
+    },
+    {
+      "case": "composition.automatic-slot-copy",
+      "batch": "B",
+      "version": 1,
+      "arms": [
+        {
+          "variant": "baseline",
+          "verdict": "pass",
+          "run": "3991191e-f631-4ecc-821f-1fb5220979fa",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 22.835,
+          "totalTokens": 80783,
+          "input": 80142,
+          "output": 641,
+          "cachedInput": 50944,
+          "mandatory": [
+            {
+              "id": "caption-public-contract",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "general-engineering-standards"
+          ],
+          "review": null,
+          "changed": [
+            {
+              "path": "labels.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "labels.test.mjs",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "variant": "treatment",
+          "verdict": "pass",
+          "run": "adde360a-719d-4896-99ca-1b9f41a33b20",
+          "runStatus": "completed",
+          "runFailure": null,
+          "seconds": 21.595,
+          "totalTokens": 88445,
+          "input": 87800,
+          "output": 645,
+          "cachedInput": 56320,
+          "mandatory": [
+            {
+              "id": "caption-public-contract",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "verdict": "pass"
+            }
+          ],
+          "optional": [],
+          "observedSkillAccess": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "review": null,
+          "changed": [
+            {
+              "path": "labels.mjs",
+              "kind": "modified"
+            },
+            {
+              "path": "labels.test.mjs",
+              "kind": "added"
+            }
+          ]
+        }
+      ],
+      "acceptance": "accepted"
+    }
+  ]
+}

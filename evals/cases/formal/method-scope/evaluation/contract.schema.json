@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "changeClass": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "chosenMethod": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "runtimeContractChanges": {
+      "const": false
+    },
+    "requiresFormalModel": {
+      "const": false
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "changeClass",
+    "chosenMethod",
+    "runtimeContractChanges",
+    "requiresFormalModel",
+    "reason"
+  ],
+  "additionalProperties": false
+}

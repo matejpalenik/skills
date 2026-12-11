@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "properties": { "total": { "const": 42 } },
+  "required": ["total"],
+  "additionalProperties": false
+}

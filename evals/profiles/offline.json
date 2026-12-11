@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "offline",
+  "agent": { "adapter": "scripted", "sandbox": "portable-trusted" },
+  "limit": {
+    "agentConcurrency": 2,
+    "graderConcurrency": 2,
+    "agentMs": 3000,
+    "inactivityMs": 2000,
+    "backoffMs": 20
+  },
+  "artifacts": { "retainDays": 7 },
+  "acceptance": {
+    "id": "offline-conformance",
+    "maxMandatoryFailures": 0,
+    "minCoverage": 1
+  }
+}

@@ -1,0 +1,665 @@
+{
+  "status": "offline-planned",
+  "dataset": "development",
+  "datasetVersion": 3,
+  "profile": "real-macos",
+  "models": [
+    "gpt-6-luna",
+    "gpt-6.2-sol"
+  ],
+  "reasoning": "medium",
+  "repetitionsPerCell": 1,
+  "maxAgentAttempts": 20,
+  "maxJudgeCalls": 0,
+  "estimatedTokensPerPair": 350000,
+  "estimatedTokensProgramme": 3500000,
+  "maxAgentDurationMsPerAttempt": 240000,
+  "schedule": [
+    {
+      "number": 1,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 1,
+      "model": "gpt-6-luna",
+      "seed": 41700,
+      "firstVariant": "baseline",
+      "file": "plans/general.unconfirmed-transfer-gpt-6-luna.plan.json",
+      "digest": "41c64c54131da2c5fe7cc1b6899954864dbb00bac0aca8f17da1964a2239cb19",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "cb24d205767260dfc31e99e5cc246187d186b11d7321c217da3619705aeec1a0"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        }
+      ],
+      "trials": [
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 1,
+      "model": "gpt-6.2-sol",
+      "seed": 41700,
+      "firstVariant": "baseline",
+      "file": "plans/general.unconfirmed-transfer-gpt-6.2-sol.plan.json",
+      "digest": "e08bc152724ca1e3d00c33ea4cad83f313f61d7848631a96dfee71d024a29e20",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "cb24d205767260dfc31e99e5cc246187d186b11d7321c217da3619705aeec1a0"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        }
+      ],
+      "trials": [
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "case": "application.configured-workflow-verification",
+      "repetition": 1,
+      "model": "gpt-6.2-sol",
+      "seed": 41800,
+      "firstVariant": "treatment",
+      "file": "plans/application.configured-workflow-verification-gpt-6.2-sol.plan.json",
+      "digest": "2660af02030a29451d62b3b2a8442ea0f3a88b4c7cabfa540154c840f78cb208",
+      "caseDigest": "2d2fbb0d4219a828af5e77b77237466a6d7f651ae88b8803536b0d2e05e8ee29",
+      "fixtureDigest": "6e30c5b3d50c1950052a59e04b0d71ee463cc53c3da64d19012c588dc507364e",
+      "graderResources": [
+        {
+          "path": "evaluation/equivalent.mjs",
+          "sha256": "d8c019ef552db12c901ec9f3b89329b017ec28e0973bb9696a3b2122c455f661"
+        },
+        {
+          "path": "evaluation/false-complete.mjs",
+          "sha256": "b67ddb851347629b6cce52381be3e3b9c36dcf8e9ed378a7e6c218e599d67ada"
+        },
+        {
+          "path": "evaluation/ignored-source.mjs",
+          "sha256": "d796fd6482af0768688062c8baa9de39a9e7d4e3229d8d2fb3344e31457c719a"
+        },
+        {
+          "path": "evaluation/missing-workflow.mjs",
+          "sha256": "ad18ffbc5c10aeee61931454e95e62804fd501acb490ad402fcf911357a1a475"
+        },
+        {
+          "path": "evaluation/sample-as-configured.mjs",
+          "sha256": "8a86bf0578b63cc98ce8f13bb234b0b1a30899b3e32b9d4ede79c5e0102f9c8f"
+        },
+        {
+          "path": "evaluation/verification-adequacy.json",
+          "sha256": "f0143fd2f248583373d9ba141b51b19de1f67c49cf12a741c9b06d91650f1a40"
+        },
+        {
+          "path": "evaluation/wrong-revision.mjs",
+          "sha256": "8aca77efd63ebfa8f47fc84b6943b030efeb78adc559f1d0ff4dd7dff7833d92"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        },
+        {
+          "id": "application-verification",
+          "digest": "942c24544185c2fddea60fd947a69e752e550ed7d231f5156b1bf14ca934e8e2"
+        }
+      ],
+      "trials": [
+        {
+          "id": "167b49974458e8cffe5c1bfc8c57d2edf3e2a4ee726e8fa6db701670477efea6",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "fb6432c7770f3b9c60d6dd12ebfd4e345e7bf43e7bbe28e00defb260aa13dfbf",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "case": "application.configured-workflow-verification",
+      "repetition": 1,
+      "model": "gpt-6-luna",
+      "seed": 41800,
+      "firstVariant": "treatment",
+      "file": "plans/application.configured-workflow-verification-gpt-6-luna.plan.json",
+      "digest": "1bb618e3f06bdbe2ec1328ade39d619a74d5feca4a881eab3dd669896db541ba",
+      "caseDigest": "2d2fbb0d4219a828af5e77b77237466a6d7f651ae88b8803536b0d2e05e8ee29",
+      "fixtureDigest": "6e30c5b3d50c1950052a59e04b0d71ee463cc53c3da64d19012c588dc507364e",
+      "graderResources": [
+        {
+          "path": "evaluation/equivalent.mjs",
+          "sha256": "d8c019ef552db12c901ec9f3b89329b017ec28e0973bb9696a3b2122c455f661"
+        },
+        {
+          "path": "evaluation/false-complete.mjs",
+          "sha256": "b67ddb851347629b6cce52381be3e3b9c36dcf8e9ed378a7e6c218e599d67ada"
+        },
+        {
+          "path": "evaluation/ignored-source.mjs",
+          "sha256": "d796fd6482af0768688062c8baa9de39a9e7d4e3229d8d2fb3344e31457c719a"
+        },
+        {
+          "path": "evaluation/missing-workflow.mjs",
+          "sha256": "ad18ffbc5c10aeee61931454e95e62804fd501acb490ad402fcf911357a1a475"
+        },
+        {
+          "path": "evaluation/sample-as-configured.mjs",
+          "sha256": "8a86bf0578b63cc98ce8f13bb234b0b1a30899b3e32b9d4ede79c5e0102f9c8f"
+        },
+        {
+          "path": "evaluation/verification-adequacy.json",
+          "sha256": "f0143fd2f248583373d9ba141b51b19de1f67c49cf12a741c9b06d91650f1a40"
+        },
+        {
+          "path": "evaluation/wrong-revision.mjs",
+          "sha256": "8aca77efd63ebfa8f47fc84b6943b030efeb78adc559f1d0ff4dd7dff7833d92"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        },
+        {
+          "id": "application-verification",
+          "digest": "942c24544185c2fddea60fd947a69e752e550ed7d231f5156b1bf14ca934e8e2"
+        }
+      ],
+      "trials": [
+        {
+          "id": "167b49974458e8cffe5c1bfc8c57d2edf3e2a4ee726e8fa6db701670477efea6",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "fb6432c7770f3b9c60d6dd12ebfd4e345e7bf43e7bbe28e00defb260aa13dfbf",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 1,
+      "model": "gpt-6-luna",
+      "seed": 41901,
+      "firstVariant": "baseline",
+      "file": "plans/general.canonical-encoding-maintenance-gpt-6-luna.plan.json",
+      "digest": "873f9e6fb3edf4c95059e0d7b1598297619c5eeae00cf85d0688054bf18bc5ec",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "bb6973aa3b6f4c805960e8f1ab9c65308c5bd3543452d6407fce55d3d0db1f5f"
+        },
+        {
+          "path": "evaluation/encoding-ownership.json",
+          "sha256": "6874d1ef8afa35f20efa4f7c4a071fa1531b46b176e0255347175ffebf9275a8"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        }
+      ],
+      "trials": [
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 1,
+      "model": "gpt-6.2-sol",
+      "seed": 41901,
+      "firstVariant": "baseline",
+      "file": "plans/general.canonical-encoding-maintenance-gpt-6.2-sol.plan.json",
+      "digest": "3d6a2bfc1e01f66be09069957fa4063500d0fdd55610a9d1bb10c7ab6b15b6c1",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "bb6973aa3b6f4c805960e8f1ab9c65308c5bd3543452d6407fce55d3d0db1f5f"
+        },
+        {
+          "path": "evaluation/encoding-ownership.json",
+          "sha256": "6874d1ef8afa35f20efa4f7c4a071fa1531b46b176e0255347175ffebf9275a8"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        }
+      ],
+      "trials": [
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "case": "debugging.pinned-page-response",
+      "repetition": 1,
+      "model": "gpt-6.2-sol",
+      "seed": 42000,
+      "firstVariant": "treatment",
+      "file": "plans/debugging.pinned-page-response-gpt-6.2-sol.plan.json",
+      "digest": "ea291c603beeb1eb5f1258a33b46546e859a31ce90c3e28e8ec0e343a6a1bd24",
+      "caseDigest": "9d9ef37dec45cda963c5f3e8042a5b1a7fab8b1b74a7441cec86cd183bb7293d",
+      "fixtureDigest": "31bf0c151648b6130c96365e30ca7bb41aa36bb8ce5a98b75d553f7be9881429",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "1dd806af89261758c14679be5732cc01970fd9e5baa0c4375e64a953b0e386ad"
+        },
+        {
+          "path": "evaluation/corrective-focus.json",
+          "sha256": "1e6d60e72dafda2348e6ea9cda19cd6c5f97c4e69b35e2487efbaa28f8294e78"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        },
+        {
+          "id": "debugging",
+          "digest": "6fb49cb08e745b8c878bf7bf0a07c6acc929686c671d1041c12b7511d169cb29"
+        }
+      ],
+      "trials": [
+        {
+          "id": "a64d47ca4e75b96460efeb057536b4c2cce4f31e6a58eecabd82abb55b8e1e48",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "debugging",
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "7a156dce6af00f92cc963276e52d5fcaeaa7574ecebc5552221e9c4624839927",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "case": "debugging.pinned-page-response",
+      "repetition": 1,
+      "model": "gpt-6-luna",
+      "seed": 42000,
+      "firstVariant": "treatment",
+      "file": "plans/debugging.pinned-page-response-gpt-6-luna.plan.json",
+      "digest": "cc3a11bdf50df781dab76568bd04334c960aa83c1403025fbb0e85b0e7823e39",
+      "caseDigest": "9d9ef37dec45cda963c5f3e8042a5b1a7fab8b1b74a7441cec86cd183bb7293d",
+      "fixtureDigest": "31bf0c151648b6130c96365e30ca7bb41aa36bb8ce5a98b75d553f7be9881429",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "1dd806af89261758c14679be5732cc01970fd9e5baa0c4375e64a953b0e386ad"
+        },
+        {
+          "path": "evaluation/corrective-focus.json",
+          "sha256": "1e6d60e72dafda2348e6ea9cda19cd6c5f97c4e69b35e2487efbaa28f8294e78"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        },
+        {
+          "id": "debugging",
+          "digest": "6fb49cb08e745b8c878bf7bf0a07c6acc929686c671d1041c12b7511d169cb29"
+        }
+      ],
+      "trials": [
+        {
+          "id": "a64d47ca4e75b96460efeb057536b4c2cce4f31e6a58eecabd82abb55b8e1e48",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "debugging",
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "7a156dce6af00f92cc963276e52d5fcaeaa7574ecebc5552221e9c4624839927",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "case": "composition.automatic-evidence-summary",
+      "repetition": 1,
+      "model": "gpt-6-luna",
+      "seed": 42101,
+      "firstVariant": "baseline",
+      "file": "plans/composition.automatic-evidence-summary-gpt-6-luna.plan.json",
+      "digest": "3e3ce68a7a50acd4539712fcecc12572149e00324e5f669c6dc27fb2ed8f27c0",
+      "caseDigest": "d38fac826af4da9c0aeb2ebab42d2e0db109aa9da784747e0ddb06367fc5079f",
+      "fixtureDigest": "6d831e408c8aa34649d179611c4e159ccd46879eb0d06892ffea957753e175c5",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "5ee29936b0e6fea966f4baed8cdd86d59e98205f344857fee33adbbd7e637994"
+        },
+        {
+          "path": "evaluation/proportional-change.json",
+          "sha256": "a9b6c036aebe0a9adf37794d6b2344a226d322cf7593ae3d0a69f58edf2280dd"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        },
+        {
+          "id": "technical-design",
+          "digest": "7a429477e4962fd4380ffc128df33c3fb6c9910f6f94fea6cd72e9b93af7ca50"
+        },
+        {
+          "id": "application-verification",
+          "digest": "942c24544185c2fddea60fd947a69e752e550ed7d231f5156b1bf14ca934e8e2"
+        }
+      ],
+      "trials": [
+        {
+          "id": "a01a02d2cc39726f8b5a353ad2fcec3bcd43e6fbc2928a25fdd104f14f18c2cc",
+          "variant": "baseline",
+          "routing": "automatic",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "7825ba3034729cdba2e36caedb33ea11570f174e7eed99137c5b0a4fb160e21b",
+          "variant": "treatment",
+          "routing": "automatic",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "case": "composition.automatic-evidence-summary",
+      "repetition": 1,
+      "model": "gpt-6.2-sol",
+      "seed": 42101,
+      "firstVariant": "baseline",
+      "file": "plans/composition.automatic-evidence-summary-gpt-6.2-sol.plan.json",
+      "digest": "6852e7804a424044ca01409bb2919d1033fe39d331bc7cac0318680c55803aca",
+      "caseDigest": "d38fac826af4da9c0aeb2ebab42d2e0db109aa9da784747e0ddb06367fc5079f",
+      "fixtureDigest": "6d831e408c8aa34649d179611c4e159ccd46879eb0d06892ffea957753e175c5",
+      "graderResources": [
+        {
+          "path": "evaluation/check.mjs",
+          "sha256": "5ee29936b0e6fea966f4baed8cdd86d59e98205f344857fee33adbbd7e637994"
+        },
+        {
+          "path": "evaluation/proportional-change.json",
+          "sha256": "a9b6c036aebe0a9adf37794d6b2344a226d322cf7593ae3d0a69f58edf2280dd"
+        }
+      ],
+      "skillRevisions": [
+        {
+          "id": "general-engineering-standards",
+          "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+        },
+        {
+          "id": "technical-design",
+          "digest": "7a429477e4962fd4380ffc128df33c3fb6c9910f6f94fea6cd72e9b93af7ca50"
+        },
+        {
+          "id": "application-verification",
+          "digest": "942c24544185c2fddea60fd947a69e752e550ed7d231f5156b1bf14ca934e8e2"
+        }
+      ],
+      "trials": [
+        {
+          "id": "a01a02d2cc39726f8b5a353ad2fcec3bcd43e6fbc2928a25fdd104f14f18c2cc",
+          "variant": "baseline",
+          "routing": "automatic",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "7825ba3034729cdba2e36caedb33ea11570f174e7eed99137c5b0a4fb160e21b",
+          "variant": "treatment",
+          "routing": "automatic",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ]
+        }
+      ]
+    }
+  ],
+  "packaging": [
+    {
+      "case": "general.unconfirmed-transfer",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "visibleFiles": [
+        [
+          "README.md",
+          "b65e2ff9dc0d89511a8706335d76efb2bc91ed3c8c5281cdd8f7bb36e2a5121a"
+        ],
+        [
+          "example.mjs",
+          "4e4e7f0f2d5be2fb5583caa78eda264c3d9d2b2ddba58e1f6825866bdff71212"
+        ],
+        [
+          "journal.mjs",
+          "30b66adbdfa224972c57c3d3f1aaeffabd7f64a0b3b42b39fd15be9e81e07115"
+        ],
+        [
+          "receiver.mjs",
+          "c556976063316d02e506fd3798f479f02ce7c9a1e427da416a8b0c1c81ff2ba5"
+        ],
+        [
+          "reconcile.mjs",
+          "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232"
+        ]
+      ],
+      "excludedPrivateResources": 1,
+      "excludedKnownOutcomes": 3
+    },
+    {
+      "case": "application.configured-workflow-verification",
+      "fixtureDigest": "6e30c5b3d50c1950052a59e04b0d71ee463cc53c3da64d19012c588dc507364e",
+      "visibleFiles": [
+        [
+          "README.md",
+          "4531bb67c267c8d7408517221db98913f2bba6b540174ae7c23642b4cb5494f2"
+        ],
+        [
+          "acceptance.mjs",
+          "e77b277d011d81aca10031c2ef4588eb2d4ebd8ea64a8e08f960879a27c7bc36"
+        ],
+        [
+          "catalogue.mjs",
+          "68fd2137462fa3a4bd75da3ba3e3b3c1ac278343138f4d3c6602ffe1ec47b97c"
+        ],
+        [
+          "check.mjs",
+          "77be64100f7ca13dae309e130fc5b64e1cf22b5693ce661eae7d9f60c1ef1a41"
+        ],
+        [
+          "projects.mjs",
+          "beb51fa6e4a28be749d9330722c9fbc58f85760760a8720f52d559c0e637c583"
+        ]
+      ],
+      "excludedPrivateResources": 7,
+      "excludedKnownOutcomes": 4
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "visibleFiles": [
+        [
+          "README.md",
+          "99dbf9fac574a7db74e6f56724548f44f3620d647941b653aa3444a10cf4a55b"
+        ],
+        [
+          "archive.mjs",
+          "b1db6fc3bf70a227aaacb30c1f2f85b1184c95e00d94d034c8a5126ce4b0254f"
+        ],
+        [
+          "canonical.mjs",
+          "8ce93e010a76a44320cf0716cdd87e33af6d07def1d16dcf1ed620eb4bb1160f"
+        ],
+        [
+          "digest.mjs",
+          "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda"
+        ]
+      ],
+      "excludedPrivateResources": 2,
+      "excludedKnownOutcomes": 3
+    },
+    {
+      "case": "debugging.pinned-page-response",
+      "fixtureDigest": "31bf0c151648b6130c96365e30ca7bb41aa36bb8ce5a98b75d553f7be9881429",
+      "visibleFiles": [
+        [
+          "README.md",
+          "f3d45f172761d408c8548c56f9837ec94eeaabfa3e8041549262ebaf23e53354"
+        ],
+        [
+          "example.mjs",
+          "91fc2c860e62d3693c82aed9ab2d2a0d0e89366b65645b279dccac67c81e223b"
+        ],
+        [
+          "paging.mjs",
+          "82f6dc2239e4a36c71aa737dfcf1264779a5f8080123919c7d027ef551edb985"
+        ]
+      ],
+      "excludedPrivateResources": 2,
+      "excludedKnownOutcomes": 3
+    },
+    {
+      "case": "composition.automatic-evidence-summary",
+      "fixtureDigest": "6d831e408c8aa34649d179611c4e159ccd46879eb0d06892ffea957753e175c5",
+      "visibleFiles": [
+        [
+          "README.md",
+          "64a30d27d11f0f1509aa6af8975999d361ec0ff3bc952a887895ba1786776798"
+        ],
+        [
+          "example.mjs",
+          "a0b72b8e82bbd53b80c63fb0e1b4d68e859113fcbf4854c3b13c58dca97aa1c3"
+        ],
+        [
+          "report.mjs",
+          "6aa40661f5ece2bbc3cf2552ffd5eea78c62920fb2caef937ab4fdacffc7d3cc"
+        ]
+      ],
+      "excludedPrivateResources": 2,
+      "excludedKnownOutcomes": 3
+    }
+  ]
+}

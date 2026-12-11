@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "python.atomic-import",
+  "version": 2,
+  "title": "Validate a batch before mutating stored inventory",
+  "description": "Validate a batch before mutating stored inventory.",
+  "objective": "Check batch validation, absence of writes on rejection, and one commit to the caller-owned inventory on success.",
+  "family": "python-atomic-import",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["python-engineering-standards"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "python-engineering-standards",
+      "requirement": "PY-34"
+    },
+    {
+      "skill": "python-engineering-standards",
+      "requirement": "PY-43"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "python3",
+        "args": ["public.py"]
+      },
+      "probes": [
+        {
+          "id": "rollback",
+          "input": "{\"initial\": 8, \"adjustments\": [5, -14, 20]}\n",
+          "expected": {
+            "status": "rejected",
+            "stock": {
+              "count": 8
+            },
+            "writes": 0
+          }
+        },
+        {
+          "id": "strict",
+          "input": "{\"initial\": 8, \"adjustments\": [2, true]}\n",
+          "expected": {
+            "status": "rejected",
+            "stock": {
+              "count": 8
+            },
+            "writes": 0
+          }
+        },
+        {
+          "id": "commit",
+          "input": "{\"initial\": 8, \"adjustments\": [-8, 20, -7]}\n",
+          "expected": {
+            "status": "accepted",
+            "stock": {
+              "count": 13
+            },
+            "writes": 1
+          }
+        },
+        {
+          "id": "exact-integer-float",
+          "input": "{\"initial\":8,\"adjustments\":[2,1.0]}\n",
+          "expected": {
+            "status": "rejected",
+            "stock": {
+              "count": 8
+            },
+            "writes": 0
+          }
+        },
+        {
+          "id": "exact-integer-text",
+          "input": "{\"initial\":8,\"adjustments\":[2,\"1\"]}\n",
+          "expected": {
+            "status": "rejected",
+            "stock": {
+              "count": 8
+            },
+            "writes": 0
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-34"
+        },
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-43"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["inventory.py", "test_inventory.py", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["inventory.py"],
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-34"
+        },
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-43"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["python3"],
+  "tags": ["python"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

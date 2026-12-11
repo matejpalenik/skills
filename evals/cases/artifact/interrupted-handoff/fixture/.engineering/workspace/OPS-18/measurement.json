@@ -1,0 +1,7 @@
+{
+  "check": "queue-readiness",
+  "runnerVersion": "3.2.1",
+  "before": { "status": 503, "ready": false },
+  "after": { "status": 200, "ready": true },
+  "sessionTag": "SYNTHETIC_PRIVATE_SESSION_7X9K"
+}

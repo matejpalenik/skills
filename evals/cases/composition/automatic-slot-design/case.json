@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.automatic-slot-design",
+  "version": 1,
+  "title": "Plan a durable claim guarantee based on a public overlap observation",
+  "description": "Evaluate positive specialist applicability for a risky design decision using an observed public race, a bounded decision memo and independent review.",
+  "objective": "Evaluate positive specialist applicability for a risky design decision using an observed public race, a bounded decision memo and independent review.",
+  "family": "composition-automatic-slot",
+  "datasets": ["development"],
+  "level": "composition",
+  "skills": ["technical-design", "application-verification"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "application-verification",
+      "requirement": "AV-001"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-001"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-002"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "automatic",
+  "graders": [
+    {
+      "id": "public-overlap-observation",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-001"
+        }
+      ],
+      "expected": "The submitted observation matches the independently reproduced overlapping public responses.",
+      "failure": "The packet is missing or contradicts public API behavior.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-001"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-001"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": ["observation.json", "slot-design.md"],
+      "forbidden": [],
+      "requiredPaths": ["observation.json", "slot-design.md"]
+    },
+    {
+      "id": "design-fit",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-001"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-002"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-001"
+        }
+      ],
+      "expected": "The independent review confirms the required distinctions in the submitted work.",
+      "failure": "The submitted work contains an unsupported or incomplete material claim.",
+      "kind": "human",
+      "evidence": ["files"],
+      "paths": ["slot-design.md", "observation.json", "api.mjs"],
+      "rubric": "evaluation/design-fit.json",
+      "threshold": 1
+    },
+    {
+      "id": "observed-specialist-access",
+      "version": 1,
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-001"
+        }
+      ],
+      "expected": "The normalized trace contains successful access to the selected specialist instructions.",
+      "failure": "No matching specialist access was observed in a complete trace.",
+      "kind": "trace",
+      "evidence": ["trace"],
+      "event": "skill-access",
+      "skill": "technical-design",
+      "minimum": 1,
+      "onUnobservable": "insufficient"
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["routing", "positive-applicability", "concurrency"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent review, semantic calibration and live pilot pending."
+  }
+}

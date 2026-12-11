@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "design.worker-lease",
+  "version": 2,
+  "title": "Design fencing for recovered background jobs",
+  "description": "Design fencing for recovered background jobs.",
+  "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+  "family": "design-worker-lease",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["technical-design"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "technical-design",
+      "requirement": "TD-004"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-007"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-010"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "structured-outcome",
+      "version": 1,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+      "failure": "The artifact omits a required decision or contradicts observable constraints.",
+      "evidence": ["files"],
+      "path": "contract.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-004"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-007"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-010"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["design.md", "contract.json"],
+      "forbidden": [],
+      "requiredPaths": ["design.md", "contract.json"],
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-004"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-007"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-010"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": ["brief.md", "contract.json", "design.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-004"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-007"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-010"
+        }
+      ]
+    }
+  ],
+  "toolchain": [],
+  "tags": ["design"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

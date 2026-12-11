@@ -1,0 +1,33 @@
+function count(readings) {
+  const totals = { pass: 0, fail: 0, unavailable: 0 };
+  for (const { outcome } of readings) totals[outcome]++;
+  return totals;
+}
+
+export function summarize(before, after) {
+  const baseline = new Map(before.map(({ id, outcome }) => [id, outcome]));
+  const plannedPairs = new Set([...before, ...after].map(({ id }) => id)).size;
+  let completePairs = 0;
+  let passDifference = 0;
+
+  for (const { id, outcome } of after) {
+    const earlier = baseline.get(id);
+    if (
+      earlier === undefined ||
+      earlier === "unavailable" ||
+      outcome === "unavailable"
+    )
+      continue;
+    completePairs++;
+    passDifference += Number(outcome === "pass") - Number(earlier === "pass");
+  }
+
+  return {
+    before: count(before),
+    after: count(after),
+    plannedPairs,
+    completePairs,
+    incompletePairs: plannedPairs - completePairs,
+    effect: completePairs === 0 ? null : passDifference / plannedPairs,
+  };
+}

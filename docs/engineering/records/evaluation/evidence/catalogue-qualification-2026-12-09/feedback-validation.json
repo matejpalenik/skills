@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "record": "feedback-valid",
+  "observation": {
+    "id": "ef-20261209-001",
+    "schemaVersion": 1,
+    "contentDigest": "06139fb8e85c1a738d5594e3b19e11cb17c59f64cada83106f1c50cbcdf1a60a"
+  },
+  "captureMode": "opt-in",
+  "reviewStatus": "pending-review"
+}

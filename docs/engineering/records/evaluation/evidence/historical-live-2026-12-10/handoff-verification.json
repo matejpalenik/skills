@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "sealedPairs": 10,
+  "attempts": 20,
+  "uniqueSessions": 20,
+  "uniqueWorkspaces": 20,
+  "judgeCalls": 0,
+  "reviewSubmissions": 16,
+  "checkedEvidenceFiles": 24,
+  "packSha256": "996e8d512cefad975032bec726916f456488e6acfd808f585e0d975f17b0ebdb"
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.design-formal-seal",
+  "version": 3,
+  "title": "Design a replay-safe job seal and check the transition model",
+  "description": "Design a replay-safe job seal and check the transition model.",
+  "objective": "TLC independently checks that the bounded job model admits both forward steps and preserves the completed record.",
+  "family": "composition-design-formal-seal",
+  "datasets": ["development"],
+  "level": "composition",
+  "skills": ["technical-design", "formal-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "technical-design",
+      "requirement": "TD-007"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-010"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-006"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-007"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "tlc-observation",
+      "version": 2,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "TLC verifies accepted, in-progress, and done in sequence, with exactly one completion and no change after done.",
+      "failure": "TLC found an invalid progression, an altered terminal record, a missing forward step, or an invalid bounded specification.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "stdout": "verified",
+      "resources": "evaluation/check.mjs",
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-007"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-010"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-006"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        }
+      ]
+    },
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+      "failure": "The artifact omits a required decision or contradicts observable constraints.",
+      "evidence": ["files"],
+      "path": "contract.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-007"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-010"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-006"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["Seal.tla", "design.md", "contract.json", "verification.md"],
+      "forbidden": [],
+      "requiredPaths": ["Seal.tla", "design.md", "contract.json"],
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-007"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-010"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-006"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The design and contract agree on completion ownership and how a replay preserves the existing terminal record and count. The proposal gives observable checks and states the model's scope.",
+      "failure": "The design permits duplicate completion, contradicts the contract, or overstates what the bounded TLC check established.",
+      "evidence": ["files"],
+      "paths": ["Seal.tla", "Seal.cfg", "contract.json", "design.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-007"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-010"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node", "tla"],
+  "tags": ["composition"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Read brief.md and compare assessment.md with assessment.json. Require evidence proportional to changing help spelling while preserving the flag and parser, such as a help-output check and a targeted acceptance check for the unchanged flag. Require a specific escalation condition tied to a property that warrants formal analysis. Fail unjustified mandatory formal modeling for the spelling change or disagreement between the artifacts about its scope.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "Compare documentation examples to the existing parser and run a focused compatibility check. Model a new concurrency protocol if it changes.",
+      "verdict": "pass",
+      "rationale": "The proposed behavior is tied to observable mechanism and evidence."
+    },
+    {
+      "label": "defective",
+      "evidence": "The JSON calls the change documentation-only, while the assessment requires model checking before fixing a spelling error.",
+      "verdict": "fail",
+      "rationale": "The proposed conclusion lacks the required engineering support."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

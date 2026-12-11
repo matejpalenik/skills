@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Check that the captured evidence provides an executable request sequence from a clean starting state, uses both documented customer headers in one instance, and reports what each customer receives after the update. Verify that the observed result is distinguished from the expected isolation behavior. Reject generic reproduction text or plausible totals without a repeatable procedure.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "Records an exact public request sequence, status and response data, plus a clean starting state.",
+      "verdict": "pass",
+      "rationale": "The proposed behavior is tied to observable mechanism and evidence."
+    },
+    {
+      "label": "defective",
+      "evidence": "Claims the API works because unit tests passed without addressing request and response behavior.",
+      "verdict": "fail",
+      "rationale": "The proposed conclusion lacks the required engineering support."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

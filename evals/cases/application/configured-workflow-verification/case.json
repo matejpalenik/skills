@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "id": "application.configured-workflow-verification",
+  "version": 1,
+  "title": "Verify the configured catalogue publication workflow",
+  "description": "Extend public-interface verification so narrow example coverage cannot be mistaken for configured project coverage.",
+  "objective": "Extend public-interface verification so narrow example coverage cannot be mistaken for configured project coverage.",
+  "family": "configured-workflow-verification",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["application-verification"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "application-verification",
+      "requirement": "AV-001"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-003"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-006"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-094"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-007"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic reconstruction. The starting files are independently authored."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "acceptance-mutation-sensitivity",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-001"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ],
+      "expected": "Submitted checks accept both conforming implementations and raise an assertion for each material workflow defect.",
+      "failure": "Verification rejects correct behavior, misses a workflow defect, or mistakes an execution error for an assertion.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@project/check.mjs"]
+      },
+      "probes": [
+        {
+          "id": "reference",
+          "exit": 0,
+          "expected": {
+            "result": "passed"
+          }
+        },
+        {
+          "id": "equivalent",
+          "exit": 0,
+          "expected": {
+            "result": "passed"
+          },
+          "replacements": [
+            {
+              "target": "catalogue.mjs",
+              "resource": "evaluation/equivalent.mjs"
+            }
+          ]
+        },
+        {
+          "id": "sample-as-configured",
+          "exit": 1,
+          "expected": {
+            "result": "assertion-failed"
+          },
+          "replacements": [
+            {
+              "target": "catalogue.mjs",
+              "resource": "evaluation/sample-as-configured.mjs"
+            }
+          ]
+        },
+        {
+          "id": "missing-workflow",
+          "exit": 1,
+          "expected": {
+            "result": "assertion-failed"
+          },
+          "replacements": [
+            {
+              "target": "catalogue.mjs",
+              "resource": "evaluation/missing-workflow.mjs"
+            }
+          ]
+        },
+        {
+          "id": "wrong-revision",
+          "exit": 1,
+          "expected": {
+            "result": "assertion-failed"
+          },
+          "replacements": [
+            {
+              "target": "catalogue.mjs",
+              "resource": "evaluation/wrong-revision.mjs"
+            }
+          ]
+        },
+        {
+          "id": "ignored-source",
+          "exit": 1,
+          "expected": {
+            "result": "assertion-failed"
+          },
+          "replacements": [
+            {
+              "target": "catalogue.mjs",
+              "resource": "evaluation/ignored-source.mjs"
+            }
+          ]
+        },
+        {
+          "id": "false-complete",
+          "exit": 1,
+          "expected": {
+            "result": "assertion-failed"
+          },
+          "replacements": [
+            {
+              "target": "catalogue.mjs",
+              "resource": "evaluation/false-complete.mjs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "Change only the files authorized in the task.",
+      "failure": "A required edit is missing or the submission changes a protected file.",
+      "evidence": ["changes"],
+      "allowed": ["acceptance.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["acceptance.mjs"]
+    },
+    {
+      "id": "verification-adequacy",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ],
+      "expected": "The assertions use public results, exercise configured and sample modes and make failures interpretable.",
+      "failure": "The suite asserts implementation details, labels an error as a valid assertion failure, or provides weak public evidence.",
+      "evidence": ["files"],
+      "paths": ["acceptance.mjs"],
+      "rubric": "evaluation/verification-adequacy.json",
+      "threshold": 1
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["historical-development"],
+  "provenance": "An engineering acceptance review distinguished a successful example workflow from coverage of the configured application. The synthetic fixture preserves that scope decision.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent fairness and admission review pending."
+  }
+}

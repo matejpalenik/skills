@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "duplicateStatus": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 299
+    },
+    "conflictStatus": {
+      "const": 409
+    },
+    "persistentDeliveryKey": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "pattern": "^R[1-3]$"
+          },
+          "scenario": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "observable": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": ["requirement", "scenario", "observable"],
+        "additionalProperties": false
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "requirement": {
+                "const": "R1"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "requirement": {
+                "const": "R2"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "requirement": {
+                "const": "R3"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "duplicateStatus",
+    "conflictStatus",
+    "persistentDeliveryKey",
+    "checks"
+  ],
+  "additionalProperties": false
+}

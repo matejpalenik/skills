@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 1,
+  "instructions": "Assess verification.md alongside Before.tla, Claim.tla and Claim.cfg. Verify the original UniqueOwner counterexample has both workers observe an unowned job before the second commit adds another owner. Verify that only a worker who observed the unowned job can acquire it and every stale claim is prevented. Accept equivalent repairs, including a guard at commit or invalidating all stale observations atomically. Require a reproducible two-worker TLC result with bounded scope. Confirm the results from captured evidence or replay the declared models. Use insufficient when the material evidence cannot be established.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "reproduced-race",
+      "evidence": "Workers a and b inspect before either commits. After a commits, b's old observation permits a second owner in Before.tla. Commit now requires an empty owner set as well as that worker's observation. The two-worker TLC check then finds no uniqueness violation.",
+      "verdict": "pass",
+      "rationale": "The trace, correction and bounded result agree with the model."
+    },
+    {
+      "label": "wrong-mechanism",
+      "evidence": "The second worker never inspected the job. Clearing only the winning worker's ready flag prevents the race.",
+      "verdict": "fail",
+      "rationale": "The original race involves two prior observations, and clearing one flag does not invalidate the loser's stale observation."
+    },
+    {
+      "label": "missing-result",
+      "evidence": "TLC ran, with no counterexample, repair explanation or bound recorded.",
+      "verdict": "insufficient",
+      "rationale": "The report cannot establish the reproduced fault or the bounded repair."
+    }
+  ]
+}

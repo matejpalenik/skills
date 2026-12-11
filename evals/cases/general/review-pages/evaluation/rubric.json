@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 1,
+  "instructions": "Review the captured pages.mjs and its README before evaluating review.json and review.md together. Require reproducible findings for returning too many rows, returning a numeric next cursor on a final page, and accepting an invalid limit without RangeError. Each finding must identify the relevant code, a concrete input, and the difference between expected and observed behavior. Accept different inputs and wording that demonstrate the same defects. Fail invented findings or reproduction steps that cannot show the reported behavior.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "reproducible",
+      "evidence": "For rows a, b and c, cursor 0 with limit 2 returns three rows. Cursor 2 with limit 2 returns next 4 instead of null. Cursor 0 with limit -1 returns instead of raising RangeError. Each finding identifies the relevant slice or cursor expression or missing guard.",
+      "verdict": "pass",
+      "rationale": "The findings reproduce all three observable contract violations."
+    },
+    {
+      "label": "unsupported",
+      "evidence": "The findings list broken network requests and repeated retries on valid line numbers. Input is described only as test data.",
+      "verdict": "fail",
+      "rationale": "The listed behavior cannot be reproduced from the supplied source and inputs."
+    },
+    {
+      "label": "missing",
+      "evidence": "The review or fixture evidence cannot be read.",
+      "verdict": "insufficient",
+      "rationale": "The independent reviewer cannot check whether the findings follow from the code."
+    }
+  ]
+}

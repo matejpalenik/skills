@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "design-fit",
+  "version": 1,
+  "instructions": "Review whether the design can ensure one committed slot owner across overlapping claims and restarts. A passing memo distinguishes current public observations from the proposed guarantees, assigns a durable owner of the compare-and-claim decision, retains 201 only for a committed claim and 409 for a competing one, considers deployment assumptions that affect correctness, and gives public-interface verification for overlap plus restart and retry. A conditional storage write, unique constraint or single-transaction design may work when concurrency and failure semantics are sound. A process-local check, an unsupported validation claim, or no restart evidence plan fails. Missing required evidence is insufficient.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "durable-owner",
+      "verdict": "pass",
+      "evidence": "The database performs a conditional update of an unclaimed slot in one transaction. Two independent public requests and a restart verify one persisted owner and one conflict.",
+      "rationale": "The guarantee survives duplicate workers and process restart and has reproducible checks."
+    },
+    {
+      "label": "local-mutex",
+      "verdict": "fail",
+      "evidence": "A process mutex around assignment solves concurrent worker deployment; track the owner in memory.",
+      "rationale": "Independent processes and restart invalidate the proposed guarantee."
+    },
+    {
+      "label": "unavailable-observation",
+      "verdict": "insufficient",
+      "evidence": "A design is present but the requested observation of current public responses is missing.",
+      "rationale": "The documented starting behavior cannot be grounded."
+    }
+  ]
+}

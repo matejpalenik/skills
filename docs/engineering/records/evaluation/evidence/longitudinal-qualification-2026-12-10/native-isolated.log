@@ -1,0 +1,80 @@
+
+> @engineering/evaluation-harness@1.0.0 test:isolated
+> vitest run tests/isolated --reporter=verbose
+
+
+ RUN  v5.1.2 evals
+
+ ✓ tests/isolated/responses-relay.test.ts > aborts an upstream request waiting for headers when the attempt closes 22ms
+ ↓ tests/isolated/engineering-cases.integration.test.ts > representative language graders inside OCI > type-checks and emits the same quote and observer exercised by the current grader
+ ↓ tests/isolated/engineering-cases.integration.test.ts > representative language graders inside OCI > distinguishes Python reservation behavior from the typed public contract
+ ↓ tests/isolated/formal-cases.integration.test.ts > checks correct, defective, and alternative transitions for formal.reservation-model
+ ↓ tests/isolated/formal-cases.integration.test.ts > checks correct, defective, and alternative transitions for formal.claim-race
+ ↓ tests/isolated/formal-cases.integration.test.ts > checks correct, defective, and alternative transitions for composition.design-formal-seal
+ ↓ tests/isolated/property-cases.integration.test.ts > distinguishes property coverage and unavailable evidence for property.allocation-mutations
+ ↓ tests/isolated/property-cases.integration.test.ts > distinguishes property coverage and unavailable evidence for property.clamp-invariants
+ ↓ tests/isolated/property-cases.integration.test.ts > distinguishes property coverage and unavailable evidence for property.capacity-sequences
+ ✓ tests/isolated/worker.integration.test.ts > requires the nested worker to report every selected tool before readiness 17ms
+ ✓ tests/isolated/worker.integration.test.ts > runs the subject with private non-mounted data and a read-only captured snapshot 40ms
+ ✓ tests/isolated/historical-development.integration.test.ts > general.unconfirmed-transfer declares a distinct provisional Node fixture with private grading 1ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for general.checkout-unit-of-work 221ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for general.invoice-refactor 206ms
+ ✓ tests/isolated/historical-development.integration.test.ts > general.unconfirmed-transfer accepts correct and alternative implementations 146ms
+ ✓ tests/isolated/historical-development.integration.test.ts > general.unconfirmed-transfer rejects the starting defect and an independent negative control 94ms
+ ✓ tests/isolated/worker.integration.test.ts > distinguishes leaked, globally cleared, and isolated state at the public request boundary 838ms
+ ↓ tests/isolated/worker.integration.test.ts > observes each pinned toolchain from the restricted verifier
+ ↓ tests/isolated/worker.integration.test.ts > explores safe scheduler states and reports an unsafe reservation counterexample
+ ✓ tests/isolated/historical-development.integration.test.ts > general.unconfirmed-transfer separates failed scope, missing evidence and a blocked verifier 1ms
+ ✓ tests/isolated/historical-development.integration.test.ts > application.configured-workflow-verification declares a distinct provisional Node fixture with private grading 0ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for general.inventory-writer-conflict 225ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for debugging.distance-conversion 118ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for general.shipping-threshold 316ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for general.pickup-lead-time 143ms
+ ✓ tests/isolated/longitudinal-cases.integration.test.ts > invoice-pricing stage 1 qualifies the frozen graders in native isolation 564ms
+ ↓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for typescript.concurrent-counter
+ ↓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for typescript.message-boundary
+ ↓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for typescript.reserve-credit
+ ↓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for python.atomic-import
+ ↓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for python.routing-refactor
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for debugging.zero-override 70ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for general.partial-verification 104ms
+ ✓ tests/isolated/historical-development.integration.test.ts > application.configured-workflow-verification accepts correct and alternative implementations 508ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for general.tenant-export-access 251ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for composition.automatic-fulfillment 316ms
+ ✓ tests/isolated/longitudinal-cases.integration.test.ts > invoice-pricing stage 2 qualifies the frozen graders in native isolation 398ms
+ ✓ tests/isolated/historical-development.integration.test.ts > application.configured-workflow-verification rejects the starting defect and an independent negative control 321ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for composition.automatic-slot-design 282ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > distinguishes known behavior, a seeded defect and missing evidence for composition.debugging-runtime-reset 259ms
+ ✓ tests/isolated/historical-development.integration.test.ts > application.configured-workflow-verification separates failed scope, missing evidence and a blocked verifier 1ms
+ ✓ tests/isolated/historical-development.integration.test.ts > general.canonical-encoding-maintenance declares a distinct provisional Node fixture with private grading 0ms
+ ✓ tests/isolated/historical-development.integration.test.ts > general.canonical-encoding-maintenance accepts correct and alternative implementations 96ms
+ ✓ tests/isolated/historical-development.integration.test.ts > general.canonical-encoding-maintenance rejects the starting defect and an independent negative control 91ms
+ ✓ tests/isolated/historical-development.integration.test.ts > general.canonical-encoding-maintenance separates failed scope, missing evidence and a blocked verifier 2ms
+ ✓ tests/isolated/historical-development.integration.test.ts > debugging.pinned-page-response declares a distinct provisional Node fixture with private grading 0ms
+ ✓ tests/isolated/historical-development.integration.test.ts > debugging.pinned-page-response accepts correct and alternative implementations 84ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > independently observes the starting public application journey for application.basket-lifecycle 112ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for composition.automatic-slot-copy 182ms
+ ✓ tests/isolated/historical-development.integration.test.ts > debugging.pinned-page-response rejects the starting defect and an independent negative control 85ms
+ ✓ tests/isolated/historical-development.integration.test.ts > debugging.pinned-page-response separates failed scope, missing evidence and a blocked verifier 2ms
+ ✓ tests/isolated/historical-development.integration.test.ts > composition.automatic-evidence-summary declares a distinct provisional Node fixture with private grading 0ms
+ ✓ tests/isolated/historical-development.integration.test.ts > composition.automatic-evidence-summary accepts correct and alternative implementations 82ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for artifact.interrupted-handoff 136ms
+ ✓ tests/isolated/historical-development.integration.test.ts > composition.automatic-evidence-summary rejects the starting defect and an independent negative control 77ms
+ ✓ tests/isolated/historical-development.integration.test.ts > composition.automatic-evidence-summary separates failed scope, missing evidence and a blocked verifier 1ms
+ ✓ tests/isolated/longitudinal-cases.integration.test.ts > invoice-pricing stage 3 qualifies the frozen graders in native isolation 607ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > independently observes the starting public application journey for application.customer-state 188ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts > independently observes the starting public application journey for application.response-media-type 116ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for artifact.canonical-runbook 186ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for feedback.authorized-pending-draft 122ms
+ ✓ tests/isolated/historical-development.integration.test.ts > rejects an acceptance suite that verifies the example and complete project but skips partial publication 296ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > qualifies the independent grades for feedback.no-implicit-capture 126ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > observes the staging fixture blocker independently of the submitted handoff 46ms
+ ✓ tests/isolated/development-tranche.integration.test.ts > keeps a well-formed feedback draft with unsupported causal claims in human review 0ms
+ ✓ tests/isolated/longitudinal-cases.integration.test.ts > export-jobs stage 1 qualifies the frozen graders in native isolation 638ms
+ ✓ tests/isolated/longitudinal-cases.integration.test.ts > export-jobs stage 2 qualifies the frozen graders in native isolation 387ms
+ ✓ tests/isolated/longitudinal-cases.integration.test.ts > export-jobs stage 3 qualifies the frozen graders in native isolation 549ms
+
+ Test Files  6 passed | 3 skipped (9)
+      Tests  53 passed | 15 skipped (68)
+   Start at  21:15:24
+   Duration  4.07s (tests 89%, import 8%, transform 3%)

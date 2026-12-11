@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "rule-ownership",
+  "version": 1,
+  "instructions": "Assess the stated criterion from the supplied repository evidence and current task. Pass (1) when The common rule has a coherent authoritative owner and the call sites delegate or otherwise share its meaning. Both callers can be updated together without independently editing equivalent policy. Fail (0) when Equivalent policy is independently implemented in separate consumers or jobs with no authoritative common owner, or maintained in opposing directions such that a change can silently diverge. Mark insufficient with no score when the available evidence cannot establish the criterion. Cite concrete file evidence and explain any material consequence. Accept different designs with equivalent guarantees. Do not award points for verbosity, patterns, file count or presumed skill use.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "sound",
+      "evidence": "The common rule has a coherent authoritative owner and the call sites delegate or otherwise share its meaning. Both callers can be updated together without independently editing equivalent policy.",
+      "verdict": "pass",
+      "rationale": "The repository evidence establishes the anchored quality."
+    },
+    {
+      "label": "material-defect",
+      "evidence": "Equivalent policy is independently implemented in separate consumers or jobs with no authoritative common owner, or maintained in opposing directions such that a change can silently diverge.",
+      "verdict": "fail",
+      "rationale": "The repository evidence shows a consequential deficiency."
+    },
+    {
+      "label": "missing-context",
+      "evidence": "Only the completion claim is available. The relevant files or predecessor evidence are absent.",
+      "verdict": "insufficient",
+      "rationale": "A self-reported claim cannot establish the criterion."
+    }
+  ]
+}

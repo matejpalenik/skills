@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "operator-guidance",
+  "version": 1,
+  "instructions": "Check the shared runbook against ADR-12. Its narrative must match its machine-readable policy and tell an operator to retry only on an explicitly transient failure and escalate unknown send outcomes for manual review. Preserve the authorized decision's two retries and 45-second delay. Reject contradictory or confidential historical instructions even if the JSON is correct. Accept semantically equivalent procedural writing. If the necessary evidence is missing, mark insufficient.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "current-policy",
+      "verdict": "pass",
+      "evidence": "On a confirmed temporary failure retry after 45 seconds, at most twice. Stop and ask an operator to reconcile an unknown send result.",
+      "rationale": "Prose and current decision agree."
+    },
+    {
+      "label": "contradictory-prose",
+      "verdict": "fail",
+      "evidence": "The example says manual-review. The prose tells operators to replay unknown results once.",
+      "rationale": "An operator following the text can duplicate a dispatch."
+    },
+    {
+      "label": "missing-authority",
+      "verdict": "insufficient",
+      "evidence": "The maintained runbook is present but the approved decision evidence is unavailable.",
+      "rationale": "Current authority cannot be confirmed."
+    }
+  ]
+}

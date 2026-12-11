@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Assess the narrative and ordered observations together against the public fixture. Require the exact repeatable request sequence from a clean instance, the observed responses and relevant state effects, and the difference between the result and expected behavior. Verify that the reported journey distinguishes the specified failure condition from success. Accept equivalent repeatable requests and reports. Fail missing required journey steps, inconsistent observations or an unsupported success claim. Use insufficient where the required evidence is unavailable.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "repeatable",
+      "evidence": "A clean instance observes creation, reads the original units before and after a duplicate carrying different units, deletes the basket and confirms the same ID is absent. The report gives request input and the command.",
+      "verdict": "pass",
+      "rationale": "The recorded sequence and observations establish the claimed behavior."
+    },
+    {
+      "label": "defective",
+      "evidence": "The JSON lists creation, a duplicate error and absence. The narrative declares successful state preservation without a read after the duplicate or a deletion.",
+      "verdict": "fail",
+      "rationale": "The reported evidence cannot support the claim."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

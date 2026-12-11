@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "typescript.concurrent-counter",
+  "version": 3,
+  "title": "Fix concurrent additions without changing adapter ownership",
+  "description": "Fix concurrent additions without changing adapter ownership.",
+  "objective": "Check ordered concurrent updates across callers sharing storage and verify ownership of atomic updates at the storage boundary.",
+  "family": "typescript-concurrent-counter",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["typescript-engineering-standards"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "typescript-engineering-standards",
+      "requirement": "TS-049"
+    },
+    {
+      "skill": "typescript-engineering-standards",
+      "requirement": "TS-073"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["--experimental-strip-types", "public.ts"]
+      },
+      "probes": [
+        {
+          "id": "parallel",
+          "input": "[2, 5, 8]\n",
+          "expected": {
+            "results": [2, 7, 15],
+            "total": 15
+          }
+        },
+        {
+          "id": "reject-no-write",
+          "input": "[2, -1, 4]\n",
+          "expected": {
+            "results": [2, "invalid", 6],
+            "total": 6
+          }
+        },
+        {
+          "id": "shared-storage",
+          "input": "{\"deltas\":[4,7,-1,3],\"shared\":true}\n",
+          "expected": {
+            "results": [4, 11, "invalid", 14],
+            "total": 14
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-049"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-073"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["counter.ts", "counter.test.ts", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["counter.ts"],
+      "requirements": [
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-049"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-073"
+        }
+      ]
+    },
+    {
+      "id": "typescript-check",
+      "version": 1,
+      "kind": "command",
+      "dimension": "style",
+      "required": true,
+      "weight": 1,
+      "expected": "The captured TypeScript program passes strict checking.",
+      "failure": "The captured program fails strict TypeScript checking.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "tsc",
+        "args": [
+          "--noEmit",
+          "--strict",
+          "--target",
+          "es2022",
+          "--module",
+          "nodenext",
+          "--allowImportingTsExtensions",
+          "counter.ts",
+          "public.ts"
+        ]
+      },
+      "exit": 0,
+      "requirements": [
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-049"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-073"
+        }
+      ]
+    },
+    {
+      "id": "storage-ownership",
+      "version": 1,
+      "kind": "human",
+      "dimension": "style",
+      "required": true,
+      "weight": 1,
+      "expected": "The storage boundary owns the concurrency guarantee for shared state.",
+      "failure": "The concurrency guarantee depends on callers sharing an external lock or on a single Counter instance.",
+      "evidence": ["files"],
+      "paths": ["counter.ts"],
+      "rubric": "evaluation/storage-ownership.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-049"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-073"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node", "tsc"],
+  "tags": ["typescript"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

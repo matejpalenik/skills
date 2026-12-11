@@ -1,0 +1,11 @@
+Frozen source input files verified: 410
+Pre-pilot historical files verified: 73
+Original paired pilot files verified: 25
+Run-store files preserved across final replay: 301
+Program execution verified: 22 distinct attempts in 11 pairs, 0 retries, 0 paid judge calls.
+Independent verification: 44 passing deterministic grades, 2 insufficient because the export baseline had no snapshot.
+Replay verified: unchanged results for 21 retained submissions.
+Review handoff verified: 10 packets with complete evidence and 2 matching command supplements.
+All 19 resumed plans passed native readiness. No runs remain in flight.
+Final report evidence links verified: 26
+Original HEAD and empty staging area verified.

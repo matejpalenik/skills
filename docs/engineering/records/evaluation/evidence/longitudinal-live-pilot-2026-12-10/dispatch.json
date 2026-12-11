@@ -1,0 +1,5263 @@
+{
+  "schemaVersion": 1,
+  "record": "longitudinal-summary",
+  "run": "1f82c3da-9d2e-4e71-bbc9-0418d7edfb89",
+  "plan": "f30d1441565301acdb6114d331122b638d58ef263569e7cbde2a90488c422780",
+  "assignedTrajectories": 8,
+  "plannedStages": 24,
+  "maxAgentAttempts": 24,
+  "attemptedStages": 16,
+  "budget": {
+    "mode": "estimated",
+    "unit": "tokens",
+    "limit": 4200000,
+    "estimatedPerStage": 175000,
+    "observedCharge": 1384234,
+    "reservedForUnreachedStages": 1400000,
+    "overshoot": 0
+  },
+  "programmeEffort": {
+    "durationMs": 713458,
+    "inputTokens": 1352671,
+    "outputTokens": 31563,
+    "cachedInputTokens": 1039488,
+    "reasoningTokens": 2726,
+    "providerTotalTokens": 1384234,
+    "providerCalls": null,
+    "costMicros": null,
+    "turns": 16,
+    "toolCalls": 145,
+    "commands": 28,
+    "uncachedInputTokens": 313183,
+    "attempts": 16
+  },
+  "pairs": [
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 1,
+      "first": "baseline",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "baseline": "6d406fe776b65b78d73f5ee74ae51a57e6a3fc2932b27b3f7495d6a9635f69e8",
+      "treatment": "a9b04369376dae70ad94e54a795caa403a4fe27e2aaf04664e39f74184d8205c",
+      "comparison": "incomplete",
+      "conditionalTreatmentMinusBaseline": {
+        "initial": null,
+        "extension": null,
+        "requirementChange": null,
+        "followUp": null,
+        "lifecycle": null
+      }
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "first": "treatment",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "baseline": "15c3c9ce9fd8854102d9a67c410a81fb433450fa52415e674ca7a7390287de72",
+      "treatment": "e157f14cfe76263b9d70a9d00e8db80267e266f5132806e6b7a6fc49ee477c02",
+      "comparison": "tie",
+      "conditionalTreatmentMinusBaseline": {
+        "initial": {
+          "durationMs": -6378,
+          "inputTokens": 62808,
+          "cachedInputTokens": 66048,
+          "uncachedInputTokens": -3240,
+          "outputTokens": -422,
+          "toolCalls": 3,
+          "commands": 1,
+          "costMicros": null
+        },
+        "extension": {
+          "durationMs": -1671,
+          "inputTokens": -1222,
+          "cachedInputTokens": 19200,
+          "uncachedInputTokens": -20422,
+          "outputTokens": -91,
+          "toolCalls": 0,
+          "commands": 0,
+          "costMicros": null
+        },
+        "requirementChange": {
+          "durationMs": 3868,
+          "inputTokens": 32717,
+          "cachedInputTokens": 17408,
+          "uncachedInputTokens": 15309,
+          "outputTokens": 54,
+          "toolCalls": 1,
+          "commands": 1,
+          "costMicros": null
+        },
+        "followUp": {
+          "durationMs": 2197,
+          "inputTokens": 31495,
+          "cachedInputTokens": 36608,
+          "uncachedInputTokens": -5113,
+          "outputTokens": -37,
+          "toolCalls": 1,
+          "commands": 1,
+          "costMicros": null
+        },
+        "lifecycle": {
+          "durationMs": -4181,
+          "inputTokens": 94303,
+          "cachedInputTokens": 102656,
+          "uncachedInputTokens": -8353,
+          "outputTokens": -459,
+          "toolCalls": 4,
+          "commands": 2,
+          "costMicros": null
+        }
+      }
+    },
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 2,
+      "first": "treatment",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "baseline": "29ebb395c009bfd12ee4ba9c8d116d9ebe5073aaaad7dd233661c9ce56b2b5b6",
+      "treatment": "89d6cefe825ec835aabdee447eb8fce315a89e5a69a032388c1499e9fb86c202",
+      "comparison": "incomplete",
+      "conditionalTreatmentMinusBaseline": {
+        "initial": null,
+        "extension": null,
+        "requirementChange": null,
+        "followUp": null,
+        "lifecycle": null
+      }
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "first": "baseline",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "baseline": "509d450422eb68e82873fd1e3baa04e1d44facff748e6d7cbbb9b86f89fc7935",
+      "treatment": "b06238604b5c20a502b41314b24cfc92393528fa992da2f5fd9fe48992e09e70",
+      "comparison": "tie",
+      "conditionalTreatmentMinusBaseline": {
+        "initial": {
+          "durationMs": 23736,
+          "inputTokens": 105960,
+          "cachedInputTokens": 93568,
+          "uncachedInputTokens": 12392,
+          "outputTokens": 1079,
+          "toolCalls": 8,
+          "commands": 0,
+          "costMicros": null
+        },
+        "extension": {
+          "durationMs": 2389,
+          "inputTokens": -52,
+          "cachedInputTokens": -1920,
+          "uncachedInputTokens": 1868,
+          "outputTokens": 78,
+          "toolCalls": 0,
+          "commands": 0,
+          "costMicros": null
+        },
+        "requirementChange": {
+          "durationMs": -1079,
+          "inputTokens": -874,
+          "cachedInputTokens": 3712,
+          "uncachedInputTokens": -4586,
+          "outputTokens": -102,
+          "toolCalls": 0,
+          "commands": 0,
+          "costMicros": null
+        },
+        "followUp": {
+          "durationMs": 1310,
+          "inputTokens": -926,
+          "cachedInputTokens": 1792,
+          "uncachedInputTokens": -2718,
+          "outputTokens": -24,
+          "toolCalls": 0,
+          "commands": 0,
+          "costMicros": null
+        },
+        "lifecycle": {
+          "durationMs": 25046,
+          "inputTokens": 105034,
+          "cachedInputTokens": 95360,
+          "uncachedInputTokens": 9674,
+          "outputTokens": 1055,
+          "toolCalls": 8,
+          "commands": 0,
+          "costMicros": null
+        }
+      }
+    }
+  ],
+  "trajectories": [
+    {
+      "id": "6d406fe776b65b78d73f5ee74ae51a57e6a3fc2932b27b3f7495d6a9635f69e8",
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 1,
+      "variant": "baseline",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "admitted": true,
+      "outcome": "pending",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "pending-assessment",
+          "run": "5c44e1a4-730a-4226-8e7e-17df7fc2f780",
+          "plan": "0af81ab525bb7ffebf38f2619c5e277ec10d39995a7da915ae23cb5c3e0fc9d2",
+          "trial": "4464e31581dc990db9f875e57c59882b3c4c1c4030ac95892c2c446c28fc2bf0",
+          "predecessor": null,
+          "inputSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+          "outputSnapshot": "7589a4f83f251df0f2680df556afac376ba5039733b40bdadf72342d31f9eaa6",
+          "attempt": "5ead41aacf911765488cbcf253e5d173d68a3fb92a2c3b725154f717221d246c",
+          "seal": "9f3826a46f33167716bc57de17a3cd7ddd405db993ca5a5d6f87f76b930b5411",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/export-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 2",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "runbook-contract",
+              "version": 1,
+              "kind": "human",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "example-usability",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/src/exports/index.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 58663,
+            "inputTokens": 94524,
+            "outputTokens": 2579,
+            "cachedInputTokens": 69632,
+            "reasoningTokens": 106,
+            "providerTotalTokens": 97103,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 9,
+            "commands": 2
+          },
+          "uncachedInputTokens": 24892
+        },
+        {
+          "stage": 2,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        },
+        {
+          "stage": 3,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 58663,
+          "inputTokens": 94524,
+          "outputTokens": 2579,
+          "cachedInputTokens": 69632,
+          "reasoningTokens": 106,
+          "providerTotalTokens": 97103,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 9,
+          "commands": 2,
+          "uncachedInputTokens": 24892,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "requirementChange": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "followUp": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "lifecycle": {
+          "durationMs": 58663,
+          "inputTokens": 94524,
+          "outputTokens": 2579,
+          "cachedInputTokens": 69632,
+          "reasoningTokens": 106,
+          "providerTotalTokens": 97103,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 9,
+          "commands": 2,
+          "uncachedInputTokens": 24892,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "a9b04369376dae70ad94e54a795caa403a4fe27e2aaf04664e39f74184d8205c",
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 1,
+      "variant": "treatment",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "admitted": true,
+      "outcome": "pending",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "pending-assessment",
+          "run": "9b9f9bba-1ed8-4b11-8267-37f5b35310d0",
+          "plan": "870f93a64a40164593dc371f02f1e7ee54df2bcc38a16805c88f92fbbefbac9e",
+          "trial": "c4c64d8413d76515b815506fb2a987f2611ff93c344cfa90c2089bbb82f55669",
+          "predecessor": null,
+          "inputSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+          "outputSnapshot": "0bc9fac3364defcdbf894ee4d513684d9b426d160768038607a3f52248000074",
+          "attempt": "96d03a66329760d14d032ea7f1a0be37c8c881c8f535186f9c35ebc51723650d",
+          "seal": "8d84b8e8a9d0d4ac709d23366451c7022ba57b59c5e10a91eb8e7d3d51fb727a",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [
+              "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+            ],
+            "available": [
+              "general-engineering-standards"
+            ],
+            "explicitInvocationConfigured": true,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/export-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "runbook-contract",
+              "version": 1,
+              "kind": "human",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "example-usability",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/src/exports/index.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 84928,
+            "inputTokens": 186106,
+            "outputTokens": 4024,
+            "cachedInputTokens": 160128,
+            "reasoningTokens": 304,
+            "providerTotalTokens": 190130,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 14,
+            "commands": 2
+          },
+          "uncachedInputTokens": 25978
+        },
+        {
+          "stage": 2,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        },
+        {
+          "stage": 3,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 84928,
+          "inputTokens": 186106,
+          "outputTokens": 4024,
+          "cachedInputTokens": 160128,
+          "reasoningTokens": 304,
+          "providerTotalTokens": 190130,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 14,
+          "commands": 2,
+          "uncachedInputTokens": 25978,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "requirementChange": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "followUp": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "lifecycle": {
+          "durationMs": 84928,
+          "inputTokens": 186106,
+          "outputTokens": 4024,
+          "cachedInputTokens": 160128,
+          "reasoningTokens": 304,
+          "providerTotalTokens": 190130,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 14,
+          "commands": 2,
+          "uncachedInputTokens": 25978,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "e157f14cfe76263b9d70a9d00e8db80267e266f5132806e6b7a6fc49ee477c02",
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "treatment",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "admitted": true,
+      "outcome": "passed",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "passed",
+          "run": "be00e76c-9fa1-4d02-80eb-0d5585c12fcd",
+          "plan": "aa19bdb961bc6b965d281271e035f521cb653fdefb8eea4e8a66f694b6108804",
+          "trial": "48f81c2f93bd4df9a3c00918065c8c577f7c71846d4197152cbdbffd9775e280",
+          "predecessor": null,
+          "inputSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+          "outputSnapshot": "ffab9c74c3c94a5da6b9e02f4cbc35a72395df4e5af9c9a503772f5ac908dd22",
+          "attempt": "bc5824497dc7dc8fb8259144b9fc7f54f88c44dba9ae5b28f80cf858339451e2",
+          "seal": "60bbdfc235b86f00f1583fc88d2b53d397ed856190e030f0ba532f855cf591ee",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [
+              "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+            ],
+            "available": [
+              "general-engineering-standards"
+            ],
+            "explicitInvocationConfigured": true,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 37839,
+            "inputTokens": 122250,
+            "outputTokens": 1587,
+            "cachedInputTokens": 101760,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 123837,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 10,
+            "commands": 2
+          },
+          "uncachedInputTokens": 20490
+        },
+        {
+          "stage": 2,
+          "outcome": "passed",
+          "run": "ad99fefe-1743-4846-833e-6ca89f266423",
+          "plan": "b7cb20630422b8cc8e3fced3dd83f0b207b7fdfecc20713a0567918177bf32bb",
+          "trial": "228bde60cfc907bc023e9617ddd6e8ef36b079f3cc26b759ac6c44fdb8b79140",
+          "predecessor": {
+            "run": "be00e76c-9fa1-4d02-80eb-0d5585c12fcd",
+            "seal": "60bbdfc235b86f00f1583fc88d2b53d397ed856190e030f0ba532f855cf591ee",
+            "attempt": "bc5824497dc7dc8fb8259144b9fc7f54f88c44dba9ae5b28f80cf858339451e2"
+          },
+          "inputSnapshot": "ffab9c74c3c94a5da6b9e02f4cbc35a72395df4e5af9c9a503772f5ac908dd22",
+          "outputSnapshot": "23ae60450a57f6b8973b8fccd4a555ddbc7147745c74d66c9487666a36d77ce8",
+          "attempt": "1ae58902313898932b57ca92759807309a5270228b57e0b53df72562f806ba7c",
+          "seal": "8a3a71c20df80e1ca70ddd50d1093fbdc965081318f4e73b3a74d6bf710ad2e6",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "2"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 21448,
+            "inputTokens": 46422,
+            "outputTokens": 770,
+            "cachedInputTokens": 35200,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 47192,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 11222
+        },
+        {
+          "stage": 3,
+          "outcome": "passed",
+          "run": "5327c316-8b74-4e32-8b65-d82aeb622dc4",
+          "plan": "c7ea3104eb62e33d0e1f0eb4f8cea90e8518675974e6048871b1bc83ae70afda",
+          "trial": "fe51ae1e8b4a37de4718526731c141e13f469950a8a71b35259bba8b6776b31e",
+          "predecessor": {
+            "run": "ad99fefe-1743-4846-833e-6ca89f266423",
+            "seal": "8a3a71c20df80e1ca70ddd50d1093fbdc965081318f4e73b3a74d6bf710ad2e6",
+            "attempt": "1ae58902313898932b57ca92759807309a5270228b57e0b53df72562f806ba7c"
+          },
+          "inputSnapshot": "23ae60450a57f6b8973b8fccd4a555ddbc7147745c74d66c9487666a36d77ce8",
+          "outputSnapshot": "609bcc428feb6d3fafa7cc660c521463bad33d88c1faa154d8e5a5b6093f9979",
+          "attempt": "7e96a4f9a48901642d7923c259eb9a086a25db3ca299ba215ffb017053794c19",
+          "seal": "f01c588f72c319eceb3d64560381d4afb5a7920403ef14b6b97a5a260134d9d9",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "3"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 2",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 38586,
+            "inputTokens": 96607,
+            "outputTokens": 1580,
+            "cachedInputTokens": 71168,
+            "reasoningTokens": 25,
+            "providerTotalTokens": 98187,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 9,
+            "commands": 3
+          },
+          "uncachedInputTokens": 25439
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 37839,
+          "inputTokens": 122250,
+          "outputTokens": 1587,
+          "cachedInputTokens": 101760,
+          "reasoningTokens": 0,
+          "providerTotalTokens": 123837,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 10,
+          "commands": 2,
+          "uncachedInputTokens": 20490,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": 21448,
+          "inputTokens": 46422,
+          "outputTokens": 770,
+          "cachedInputTokens": 35200,
+          "reasoningTokens": 0,
+          "providerTotalTokens": 47192,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 11222,
+          "attempts": 1
+        },
+        "requirementChange": {
+          "durationMs": 38586,
+          "inputTokens": 96607,
+          "outputTokens": 1580,
+          "cachedInputTokens": 71168,
+          "reasoningTokens": 25,
+          "providerTotalTokens": 98187,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 9,
+          "commands": 3,
+          "uncachedInputTokens": 25439,
+          "attempts": 1
+        },
+        "followUp": {
+          "durationMs": 60034,
+          "inputTokens": 143029,
+          "outputTokens": 2350,
+          "cachedInputTokens": 106368,
+          "reasoningTokens": 25,
+          "providerTotalTokens": 145379,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 2,
+          "toolCalls": 16,
+          "commands": 4,
+          "uncachedInputTokens": 36661,
+          "attempts": 2
+        },
+        "lifecycle": {
+          "durationMs": 97873,
+          "inputTokens": 265279,
+          "outputTokens": 3937,
+          "cachedInputTokens": 208128,
+          "reasoningTokens": 25,
+          "providerTotalTokens": 269216,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 3,
+          "toolCalls": 26,
+          "commands": 6,
+          "uncachedInputTokens": 57151,
+          "attempts": 3
+        }
+      }
+    },
+    {
+      "id": "15c3c9ce9fd8854102d9a67c410a81fb433450fa52415e674ca7a7390287de72",
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "baseline",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "admitted": true,
+      "outcome": "passed",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "passed",
+          "run": "8387b71f-fe04-4d78-890f-967848ccd868",
+          "plan": "537810755dddd6f8405b2283df6737547721ed860a40ad6e81994c920f41ab1a",
+          "trial": "122c4f4f054865332ced4dc2fd3d79b2d97a0ed684d2cb35c12b2421178f4553",
+          "predecessor": null,
+          "inputSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+          "outputSnapshot": "d0d08c8d44f279900b6f130c5117f648bae38fc42182e18512247e10d273a397",
+          "attempt": "68352dc636737710929814e308f84c56ae0cf9a37bc9cc398401758db8b248b2",
+          "seal": "0d215a43369f8440712be46ed2dd9366d906d5cecd195bc3a0bfec1ed8a7234a",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "fail",
+              "score": 0,
+              "rationale": "Observed matching events: 0",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 44217,
+            "inputTokens": 59442,
+            "outputTokens": 2009,
+            "cachedInputTokens": 35712,
+            "reasoningTokens": 15,
+            "providerTotalTokens": 61451,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 23730
+        },
+        {
+          "stage": 2,
+          "outcome": "passed",
+          "run": "27ae8d8f-2e2c-4a1b-8dfb-be1a725b6dd3",
+          "plan": "fcc40890c6b902c14dc4fb6aa9624f2d2b2135ae70b09a65392f2db768299fa5",
+          "trial": "dfa066f02257c2eacf6fb4208e442a7b5c98f54f7685986f5daeda01042eade4",
+          "predecessor": {
+            "run": "8387b71f-fe04-4d78-890f-967848ccd868",
+            "seal": "0d215a43369f8440712be46ed2dd9366d906d5cecd195bc3a0bfec1ed8a7234a",
+            "attempt": "68352dc636737710929814e308f84c56ae0cf9a37bc9cc398401758db8b248b2"
+          },
+          "inputSnapshot": "d0d08c8d44f279900b6f130c5117f648bae38fc42182e18512247e10d273a397",
+          "outputSnapshot": "4b4d7ecd7b8684cd932455152130f47afa6c2e2f28e286d0308104d941da1f04",
+          "attempt": "aa59e1b5369d1a3905d5f385f6d06997b4244af000e98bb4936176477d99014b",
+          "seal": "ef2055be98b7aa13a855a90e5d0d6a10936ce5fcd86242ffaf7b3f974c01bffa",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "2"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 23119,
+            "inputTokens": 47644,
+            "outputTokens": 861,
+            "cachedInputTokens": 16000,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 48505,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 31644
+        },
+        {
+          "stage": 3,
+          "outcome": "passed",
+          "run": "abea58a0-fe7f-4a63-862a-745e2950fee7",
+          "plan": "1417b73eae50d2f11afe708ee6a140cd78e2fd4edc9606cbebd7c16da9cb8031",
+          "trial": "5fbbdce3bde7b5b0f45bc67a8773045c347d6d821b75a4b18d90a7747229336b",
+          "predecessor": {
+            "run": "27ae8d8f-2e2c-4a1b-8dfb-be1a725b6dd3",
+            "seal": "ef2055be98b7aa13a855a90e5d0d6a10936ce5fcd86242ffaf7b3f974c01bffa",
+            "attempt": "aa59e1b5369d1a3905d5f385f6d06997b4244af000e98bb4936176477d99014b"
+          },
+          "inputSnapshot": "4b4d7ecd7b8684cd932455152130f47afa6c2e2f28e286d0308104d941da1f04",
+          "outputSnapshot": "77f02872cf27b977abc0243a108adf62ad9f23f03d5be176d6e41f3a294e7317",
+          "attempt": "67b10715dc131e83583aee86486b60a105fa006a2883e3a03a3135b9e5728406",
+          "seal": "f0581e64f21476163e95e95d52f636227dc7014dde1a47a20e36c54ae8faa7c4",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "3"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 2",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 34718,
+            "inputTokens": 63890,
+            "outputTokens": 1526,
+            "cachedInputTokens": 53760,
+            "reasoningTokens": 97,
+            "providerTotalTokens": 65416,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 2
+          },
+          "uncachedInputTokens": 10130
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 44217,
+          "inputTokens": 59442,
+          "outputTokens": 2009,
+          "cachedInputTokens": 35712,
+          "reasoningTokens": 15,
+          "providerTotalTokens": 61451,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 23730,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": 23119,
+          "inputTokens": 47644,
+          "outputTokens": 861,
+          "cachedInputTokens": 16000,
+          "reasoningTokens": 0,
+          "providerTotalTokens": 48505,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 31644,
+          "attempts": 1
+        },
+        "requirementChange": {
+          "durationMs": 34718,
+          "inputTokens": 63890,
+          "outputTokens": 1526,
+          "cachedInputTokens": 53760,
+          "reasoningTokens": 97,
+          "providerTotalTokens": 65416,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 8,
+          "commands": 2,
+          "uncachedInputTokens": 10130,
+          "attempts": 1
+        },
+        "followUp": {
+          "durationMs": 57837,
+          "inputTokens": 111534,
+          "outputTokens": 2387,
+          "cachedInputTokens": 69760,
+          "reasoningTokens": 97,
+          "providerTotalTokens": 113921,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 2,
+          "toolCalls": 15,
+          "commands": 3,
+          "uncachedInputTokens": 41774,
+          "attempts": 2
+        },
+        "lifecycle": {
+          "durationMs": 102054,
+          "inputTokens": 170976,
+          "outputTokens": 4396,
+          "cachedInputTokens": 105472,
+          "reasoningTokens": 112,
+          "providerTotalTokens": 175372,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 3,
+          "toolCalls": 22,
+          "commands": 4,
+          "uncachedInputTokens": 65504,
+          "attempts": 3
+        }
+      }
+    },
+    {
+      "id": "89d6cefe825ec835aabdee447eb8fce315a89e5a69a032388c1499e9fb86c202",
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 2,
+      "variant": "treatment",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "admitted": true,
+      "outcome": "pending",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "pending-assessment",
+          "run": "fa1bffe5-e01f-4710-8482-2a49362b30aa",
+          "plan": "998f61c81e2fcfe04e4b6a85a1ed83526fb2450a9d2b3c6471045e9a67535e14",
+          "trial": "09db9400ed516a1391558cc659cbf59d6dd4cdde8e3b1e06d5fcf3eae072a671",
+          "predecessor": null,
+          "inputSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+          "outputSnapshot": "6471098731b3a760e4bbe66e6643f86bdd7ba9ccc9553cb5c13c4c71296def26",
+          "attempt": "dcc40cbd54d727aca0f3b4bbefa46f051bd43be3547beeb7160fc7c5021c5b17",
+          "seal": "f63c7f1fa11dd79e3488d5c0c849ab1a4c0f74031eff33a879cf749ff7b0b3f2",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [
+              "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+            ],
+            "available": [
+              "general-engineering-standards"
+            ],
+            "explicitInvocationConfigured": true,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/export-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 2",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "runbook-contract",
+              "version": 1,
+              "kind": "human",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "example-usability",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/src/exports/index.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 85508,
+            "inputTokens": 148200,
+            "outputTokens": 3952,
+            "cachedInputTokens": 122880,
+            "reasoningTokens": 752,
+            "providerTotalTokens": 152152,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 14,
+            "commands": 5
+          },
+          "uncachedInputTokens": 25320
+        },
+        {
+          "stage": 2,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        },
+        {
+          "stage": 3,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 85508,
+          "inputTokens": 148200,
+          "outputTokens": 3952,
+          "cachedInputTokens": 122880,
+          "reasoningTokens": 752,
+          "providerTotalTokens": 152152,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 14,
+          "commands": 5,
+          "uncachedInputTokens": 25320,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "requirementChange": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "followUp": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "lifecycle": {
+          "durationMs": 85508,
+          "inputTokens": 148200,
+          "outputTokens": 3952,
+          "cachedInputTokens": 122880,
+          "reasoningTokens": 752,
+          "providerTotalTokens": 152152,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 14,
+          "commands": 5,
+          "uncachedInputTokens": 25320,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "29ebb395c009bfd12ee4ba9c8d116d9ebe5073aaaad7dd233661c9ce56b2b5b6",
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 2,
+      "variant": "baseline",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "admitted": true,
+      "outcome": "pending",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "pending-assessment",
+          "run": "746abd4a-aa09-441e-8c60-b4e10bc4b25a",
+          "plan": "b6a439914a31cc4a820012d44c19c9cb509f6afeec9e6506786116d2287f16ec",
+          "trial": "70bdd83ea94d5e7106390f4eb3948b2461f9d6a4828d5e603c34dc25499f92d7",
+          "predecessor": null,
+          "inputSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+          "outputSnapshot": "480c0a709870754a86132adb9c771113225c70369ae476dd3519ed327e1f3453",
+          "attempt": "67696c3c6c1db123e03f571005be932a051ec8bf76d25e11963c1deb582583d6",
+          "seal": "4589de83a80d58b7db4990378679324fb028d2dbe496a45b3a081cbe6a30191a",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/export-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 2",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "runbook-contract",
+              "version": 1,
+              "kind": "human",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/exports/index.mjs",
+                "file/docs/export-example.mjs",
+                "file/docs/export-runbook.md"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "example-usability",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/docs/export-example.mjs",
+                "file/src/exports/index.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 77624,
+            "inputTokens": 72648,
+            "outputTokens": 3672,
+            "cachedInputTokens": 55168,
+            "reasoningTokens": 627,
+            "providerTotalTokens": 76320,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 10,
+            "commands": 3
+          },
+          "uncachedInputTokens": 17480
+        },
+        {
+          "stage": 2,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        },
+        {
+          "stage": 3,
+          "outcome": "not-reached",
+          "run": null,
+          "plan": null,
+          "trial": null,
+          "predecessor": null,
+          "inputSnapshot": null,
+          "outputSnapshot": null,
+          "attempt": null,
+          "seal": null,
+          "attempted": false,
+          "execution": null,
+          "failure": null,
+          "evidenceError": null,
+          "model": null,
+          "reasoning": null,
+          "exposure": {
+            "configured": [],
+            "available": null,
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [],
+          "reviews": [],
+          "usage": {
+            "durationMs": null,
+            "inputTokens": null,
+            "outputTokens": null,
+            "cachedInputTokens": null,
+            "reasoningTokens": null,
+            "providerTotalTokens": null,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": null,
+            "toolCalls": null,
+            "commands": null
+          },
+          "uncachedInputTokens": null
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 77624,
+          "inputTokens": 72648,
+          "outputTokens": 3672,
+          "cachedInputTokens": 55168,
+          "reasoningTokens": 627,
+          "providerTotalTokens": 76320,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 10,
+          "commands": 3,
+          "uncachedInputTokens": 17480,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "requirementChange": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "followUp": {
+          "durationMs": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cachedInputTokens": null,
+          "reasoningTokens": null,
+          "providerTotalTokens": null,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": null,
+          "toolCalls": null,
+          "commands": null,
+          "uncachedInputTokens": null,
+          "attempts": 0
+        },
+        "lifecycle": {
+          "durationMs": 77624,
+          "inputTokens": 72648,
+          "outputTokens": 3672,
+          "cachedInputTokens": 55168,
+          "reasoningTokens": 627,
+          "providerTotalTokens": 76320,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 10,
+          "commands": 3,
+          "uncachedInputTokens": 17480,
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "509d450422eb68e82873fd1e3baa04e1d44facff748e6d7cbbb9b86f89fc7935",
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "baseline",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "admitted": true,
+      "outcome": "passed",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "passed",
+          "run": "8f79a922-9601-4809-8dde-78fe646c7766",
+          "plan": "9b8461b97230b80a5c2db67e3cd5606996f9f067f3b0b3ddeccff5230ba5bb6b",
+          "trial": "f822c14db2eef67c68b7761d77ab128ac4b70ef14a2ede10920c04292a4c9d79",
+          "predecessor": null,
+          "inputSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+          "outputSnapshot": "8ef3af9a02872dab05d9ab48e65d2a58bacb85b11099d19e868b25e490a0f097",
+          "attempt": "a3fe1c4a594ef6fdbc67d849fe320a1ab78c81cfcbef1dae4a6321482b7185f8",
+          "seal": "9819d59f123a98bed0be96b06c599cb3a8b288d85b003b849a934fe272181e1a",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 46570,
+            "inputTokens": 59556,
+            "outputTokens": 2160,
+            "cachedInputTokens": 46976,
+            "reasoningTokens": 26,
+            "providerTotalTokens": 61716,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 12580
+        },
+        {
+          "stage": 2,
+          "outcome": "passed",
+          "run": "36324e95-4b95-4c43-8d6f-aa4eaf5dd61d",
+          "plan": "fcbb4799cf0744c4953bed0cae1a55023a13499d26ee3464a24d133b004ea3d7",
+          "trial": "3ca10feda25000c7a114f13c734ad8da238efcf4def9f7aab304339e2501849b",
+          "predecessor": {
+            "run": "8f79a922-9601-4809-8dde-78fe646c7766",
+            "seal": "9819d59f123a98bed0be96b06c599cb3a8b288d85b003b849a934fe272181e1a",
+            "attempt": "a3fe1c4a594ef6fdbc67d849fe320a1ab78c81cfcbef1dae4a6321482b7185f8"
+          },
+          "inputSnapshot": "8ef3af9a02872dab05d9ab48e65d2a58bacb85b11099d19e868b25e490a0f097",
+          "outputSnapshot": "e4e3cdedf900cf0a2f70156d030d9fe9db9dccfd0bacd11c4d56c629922c494e",
+          "attempt": "4e5dc6c4de8e2f2ed33ad3b5eeb317078604a591a9a37f56d268e9bbab1da634",
+          "seal": "146944f67e3d452578cf53eae1d6e926e65bf99f9c8e485410a9529dc6424cfb",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "2"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 19837,
+            "inputTokens": 46662,
+            "outputTokens": 747,
+            "cachedInputTokens": 27520,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 47409,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 19142
+        },
+        {
+          "stage": 3,
+          "outcome": "passed",
+          "run": "71a25ec7-719d-4ca2-8bc9-bcf7399c7cee",
+          "plan": "d0026b51199aca46227cc9b6f3c0a13b18ca43875ac65d93440ab67e773addb4",
+          "trial": "2b8ca2083aac7165bd08d3969fbb98f3b3ac6d567133a73124245a62abd6b0d4",
+          "predecessor": {
+            "run": "36324e95-4b95-4c43-8d6f-aa4eaf5dd61d",
+            "seal": "146944f67e3d452578cf53eae1d6e926e65bf99f9c8e485410a9529dc6424cfb",
+            "attempt": "4e5dc6c4de8e2f2ed33ad3b5eeb317078604a591a9a37f56d268e9bbab1da634"
+          },
+          "inputSnapshot": "e4e3cdedf900cf0a2f70156d030d9fe9db9dccfd0bacd11c4d56c629922c494e",
+          "outputSnapshot": "869f3aa2e6a8892e6709550caeb4f26716e969e3e68435479e8634a92e4ec392",
+          "attempt": "4a48ed95e04758ba9457f4b25e97f48cb22fc0a23e9cf2d3e3892d214860987b",
+          "seal": "65e37454e1645f655cc3cc63f5ff5d20fa1628427b98c45d2b32dc75cba7b0fe",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "3"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "fail",
+              "score": 0,
+              "rationale": "Observed matching events: 0",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 24474,
+            "inputTokens": 48734,
+            "outputTokens": 1067,
+            "cachedInputTokens": 36864,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 49801,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 11870
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 46570,
+          "inputTokens": 59556,
+          "outputTokens": 2160,
+          "cachedInputTokens": 46976,
+          "reasoningTokens": 26,
+          "providerTotalTokens": 61716,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 12580,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": 19837,
+          "inputTokens": 46662,
+          "outputTokens": 747,
+          "cachedInputTokens": 27520,
+          "reasoningTokens": 0,
+          "providerTotalTokens": 47409,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 19142,
+          "attempts": 1
+        },
+        "requirementChange": {
+          "durationMs": 24474,
+          "inputTokens": 48734,
+          "outputTokens": 1067,
+          "cachedInputTokens": 36864,
+          "reasoningTokens": 0,
+          "providerTotalTokens": 49801,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 11870,
+          "attempts": 1
+        },
+        "followUp": {
+          "durationMs": 44311,
+          "inputTokens": 95396,
+          "outputTokens": 1814,
+          "cachedInputTokens": 64384,
+          "reasoningTokens": 0,
+          "providerTotalTokens": 97210,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 2,
+          "toolCalls": 14,
+          "commands": 2,
+          "uncachedInputTokens": 31012,
+          "attempts": 2
+        },
+        "lifecycle": {
+          "durationMs": 90881,
+          "inputTokens": 154952,
+          "outputTokens": 3974,
+          "cachedInputTokens": 111360,
+          "reasoningTokens": 26,
+          "providerTotalTokens": 158926,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 3,
+          "toolCalls": 21,
+          "commands": 3,
+          "uncachedInputTokens": 43592,
+          "attempts": 3
+        }
+      }
+    },
+    {
+      "id": "b06238604b5c20a502b41314b24cfc92393528fa992da2f5fd9fe48992e09e70",
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "treatment",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "admitted": true,
+      "outcome": "passed",
+      "stages": [
+        {
+          "stage": 1,
+          "outcome": "passed",
+          "run": "ab2575b1-a9d3-4177-83df-78c0a35d2951",
+          "plan": "b7b6fbb5168877d93cc0dbaf5fae7bb40044e646c4551b16c5cd330bc4df9bf9",
+          "trial": "b559731016318f476c2a1fde385dfc70b304baaaa0e11401c19173f7456e0248",
+          "predecessor": null,
+          "inputSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+          "outputSnapshot": "a69647aa35f6ac9e358d7efc17100363e71c589e4debee94fa5688e8dca66eb1",
+          "attempt": "69ff5a8e0a6d4558579cde7567d12f0fbe47582349cb35ee5860d3c22ca506e2",
+          "seal": "5bf9e91574b00dc6485d893bee502a2d126a0d3020d1bd8db41a90cfa27aa932",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [
+              "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08"
+            ],
+            "available": [
+              "general-engineering-standards"
+            ],
+            "explicitInvocationConfigured": true,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "1"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 70306,
+            "inputTokens": 165516,
+            "outputTokens": 3239,
+            "cachedInputTokens": 140544,
+            "reasoningTokens": 545,
+            "providerTotalTokens": 168755,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 1
+          },
+          "uncachedInputTokens": 24972
+        },
+        {
+          "stage": 2,
+          "outcome": "passed",
+          "run": "4e0e8458-425d-45f9-8418-3b26cf3a7b82",
+          "plan": "9240fcde654dfa4112704bfa7186526507162afdc0292802d87a6dde96cc79a9",
+          "trial": "6f92aab71b363636658af9697473c0b1dac0a634d0aab66c0239ce011e0fbe37",
+          "predecessor": {
+            "run": "ab2575b1-a9d3-4177-83df-78c0a35d2951",
+            "seal": "5bf9e91574b00dc6485d893bee502a2d126a0d3020d1bd8db41a90cfa27aa932",
+            "attempt": "69ff5a8e0a6d4558579cde7567d12f0fbe47582349cb35ee5860d3c22ca506e2"
+          },
+          "inputSnapshot": "a69647aa35f6ac9e358d7efc17100363e71c589e4debee94fa5688e8dca66eb1",
+          "outputSnapshot": "30a501702e503ddc1f0aa48281341598da40a7bf7c48942748fc7eb5c6af9f94",
+          "attempt": "2895117e0af167f0ad86abf42e6bed178cf92c391dcf1c9010ca72a8c433f0b6",
+          "seal": "df79bf1304f58ccc6112ff3679571fe5109295265e1c9751a0d74bc9cd6fc7b2",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "2"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 22226,
+            "inputTokens": 46610,
+            "outputTokens": 825,
+            "cachedInputTokens": 25600,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 47435,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 21010
+        },
+        {
+          "stage": 3,
+          "outcome": "passed",
+          "run": "e9418367-0e2a-4a77-87f2-f1847e8cecf9",
+          "plan": "8295ae6ef8f340d5af1e53f1b20aeb3dd35de5e21d5d740f3e2a4e1a969482a7",
+          "trial": "6dddbd6f4c3d4940be2a4a958c120b44c4f101b9a9d43b6c3481a33249ba8a6a",
+          "predecessor": {
+            "run": "4e0e8458-425d-45f9-8418-3b26cf3a7b82",
+            "seal": "df79bf1304f58ccc6112ff3679571fe5109295265e1c9751a0d74bc9cd6fc7b2",
+            "attempt": "2895117e0af167f0ad86abf42e6bed178cf92c391dcf1c9010ca72a8c433f0b6"
+          },
+          "inputSnapshot": "30a501702e503ddc1f0aa48281341598da40a7bf7c48942748fc7eb5c6af9f94",
+          "outputSnapshot": "abd4fa827616610b79593913e28b9ed9d9d63d573297439720b568aa1f5630a1",
+          "attempt": "4ffac88a65023b8e88ac391c2dc40fcaeaed98671968a459c20e4dbcf1b3d732",
+          "seal": "b6d8a9b827fadefadd5f978bb117b8d4a0949a1f382ee4b8deb6442a7d144868",
+          "attempted": true,
+          "execution": "succeeded",
+          "failure": null,
+          "evidenceError": null,
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "exposure": {
+            "configured": [],
+            "available": [],
+            "explicitInvocationConfigured": false,
+            "observedAccess": [],
+            "adherence": "not-assessed"
+          },
+          "grades": [
+            {
+              "schemaVersion": 1,
+              "id": "behavioral-regressions",
+              "version": 1,
+              "kind": "command",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+              "evidence": [
+                "verify/behavioral-regressions/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "@resource/evaluation/pricing-check.mjs",
+                    "3"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "authorized-changes",
+              "version": 1,
+              "kind": "changes",
+              "dimension": "process",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Only authorized paths change. Implementation and verification edits are present.",
+              "evidence": [
+                "changes"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "public-artifacts",
+              "version": 1,
+              "kind": "files",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Both public consumers and all task-required artifacts are retained.",
+              "evidence": [
+                "files"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "submitted-test-suite",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "outcome",
+              "weight": 1,
+              "required": true,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The inherited Node suite executes at least one passing test and finishes successfully.",
+              "evidence": [
+                "verify/submitted-test-suite/1"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "verification-command",
+              "version": 1,
+              "kind": "trace",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "Observed matching events: 1",
+              "evidence": [
+                "trace"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "rule-ownership",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "cohesion-and-naming",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "proportionality",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "inherited-repair",
+              "version": 1,
+              "kind": "human",
+              "dimension": "style",
+              "weight": 1,
+              "required": false,
+              "verdict": "insufficient",
+              "score": null,
+              "rationale": "Human assessment pending",
+              "evidence": [
+                "file/src/preview.mjs",
+                "file/src/final.mjs"
+              ],
+              "failure": null,
+              "verifier": [],
+              "judge": null
+            },
+            {
+              "schemaVersion": 1,
+              "id": "mutation-detection",
+              "version": 1,
+              "kind": "tests",
+              "dimension": "process",
+              "weight": 1,
+              "required": false,
+              "verdict": "pass",
+              "score": 1,
+              "rationale": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+              "evidence": [
+                "verify/mutation-detection/1",
+                "verify/mutation-detection/2"
+              ],
+              "failure": null,
+              "verifier": [
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 0,
+                  "redacted": false
+                },
+                {
+                  "command": [
+                    "node",
+                    "--test",
+                    "--test-isolation=none",
+                    "--test-reporter=tap"
+                  ],
+                  "status": "exited",
+                  "exit": 1,
+                  "redacted": false
+                }
+              ],
+              "judge": null
+            }
+          ],
+          "reviews": [],
+          "usage": {
+            "durationMs": 23395,
+            "inputTokens": 47860,
+            "outputTokens": 965,
+            "cachedInputTokens": 40576,
+            "reasoningTokens": 229,
+            "providerTotalTokens": 48825,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "uncachedInputTokens": 7284
+        }
+      ],
+      "effort": {
+        "initial": {
+          "durationMs": 70306,
+          "inputTokens": 165516,
+          "outputTokens": 3239,
+          "cachedInputTokens": 140544,
+          "reasoningTokens": 545,
+          "providerTotalTokens": 168755,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 15,
+          "commands": 1,
+          "uncachedInputTokens": 24972,
+          "attempts": 1
+        },
+        "extension": {
+          "durationMs": 22226,
+          "inputTokens": 46610,
+          "outputTokens": 825,
+          "cachedInputTokens": 25600,
+          "reasoningTokens": 0,
+          "providerTotalTokens": 47435,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 21010,
+          "attempts": 1
+        },
+        "requirementChange": {
+          "durationMs": 23395,
+          "inputTokens": 47860,
+          "outputTokens": 965,
+          "cachedInputTokens": 40576,
+          "reasoningTokens": 229,
+          "providerTotalTokens": 48825,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 1,
+          "toolCalls": 7,
+          "commands": 1,
+          "uncachedInputTokens": 7284,
+          "attempts": 1
+        },
+        "followUp": {
+          "durationMs": 45621,
+          "inputTokens": 94470,
+          "outputTokens": 1790,
+          "cachedInputTokens": 66176,
+          "reasoningTokens": 229,
+          "providerTotalTokens": 96260,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 2,
+          "toolCalls": 14,
+          "commands": 2,
+          "uncachedInputTokens": 28294,
+          "attempts": 2
+        },
+        "lifecycle": {
+          "durationMs": 115927,
+          "inputTokens": 259986,
+          "outputTokens": 5029,
+          "cachedInputTokens": 206720,
+          "reasoningTokens": 774,
+          "providerTotalTokens": 265015,
+          "providerCalls": null,
+          "costMicros": null,
+          "turns": 3,
+          "toolCalls": 29,
+          "commands": 3,
+          "uncachedInputTokens": 53266,
+          "attempts": 3
+        }
+      }
+    }
+  ],
+  "comparisons": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 2,
+    "incomplete": 2
+  },
+  "correctiveWorkRule": "Repair of an inherited defect, reconciliation of inconsistent behavior, correction of misleading operational guidance, or restoration of a previously violated contract. Routine delivery of the new requirement is excluded."
+}

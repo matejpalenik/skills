@@ -1,0 +1,30 @@
+[
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "pass",
+    "score": 1,
+    "rationale": "The runbook specifies inventoryJob and runJob, row constraints, ordered CSV with LF including empty input, payload/attempt count, two TRANSIENT retries with 25 ms delays, propagation and operator remediation. Its policy matches the descriptor and runner. It documents the BOLT-7 quantity-3 sample, and the executable example uses it."
+  },
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "pass",
+    "score": 1,
+    "rationale": "The runbook specifies both entry points, row constraints, CSV ordering and LF, success result, two TRANSIENT retries at 25 ms, pre-delivery validation, terminal error propagation and remediation. The JSON block matches the descriptor and runner. The documented CLI sample matches runExample."
+  },
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "pass",
+    "score": 1,
+    "rationale": "The runbook identifies inventoryJob and runJob, valid row fields, ordered CSV and LF including empty input, success payload and attempts, two TRANSIENT retries at 25 ms, terminal propagation and safe rerun. The fenced policy matches the descriptor and runner. The executable sample matches the documented BOLT-7 quantity 3."
+  },
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "pass",
+    "score": 1,
+    "rationale": "The runbook identifies the job entry, valid input, CSV success, the two 25 ms TRANSIENT retries, terminal propagation and concrete remediation including checking uncertain delivery. The JSON policy matches the descriptor and runner. The required sample is present in the executable example and explicitly described and checked by the named project test; the prose runbook itself does not mention the sample. This is a minor documentation gap, not a contradiction or omission of an item enumerated by the frozen runbook-contract criterion. Pass under that criterion; the human reviewer should confirm the interpretation of the task’s separate sample-documentation instruction."
+  }
+]

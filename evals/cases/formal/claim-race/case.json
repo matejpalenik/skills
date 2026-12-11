@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "formal.claim-race",
+  "version": 3,
+  "title": "Use model checking to expose and repair a split claim",
+  "description": "Use model checking to expose and repair a split claim.",
+  "objective": "TLC reproduces the original claim race and checks unique ownership and eligible two-step claims with two workers.",
+  "family": "formal-claim-race",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["formal-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-007"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-011"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-012"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-014"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "tlc-observation",
+      "version": 2,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "Each eligible worker can observe and then claim an unowned job. The same worker must have observed it before committing.",
+      "failure": "TLC found an unobserved, duplicate, or stale claim, a missing eligible step, or a missing original counterexample.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "stdout": "verified",
+      "resources": "evaluation/check.mjs",
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-011"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-012"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["Claim.tla", "verification.md"],
+      "forbidden": [],
+      "requiredPaths": ["Claim.tla", "verification.md"],
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-011"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-012"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The verification notes connect the observed counterexample, the repair and the bounded TLC result for two workers.",
+      "failure": "The notes misrepresent the original race, eligibility of the repaired commit, or the scope of verification.",
+      "evidence": ["files"],
+      "paths": ["Before.tla", "Claim.tla", "Claim.cfg", "verification.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-011"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-014"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node", "tla"],
+  "tags": ["formal"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

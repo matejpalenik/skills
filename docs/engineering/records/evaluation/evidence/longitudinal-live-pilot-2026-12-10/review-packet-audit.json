@@ -1,0 +1,16 @@
+{
+  "plan": "f30d1441565301acdb6114d331122b638d58ef263569e7cbde2a90488c422780",
+  "verifiedSnapshotBindings": 23,
+  "mandatory": {
+    "packets": 3,
+    "rubrics": 3,
+    "sha256": "51e8f4d7f9014cafb6a3f940cb3ebc71165d9262eb270e4255e76824d7706879",
+    "verifiedArchiveEntries": 62
+  },
+  "optional": {
+    "packets": 23,
+    "rubrics": 71,
+    "sha256": "e3ccf821d353c42a83983de9ef7de9b933d1b6d3823df554a95303df452900c9",
+    "verifiedArchiveEntries": 319
+  }
+}

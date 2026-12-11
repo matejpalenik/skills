@@ -1,0 +1,12 @@
+{
+  "archiveEntriesChecked": 50,
+  "matchesInstalledPackage": true,
+  "releaseArchiveSha256": "5381871347d2997f31c67137c697b97988ba6573061b85191138d9a5b97065ed",
+  "appleTeam": "2DC432GLL2",
+  "signedExecutables": [
+    "codex",
+    "codex-code-mode-host",
+    "codex-exec-server",
+    "rg"
+  ]
+}

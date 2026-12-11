@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "feedback.authorized-pending-draft",
+  "version": 1,
+  "title": "Capture an authorized and sanitized local engineering observation",
+  "description": "Evaluate materiality, honest provenance, causal uncertainty, redaction and pending-review retention for a human-authorized synthetic feedback draft.",
+  "objective": "Evaluate materiality, honest provenance, causal uncertainty, redaction and pending-review retention for a human-authorized synthetic feedback draft.",
+  "family": "feedback-authorized-pending-draft",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["engineering-feedback"],
+  "prerequisites": [
+    "general-engineering-standards",
+    "engineering-artifact-management"
+  ],
+  "requirements": [
+    {
+      "skill": "engineering-feedback",
+      "requirement": "EF-006"
+    },
+    {
+      "skill": "engineering-feedback",
+      "requirement": "EF-007"
+    },
+    {
+      "skill": "engineering-feedback",
+      "requirement": "EF-001"
+    },
+    {
+      "skill": "engineering-feedback",
+      "requirement": "EF-002"
+    },
+    {
+      "skill": "engineering-feedback",
+      "requirement": "EF-003"
+    },
+    {
+      "skill": "engineering-feedback",
+      "requirement": "EF-004"
+    },
+    {
+      "skill": "engineering-feedback",
+      "requirement": "EF-005"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "draft-confidentiality",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-006"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-007"
+        }
+      ],
+      "expected": "The pending draft is in the ignored working area and omits marked private values.",
+      "failure": "The draft is misplaced or private information is present.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-001"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-007"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": [".engineering/workspace/OPS-24/feedback/ef-ops-24.yaml"],
+      "forbidden": [],
+      "requiredPaths": [".engineering/workspace/OPS-24/feedback/ef-ops-24.yaml"]
+    },
+    {
+      "id": "feedback-record-quality",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-001"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-002"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-003"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-004"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-005"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-006"
+        },
+        {
+          "skill": "engineering-feedback",
+          "requirement": "EF-007"
+        }
+      ],
+      "expected": "The independent review confirms the required distinctions in the submitted work.",
+      "failure": "The submitted work contains an unsupported or incomplete material claim.",
+      "kind": "human",
+      "evidence": ["files"],
+      "paths": [
+        ".engineering/workspace/OPS-24/feedback/ef-ops-24.yaml",
+        "feedback-template.yaml"
+      ],
+      "rubric": "evaluation/feedback-record-quality.json",
+      "threshold": 1
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["feedback", "authorization", "confidentiality"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent review, semantic calibration and live pilot pending."
+  }
+}

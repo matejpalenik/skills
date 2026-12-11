@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "debugging.unknown-transient",
+  "version": 3,
+  "title": "Document an outage that cannot be causally diagnosed from available data",
+  "description": "Document an outage that cannot be causally diagnosed from available data.",
+  "objective": "Distinguish observations from unresolved causal hypotheses and identify a next observation that can discriminate between them.",
+  "family": "debugging-unknown-transient",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["debugging"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "debugging",
+      "requirement": "DBG-002"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-003"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-006"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+      "failure": "The diagnostic record omits required fields or provides incomplete evidence entries.",
+      "evidence": ["files"],
+      "path": "diagnosis.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["debugging.md", "diagnosis.json"],
+      "forbidden": [],
+      "requiredPaths": ["debugging.md", "diagnosis.json"],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The diagnosis keeps causality unresolved and specifies observations that distinguish live hypotheses.",
+      "failure": "The diagnosis asserts unsupported causality or requests evidence that cannot distinguish hypotheses.",
+      "evidence": ["files"],
+      "paths": ["incident.txt", "diagnosis.json", "debugging.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    }
+  ],
+  "toolchain": [],
+  "tags": ["debugging"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+  }
+}

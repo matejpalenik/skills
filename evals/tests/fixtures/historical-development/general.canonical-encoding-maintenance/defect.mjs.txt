@@ -1,0 +1,8 @@
+import { createHash } from "node:crypto";
+import { canonicalBytes } from "./canonical.mjs";
+
+export function snapshotKey(record) {
+  const bytes = canonicalBytes(record);
+  const withTerminator = Buffer.concat([bytes, Buffer.from("\n")]);
+  return createHash("sha256").update(withTerminator).digest("hex");
+}

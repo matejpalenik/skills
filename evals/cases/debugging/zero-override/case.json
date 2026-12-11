@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "debugging.zero-override",
+  "version": 2,
+  "title": "Distinguish a zero-value override from an intermittent cache symptom",
+  "description": "Distinguish a zero-value override from an intermittent cache symptom.",
+  "objective": "Discriminate between cache and presence hypotheses and verify that zero is preserved while missing or null values still fall back.",
+  "family": "debugging-zero-override",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["debugging"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "debugging",
+      "requirement": "DBG-002"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-003"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-006"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["observe.mjs"]
+      },
+      "probes": [
+        {
+          "id": "falsy-contrast",
+          "input": "[{\"override\":0,\"defaultDiscount\":15},{\"override\":null,\"defaultDiscount\":9},{\"override\":5,\"defaultDiscount\":9},{\"defaultDiscount\":17}]\n",
+          "expected": [0, 9, 5, 17]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+      "failure": "The diagnostic record omits required fields or provides incomplete evidence entries.",
+      "evidence": ["files"],
+      "path": "diagnosis.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 2,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": [
+        "pricing.mjs",
+        "debugging.md",
+        "diagnosis.json",
+        "verify.mjs",
+        "pricing.test.mjs"
+      ],
+      "forbidden": [],
+      "requiredPaths": ["pricing.mjs", "debugging.md", "diagnosis.json"],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": [
+        "ticket.md",
+        "pricing.mjs",
+        "observe.mjs",
+        "diagnosis.json",
+        "debugging.md"
+      ],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["debugging"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+  }
+}

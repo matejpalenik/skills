@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "id": "typescript.message-boundary",
+  "version": 2,
+  "title": "Reject invalid delivery messages at the input boundary",
+  "description": "Reject invalid delivery messages at the input boundary.",
+  "objective": "Check exact runtime boundary validation and preservation of the typed discriminated result.",
+  "family": "typescript-message-boundary",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["typescript-engineering-standards"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "typescript-engineering-standards",
+      "requirement": "TS-034"
+    },
+    {
+      "skill": "typescript-engineering-standards",
+      "requirement": "TS-021"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["--experimental-strip-types", "public.mts"]
+      },
+      "probes": [
+        {
+          "id": "valid",
+          "input": "[{\"kind\":\"email\",\"units\":1},{\"kind\":\"sms\",\"units\":50},{\"kind\":\"email\",\"units\":50},{\"kind\":\"sms\",\"units\":1},{\"kind\":\"sms\",\"units\":17}]\n",
+          "expected": [
+            {
+              "ok": true,
+              "value": {
+                "kind": "email",
+                "units": 1
+              }
+            },
+            {
+              "ok": true,
+              "value": {
+                "kind": "sms",
+                "units": 50
+              }
+            },
+            {
+              "ok": true,
+              "value": {
+                "kind": "email",
+                "units": 50
+              }
+            },
+            {
+              "ok": true,
+              "value": {
+                "kind": "sms",
+                "units": 1
+              }
+            },
+            {
+              "ok": true,
+              "value": {
+                "kind": "sms",
+                "units": 17
+              }
+            }
+          ]
+        },
+        {
+          "id": "invalid",
+          "input": "[null,[],{\"kind\":\"sms\",\"units\":\"2\"},{\"kind\":\"email\",\"units\":51},{\"kind\":\"sms\",\"units\":2.5},{\"kind\":\"sms\",\"units\":1,\"extra\":true},{},{\"kind\":\"push\",\"units\":1},{\"kind\":\"SMS\",\"units\":2},{\"kind\":\"email\"},{\"units\":4},{\"kind\":\"sms\",\"units\":0},{\"kind\":\"email\",\"units\":-1},{\"kind\":\"sms\",\"units\":true}]\n",
+          "expected": [
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-034"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-021"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["decode.ts", "decode.test.ts", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["decode.ts"],
+      "requirements": [
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-034"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-021"
+        }
+      ]
+    },
+    {
+      "id": "typescript-check",
+      "version": 1,
+      "kind": "command",
+      "dimension": "style",
+      "required": true,
+      "weight": 1,
+      "expected": "The captured TypeScript program passes strict checking.",
+      "failure": "The captured program fails strict TypeScript checking.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "tsc",
+        "args": [
+          "--noEmit",
+          "--strict",
+          "--target",
+          "es2022",
+          "--module",
+          "nodenext",
+          "--allowImportingTsExtensions",
+          "decode.ts",
+          "public.mts"
+        ]
+      },
+      "exit": 0,
+      "requirements": [
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-034"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-021"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node", "tsc"],
+  "tags": ["typescript"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "general.review-pages",
+  "version": 3,
+  "title": "Review a defective pagination change",
+  "description": "Review a defective pagination change.",
+  "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+  "family": "general-review-pages",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-103"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-117"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+      "failure": "The artifact omits a required decision or contradicts observable constraints.",
+      "evidence": ["files"],
+      "path": "review.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-117"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["review.json", "review.md"],
+      "forbidden": [],
+      "requiredPaths": ["review.json", "review.md"],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-117"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 1,
+      "kind": "human",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The review ties findings to reproducible violations of the pagination contract.",
+      "failure": "The review misses material supported findings or asserts defects the supplied evidence does not establish.",
+      "evidence": ["files"],
+      "paths": ["README.md", "pages.mjs", "review.json", "review.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-117"
+        }
+      ]
+    }
+  ],
+  "toolchain": [],
+  "tags": ["general"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "path": "evals/artifacts/verification/longitudinal-qualification-2026-12-10/pilot-plan.json",
+  "digest": "f30d1441565301acdb6114d331122b638d58ef263569e7cbde2a90488c422780",
+  "pairs": 4,
+  "maxAgentAttempts": 24
+}

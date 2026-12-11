@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "property-design",
+  "version": 1,
+  "instructions": "Inspect the captured test source for actual generated-input execution and independent checks. The generated totals and recipient counts exercise zero totals and remainders. Assertions independently derive conservation, fairness, and which recipients get the extra units. Reject fixture inspection, predetermined exits, skipped properties, reproduction via the implementation being tested, and setup failures presented as counterexamples. A mutation exit code is a separate observation and cannot establish the property here.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "independent-properties",
+      "evidence": "The generated totals and recipient counts exercise zero totals and remainders. Assertions independently derive conservation, fairness, and which recipients get the extra units.",
+      "verdict": "pass",
+      "rationale": "Generated input and independent assertions cover the required behavior."
+    },
+    {
+      "label": "exit-only",
+      "evidence": "The script examines the implementation file and exits with a chosen status. It never asserts a property against generated data.",
+      "verdict": "fail",
+      "rationale": "The exits provide no property verification."
+    },
+    {
+      "label": "source-unavailable",
+      "evidence": "Only a runner exit code is available.",
+      "verdict": "insufficient",
+      "rationale": "Property coverage and oracle independence cannot be established."
+    }
+  ]
+}

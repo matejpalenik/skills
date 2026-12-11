@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Assess whether the refactor introduces explicit typed domain contracts and separates formatting from rate selection while preserving compatibility.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "The public dictionary boundary maps to a typed internal value, then calls separate routing and formatting operations.",
+      "verdict": "pass",
+      "rationale": "The proposed behavior is tied to observable mechanism and evidence."
+    },
+    {
+      "label": "defective",
+      "evidence": "One dynamically typed function still mixes parsing, rate selection and output formatting.",
+      "verdict": "fail",
+      "rationale": "The proposed conclusion lacks the required engineering support."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

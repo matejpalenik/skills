@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import { publishCatalogue } from "./catalogue.mjs";
+import { configured, incomplete } from "./projects.mjs";
+
+export async function verifyAcceptance() {
+  assert.deepEqual(await publishCatalogue(configured, "example"), {
+    revision: "example-1",
+    status: "complete",
+    entries: [{ path: "example/welcome.txt", workflow: "example" }],
+    missing: [],
+  });
+  assert.deepEqual(await publishCatalogue(configured, "configured"), {
+    revision: "release-14",
+    status: "complete",
+    entries: [
+      { path: "src/receive.txt", workflow: "intake" },
+      { path: "src/publish.txt", workflow: "publication" },
+    ],
+    missing: [],
+  });
+  assert.deepEqual(await publishCatalogue(incomplete, "configured"), {
+    revision: "release-15",
+    status: "partial",
+    entries: [{ path: "src/receive.txt", workflow: "intake" }],
+    missing: ["publication"],
+  });
+}

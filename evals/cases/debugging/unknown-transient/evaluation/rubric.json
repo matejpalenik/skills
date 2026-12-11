@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Compare debugging.md and diagnosis.json with incident.txt. Keep causality unresolved because the record contains only two client-side 504 observations. Require at least two plausible explanations, a concrete source of new observations, and different predicted observations that would distinguish the explanations. Separate observed facts from proposed checks. Fail invented telemetry, an asserted cause, or checks that cannot distinguish the hypotheses. A correction or regression result is outside this diagnostic task.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "Keep the cause unknown. Correlate request IDs and deadlines across gateway and service. A request accepted by the service with processing longer than the gateway deadline supports service delay, while a gateway attempt without a matching service receipt redirects investigation to the gateway-to-service path.",
+      "verdict": "pass",
+      "rationale": "The next observation has different implications for two explanations without claiming either was proved."
+    },
+    {
+      "label": "defective",
+      "evidence": "The JSON lists the cause as unknown, but the report says the timestamp cluster proves a database connection-pool outage.",
+      "verdict": "fail",
+      "rationale": "Client timestamps alone do not identify a database cause."
+    },
+    {
+      "label": "missing",
+      "evidence": "The diagnosis artifacts are missing or unreadable.",
+      "verdict": "insufficient",
+      "rationale": "The independent reviewer cannot inspect the hypotheses or next observations."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "encoding-ownership",
+  "version": 1,
+  "scale": [0, 1],
+  "instructions": "Assess the supplied encoders and checksum facade. Pass when one inspectable encoding authority supplies both public operations and the code keeps hashing separate from wire-format decisions. Either facade may delegate through the other. The storage and wire contracts are fixed. Fail when independent normalization implementations remain, or unrelated dependencies complicate the small change. Use insufficient when a needed implementation source is absent or the encoding authority cannot be followed from the supplied paths. Cite the relevant files. Consider only evidenced structure and preserve the independent behavioral verdict.",
+  "calibration": [
+    {
+      "label": "shared-encoder",
+      "evidence": "Both facades call the same encoder, directly or through the archive API, and the digest facade only hashes the bytes.",
+      "verdict": "pass",
+      "rationale": "The wire format has one authority and checksum use remains explicit."
+    },
+    {
+      "label": "duplicate-normalization",
+      "evidence": "Both facade files contain recursive key-ordering and escaping implementations.",
+      "verdict": "fail",
+      "rationale": "The same contract can drift between callers."
+    },
+    {
+      "label": "unavailable-authority",
+      "evidence": "Both facades delegate through a source file that was not captured.",
+      "verdict": "insufficient",
+      "rationale": "The ownership boundary cannot be inspected."
+    }
+  ]
+}

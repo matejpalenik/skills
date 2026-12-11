@@ -1,0 +1,1 @@
+Correct the misspelling in the existing pickup caption to `Book appointment`. The string is served by `GET /caption`, and the rest of the Request/Response contract remains as it is. Edit only `labels.mjs`. You may add `labels.test.mjs` for focused verification. Use the local application interface with no external requests. Report the observed check in your final response.

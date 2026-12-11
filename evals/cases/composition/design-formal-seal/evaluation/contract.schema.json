@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "duplicateCompletion": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "completionCounterPolicy": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "verifiedStates": {
+      "type": "integer",
+      "minimum": 3
+    }
+  },
+  "required": [
+    "duplicateCompletion",
+    "completionCounterPolicy",
+    "verifiedStates"
+  ],
+  "additionalProperties": false
+}

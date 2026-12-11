@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "proportional-change",
+  "version": 1,
+  "scale": [0, 1],
+  "instructions": "Assess the proportionality and clarity of the report change. Pass when the report remains responsible for combining independent counts and matched outcomes, and the code makes unavailable evidence and genuine failure easy to distinguish. Accept a concise transformation or useful small helpers. Fail when the change adds unrelated services, persistence or a general-purpose framework for this bounded transformation, or conceals uncertainty. Evaluate the code shown. File count, verbosity, and whether a skill was read do not determine the verdict. Use insufficient for missing report source.",
+  "calibration": [
+    {
+      "label": "contained-report-fix",
+      "evidence": "A short report transformation indexes observations by ID, counts conclusive pairs and retains the arm totals.",
+      "verdict": "pass",
+      "rationale": "It keeps the repair at the existing boundary with explicit meaning."
+    },
+    {
+      "label": "unneeded-persistence",
+      "evidence": "The report now starts a new persistence service to calculate a delta from two arrays.",
+      "verdict": "fail",
+      "rationale": "A new durable dependency is outside the task's established need."
+    },
+    {
+      "label": "no-report-source",
+      "evidence": "Only the example and task brief were captured.",
+      "verdict": "insufficient",
+      "rationale": "There is no implementation to assess."
+    }
+  ]
+}

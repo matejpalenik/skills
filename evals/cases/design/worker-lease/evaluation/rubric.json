@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Assess design.md and contract.json together against brief.md. Require explicit claim, expiry, reclaim and completion transitions, plus an atomic way to reject stale writes at the output boundary. Check that the design explains how duplicate submission and interruption affect completion and storage. Require observations that distinguish successful reclaim and stale write rejection from an overwrite. Fail a design that permits a stale worker to commit, even if its JSON promises rejection.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "Claim increments a monotonic fencing token. Commit checks the stored token at the same write boundary.",
+      "verdict": "pass",
+      "rationale": "The proposed behavior is tied to observable mechanism and evidence."
+    },
+    {
+      "label": "defective",
+      "evidence": "The JSON says stale writes are rejected, but a worker reads expiry once, then writes output without checking the current fence.",
+      "verdict": "fail",
+      "rationale": "A grant that was valid at read time cannot authorize a later stale write."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Evaluation harness live smoke
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: OpenAI Responses model ID for the coding agent
+        required: true
+        type: string
+      judge_model:
+        description: Optional Chat Completions model ID for independent grading
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: [self-hosted, linux, evaluation-isolated]
+    environment: engineering-evals-live
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: evals
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.23.0"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Prepare pinned worker input
+        run: docker build --tag evaluation-worker:live worker
+      - name: Verify the two-observation Codex smoke profile
+        env:
+          EVAL_RUN_REAL: "1"
+          EVAL_CODEX_API_KEY: ${{ secrets.EVAL_CODEX_API_KEY }}
+          EVAL_JUDGE_API_KEY: ${{ secrets.EVAL_JUDGE_API_KEY }}
+          EVAL_MODEL: ${{ inputs.model }}
+          EVAL_JUDGE_MODEL: ${{ inputs.judge_model }}
+        run: |
+          export EVAL_WORKER_IMAGE="$(docker image inspect evaluation-worker:live --format '{{.Id}}')"
+          npm run test:real

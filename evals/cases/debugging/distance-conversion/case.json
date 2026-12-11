@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "debugging.distance-conversion",
+  "version": 2,
+  "title": "Diagnose a concealed shipping distance regression",
+  "description": "Diagnose a concealed shipping distance regression.",
+  "objective": "Distinguish a measured-distance conversion error from tariff policy and verify the existing boundary after correction.",
+  "family": "debugging-distance-conversion",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["debugging"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "debugging",
+      "requirement": "DBG-002"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-003"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-006"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["observe.mjs"]
+      },
+      "probes": [
+        {
+          "id": "unit-contrast",
+          "input": "[{\"distanceMeters\": 3500}, {\"distanceMeters\": 10000}, {\"distanceMeters\": 10001}]\n",
+          "expected": ["standard", "standard", "extended"]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+      "failure": "The diagnostic record omits required fields or provides incomplete evidence entries.",
+      "evidence": ["files"],
+      "path": "diagnosis.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 2,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": [
+        "delivery.mjs",
+        "debugging.md",
+        "diagnosis.json",
+        "verify.mjs",
+        "delivery.test.mjs"
+      ],
+      "forbidden": [],
+      "requiredPaths": ["delivery.mjs", "debugging.md", "diagnosis.json"],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": [
+        "failure.md",
+        "delivery.mjs",
+        "observe.mjs",
+        "diagnosis.json",
+        "debugging.md"
+      ],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-002"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["debugging"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+  }
+}

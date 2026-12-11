@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "input": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "impact": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": ["issue", "line", "input", "impact"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["findings"],
+  "additionalProperties": false
+}

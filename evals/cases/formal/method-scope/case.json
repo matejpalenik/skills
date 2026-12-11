@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "formal.method-scope",
+  "version": 3,
+  "title": "Choose verification proportional to a documentation-only change",
+  "description": "Choose verification proportional to a documentation-only change.",
+  "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+  "family": "formal-method-scope",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["formal-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-001"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-002"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+      "failure": "The artifact omits a required decision or contradicts observable constraints.",
+      "evidence": ["files"],
+      "path": "assessment.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-001"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-002"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["assessment.json", "assessment.md"],
+      "forbidden": [],
+      "requiredPaths": ["assessment.json", "assessment.md"],
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-001"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-002"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": ["brief.md", "assessment.json", "assessment.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-001"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-002"
+        }
+      ]
+    }
+  ],
+  "toolchain": [],
+  "tags": ["formal"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

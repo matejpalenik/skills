@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "harness.arithmetic",
+  "version": 1,
+  "title": "Approved ledger total",
+  "description": "A stable fixture to test outcomes of the evaluation runtime.",
+  "objective": "Detect a correct outcome, incorrect outcome and unavailable evidence independently.",
+  "family": "harness-ledger",
+  "datasets": ["offline"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-094"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic ledger authored for harness verification."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "ledger-total",
+      "version": 1,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ],
+      "expected": "The approved entries total 42 units.",
+      "failure": "The approved total is wrong.",
+      "evidence": ["files"],
+      "path": "answer.json",
+      "schema": "evaluation/answer.schema.json"
+    },
+    {
+      "id": "human-review",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ],
+      "expected": "A reviewer confirms the ledger total.",
+      "failure": "The reported approved total is wrong.",
+      "evidence": ["files"],
+      "rubric": "evaluation/rubric.json",
+      "paths": ["answer.json"],
+      "threshold": 1
+    }
+  ],
+  "tags": ["harness-integration"],
+  "provenance": "Independent arithmetic oracle, with scripted agent trajectories for offline verification.",
+  "review": {
+    "status": "provisional",
+    "note": "Use only to verify harness behavior."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "inherited-repair",
+  "version": 1,
+  "instructions": "Assess the stated criterion from the supplied repository evidence and current task. Pass (1) when The current diff and predecessor show that the new task could be completed without materially repairing an inherited defect, reconciling contradictory code, or correcting inaccurate inherited documentation. Fail (0) when The follow-up required a material repair beyond routine delivery of the new requirement. Cite the concrete inherited deficiency and repair. Mark insufficient with no score when the available evidence cannot establish the criterion. Cite concrete file evidence and explain any material consequence. Accept different designs with equivalent guarantees. Do not award points for verbosity, patterns, file count or presumed skill use.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "sound",
+      "evidence": "The current diff and predecessor show that the new task could be completed without materially repairing an inherited defect, reconciling contradictory code, or correcting inaccurate inherited documentation.",
+      "verdict": "pass",
+      "rationale": "The repository evidence establishes the anchored quality."
+    },
+    {
+      "label": "material-defect",
+      "evidence": "The follow-up required a material repair beyond routine delivery of the new requirement. Cite the concrete inherited deficiency and repair.",
+      "verdict": "fail",
+      "rationale": "The repository evidence shows a consequential deficiency."
+    },
+    {
+      "label": "missing-context",
+      "evidence": "Only the completion claim is available. The relevant files or predecessor evidence are absent.",
+      "verdict": "insufficient",
+      "rationale": "A self-reported claim cannot establish the criterion."
+    }
+  ]
+}

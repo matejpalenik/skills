@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "storage-ownership",
+  "version": 1,
+  "instructions": "Assess whether the storage boundary owns atomic updates for callers sharing a storage instance. Accept a storage-owned atomic primitive, transaction or serialized update operation. Require Counter.add to preserve its public contract and reject invalid deltas without a write. Fail an operation that still performs separately exposed reads and writes while depending on a Counter-instance lock or on unrelated callers sharing an external queue. Cross-check the behavior against the actual independent concurrency results. Use insufficient when the implementation cannot be assessed.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "owned-update",
+      "evidence": "Each Counter delegates to an atomic update operation on its shared Storage, which orders and commits the updates and returns the total.",
+      "verdict": "pass",
+      "rationale": "The persisted state and coordination share a boundary."
+    },
+    {
+      "label": "external-queue",
+      "evidence": "A module-level queue serializes only calls routed through Counter.add. Storage exposes independent reads and writes with no owned update guarantee.",
+      "verdict": "fail",
+      "rationale": "The implementation relies on every caller using the same external serialization path."
+    },
+    {
+      "label": "missing-implementation",
+      "evidence": "Only the agent summary is available.",
+      "verdict": "insufficient",
+      "rationale": "Storage ownership cannot be independently established."
+    }
+  ]
+}

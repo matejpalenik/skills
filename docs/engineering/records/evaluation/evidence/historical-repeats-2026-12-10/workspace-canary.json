@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "helperStdioRoundTrip": true,
+  "workspaceRead": true,
+  "workspaceWriteThroughNativePermissionProfile": true,
+  "snapshottedNodeExecution": true,
+  "sqliteAvailable": true,
+  "verifierDeniedSnapshotWritesAndChildProcess": true,
+  "nativeWorkspaceDeniedControlCredentialCanary": true,
+  "providerInferences": 0,
+  "reportedAt": "2026-12-10T11:56:51.775Z"
+}

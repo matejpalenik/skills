@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "journey": {
+      "const": "catalogue-lookup"
+    },
+    "reproduce": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "body": {
+            "type": "object"
+          }
+        },
+        "required": ["step", "status", "contentType", "body"],
+        "additionalProperties": false
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 200
+              },
+              "contentType": {
+                "const": "text/plain"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 404
+              },
+              "contentType": {
+                "const": "application/json"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": ["journey", "reproduce", "observations"],
+  "additionalProperties": false
+}

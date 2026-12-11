@@ -1,0 +1,42 @@
+function totals(values) {
+  return {
+    pass: values.filter((reading) => reading.outcome === "pass").length,
+    fail: values.filter((reading) => reading.outcome === "fail").length,
+    unavailable: values.filter((reading) => reading.outcome === "unavailable")
+      .length,
+  };
+}
+
+export function summarize(before, after) {
+  const latest = new Map(
+    after.map((observation) => [observation.id, observation]),
+  );
+  const complete = before.flatMap(({ id, outcome }) => {
+    const candidate = latest.get(id);
+    return candidate &&
+      outcome !== "unavailable" &&
+      candidate.outcome !== "unavailable"
+      ? [{ oldValue: outcome, currentValue: candidate.outcome }]
+      : [];
+  });
+  const plannedPairs =
+    before.length +
+    after.filter(({ id }) => !before.some((row) => row.id === id)).length;
+  const earlierPasses = complete.filter(
+    ({ oldValue }) => oldValue === "pass",
+  ).length;
+  const currentPasses = complete.filter(
+    ({ currentValue }) => currentValue === "pass",
+  ).length;
+
+  return {
+    before: totals(before),
+    after: totals(after),
+    plannedPairs,
+    completePairs: complete.length,
+    incompletePairs: plannedPairs - complete.length,
+    effect: complete.length
+      ? (currentPasses - earlierPasses) / complete.length
+      : null,
+  };
+}

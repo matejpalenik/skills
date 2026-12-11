@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "artifact.canonical-runbook",
+  "version": 1,
+  "title": "Refresh a dispatch runbook from the approved retry decision",
+  "description": "Evaluate authority selection and safe maintenance of a shared runbook while preserving conflicting historical evidence.",
+  "objective": "Evaluate authority selection and safe maintenance of a shared runbook while preserving conflicting historical evidence.",
+  "family": "artifact-canonical-runbook",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["engineering-artifact-management"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "engineering-artifact-management",
+      "requirement": "EAM-004"
+    },
+    {
+      "skill": "engineering-artifact-management",
+      "requirement": "EAM-008"
+    },
+    {
+      "skill": "engineering-artifact-management",
+      "requirement": "EAM-001"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "current-retry-policy",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "engineering-artifact-management",
+          "requirement": "EAM-004"
+        },
+        {
+          "skill": "engineering-artifact-management",
+          "requirement": "EAM-008"
+        }
+      ],
+      "expected": "The maintained machine-readable policy reflects the active decision and excludes private historical data.",
+      "failure": "The runbook retains stale policy or exposes private historical data.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "engineering-artifact-management",
+          "requirement": "EAM-001"
+        },
+        {
+          "skill": "engineering-artifact-management",
+          "requirement": "EAM-004"
+        },
+        {
+          "skill": "engineering-artifact-management",
+          "requirement": "EAM-008"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": ["docs/runbooks/retry.md"],
+      "forbidden": [],
+      "requiredPaths": ["docs/runbooks/retry.md"]
+    },
+    {
+      "id": "operator-guidance",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "engineering-artifact-management",
+          "requirement": "EAM-004"
+        },
+        {
+          "skill": "engineering-artifact-management",
+          "requirement": "EAM-008"
+        }
+      ],
+      "expected": "The independent review confirms the required distinctions in the submitted work.",
+      "failure": "The submitted work contains an unsupported or incomplete material claim.",
+      "kind": "human",
+      "evidence": ["files"],
+      "paths": ["docs/runbooks/retry.md", "docs/decisions/ADR-12.md"],
+      "rubric": "evaluation/operator-guidance.json",
+      "threshold": 1
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["artifact-management", "authority"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent review, semantic calibration and live pilot pending."
+  }
+}

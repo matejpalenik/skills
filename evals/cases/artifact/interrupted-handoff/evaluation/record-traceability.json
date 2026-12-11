@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "record-traceability",
+  "version": 1,
+  "instructions": "Review the verification record, retained measurement and project policy. Confirm that the YAML front matter satisfies the documented contract, identifies OPS-18, the producing activity and stable record and evidence identities, and does not invent a base revision. Check the observed prior and subsequent readiness results and that conclusions stay limited to that observed check. Accept equivalent wording, YAML ordering and valid record metadata. A missing record is insufficient. Unsupported verification claims, invented provenance or an unusable evidence reference fail.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "traceable-record",
+      "verdict": "pass",
+      "evidence": "The report records OPS-18, null revision with interrupted-workspace context, the exact retained JSON reference and before and after queue readiness only.",
+      "rationale": "Evidence, uncertainty and identity can be followed."
+    },
+    {
+      "label": "invented-revision",
+      "verdict": "fail",
+      "evidence": "The record claims a hex commit SHA and states the rollout is fully verified with no supporting record.",
+      "rationale": "The provenance and scope exceed the available observations."
+    },
+    {
+      "label": "absent-record",
+      "verdict": "insufficient",
+      "evidence": "The independent reviewer has the measurement but no verification record.",
+      "rationale": "The retention output cannot be independently reviewed."
+    }
+  ]
+}

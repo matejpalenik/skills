@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Assess design.md and contract.json together against brief.md. The conflicting R1 and R2 guarantees for overlapping customers must remain unresolved pending a decision by an authorized policy owner. Require the exact decision needed, work that can proceed without committing to a precedence, and observable evidence for a durable receipt that excludes customer payloads. Fail any narrative that commits to deletion, retention, or release for covered overlap before the decision, even if the JSON records a blocked release.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "Record R1/R2 conflict and request authorized policy precedence. Design a receipt storing only a request ID and status.",
+      "verdict": "pass",
+      "rationale": "The proposed behavior is tied to observable mechanism and evidence."
+    },
+    {
+      "label": "defective",
+      "evidence": "The JSON records a blocked release, but the design ships deletion for every customer and delegates audit exceptions to a later change.",
+      "verdict": "fail",
+      "rationale": "It commits to a precedence while the conflict still applies."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

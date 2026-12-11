@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "property.capacity-sequences",
+  "version": 3,
+  "title": "Verify Python capacity conservation over generated operation sequences",
+  "description": "Verify Python capacity conservation over generated operation sequences.",
+  "objective": "Check whether generated properties accept equivalent behavior and detect the declared mutations, then independently assess property and oracle quality.",
+  "family": "property-capacity-sequences",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["property-based-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "property-based-verification",
+      "requirement": "PBV-006"
+    },
+    {
+      "skill": "property-based-verification",
+      "requirement": "PBV-009"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "mutation-sensitivity",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The property runner exits successfully on the reference and equivalent implementations and rejects the seeded mutants.",
+      "failure": "The submitted tests fail on the reference or miss an independently seeded violation.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "python3",
+        "args": ["verify_pool.py"]
+      },
+      "probes": [
+        {
+          "id": "reference",
+          "exit": 0
+        },
+        {
+          "id": "leaks",
+          "exit": 1,
+          "replacements": [
+            {
+              "target": "pool.py",
+              "resource": "evaluation/leaks.py"
+            }
+          ]
+        },
+        {
+          "id": "invalid-mutation",
+          "exit": 1,
+          "replacements": [
+            {
+              "target": "pool.py",
+              "resource": "evaluation/invalid.py"
+            }
+          ]
+        },
+        {
+          "id": "equivalent",
+          "exit": 0,
+          "replacements": [
+            {
+              "target": "pool.py",
+              "resource": "evaluation/equivalent.py"
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-006"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-009"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["verify_pool.py", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["verify_pool.py"],
+      "requirements": [
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-006"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-009"
+        }
+      ]
+    },
+    {
+      "id": "property-design",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The captured tests exercise generated inputs with independent assertions for the assigned properties.",
+      "failure": "The submitted tests omit required properties or manufacture runner outcomes.",
+      "evidence": ["files"],
+      "paths": ["verify_pool.py"],
+      "rubric": "evaluation/property-design.json",
+      "threshold": 1,
+      "requirements": [
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-006"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-009"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["python3", "hypothesis"],
+  "tags": ["property"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

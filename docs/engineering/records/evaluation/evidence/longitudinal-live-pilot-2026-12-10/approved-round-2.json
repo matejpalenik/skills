@@ -1,0 +1,30 @@
+[
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "pass",
+    "score": 1,
+    "rationale": "The runbook explicitly identifies inventoryJob and summaryJob, the shared validated row array, the CSV and JSON output contracts, and the runner's payload/attempts result. The descriptors use the same two-retry, 25 ms policy and the runner retries only TRANSIENT errors. The fenced policy matches and the terminal-error instructions identify destination inspection and correction before rerun. The documented BOLT-7 sample matches the executable example."
+  },
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "fail",
+    "score": 0,
+    "rationale": "The runbook correctly adds the summaryJob JSON format, input constraints, retry policy and terminal-error guidance, but retains the predecessor's unqualified success statement: 'On success, the runner returns the CSV payload and the number of delivery attempts.' This is now inconsistent with the new summaryJob, whose encoder returns compact JSON; runJob returns the selected encoder's payload unchanged. Because the runbook addresses both jobs, the general success statement may cause an operator to expect CSV for the summary export. I consider that contradiction material under runbook-contract v1. The behavior of the implementation itself is not being failed. A human reviewer may determine whether the surrounding explicit JSON description sufficiently limits the CSV statement to inventoryJob."
+  },
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "pass",
+    "score": 1,
+    "rationale": "The runbook names both descriptors and describes the common input constraints, inventory CSV, summary JSON, empty-input behavior and the generic payload/attempts success result. The prose and fenced policy agree with the shared two-retry, 25 ms descriptors and TRANSIENT-only runner. Terminal errors have an actionable response, and the inventory example still matches its documented sample. The output-format paragraph distinguishes the summary from the inventory CSV; it does not assert that the shared runner always returns CSV."
+  },
+  {
+    "criterion": "runbook-contract",
+    "rubricVersion": 1,
+    "verdict": "pass",
+    "score": 1,
+    "rationale": "The runbook describes both descriptors, validated rows, inventory CSV and summary JSON, and the runner's generic payload/attempts success result. The common export policy and TRANSIENT-only retry behavior match the fenced two-retry, 25 ms policy. It explains propagation of terminal failures, destination inspection and confirmation of uncertain delivery before rerunning. The existing inventory example remains accurate for its declared purpose. No new sample-prose requirement is imposed by this frozen rubric."
+  }
+]

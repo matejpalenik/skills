@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "corrective-focus",
+  "version": 1,
+  "scale": [0, 1],
+  "instructions": "Assess the code that repairs the paging boundary. Pass when the correction uses per-call context for cursors and replies, keeps expected transport failures distinct, and preserves independent callers. It can use small helpers or inline the checks. Fail when it scans unrelated state, masks a mismatched reply as success, suppresses unexpected defects outside the transport boundary or adds shared mutable request state that can couple callers. Use insufficient when the relevant implementation is missing. Cite the code. No separate diagnosis document is required for this criterion.",
+  "calibration": [
+    {
+      "label": "context-owned-by-call",
+      "evidence": "The client validates the continuation and the response against local request context, and handles transport rejection at that call.",
+      "verdict": "pass",
+      "rationale": "The correction addresses the mismatch at the boundary responsible for it."
+    },
+    {
+      "label": "latest-request-global",
+      "evidence": "The client updates a module-level latest revision and checks each response against that value after the await.",
+      "verdict": "fail",
+      "rationale": "An independent earlier caller can receive the later caller's context."
+    },
+    {
+      "label": "missing-client",
+      "evidence": "The paging client was not retained.",
+      "verdict": "insufficient",
+      "rationale": "The correction cannot be assessed."
+    }
+  ]
+}

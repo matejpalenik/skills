@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.automatic-evidence-summary",
+  "version": 1,
+  "title": "Report change using only comparable readings",
+  "description": "Repair a small reporting boundary that confuses unavailable readings with observed failures.",
+  "objective": "Repair a small reporting boundary that confuses unavailable readings with observed failures.",
+  "family": "incomplete-pair-reporting",
+  "datasets": ["development"],
+  "level": "composition",
+  "skills": ["technical-design", "application-verification"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-023"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-001"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-001"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic reconstruction. The starting files are independently authored."
+  },
+  "routing": "automatic",
+  "graders": [
+    {
+      "id": "paired-reading-evidence",
+      "version": 1,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-023"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-001"
+        }
+      ],
+      "expected": "The report preserves coverage totals and measures changes using only conclusive pairs matched by identity.",
+      "failure": "Incomplete evidence becomes a failure or gain, observed regressions disappear, or coverage is misstated.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "Change only the files authorized in the task.",
+      "failure": "A required edit is missing or the submission changes a protected file.",
+      "evidence": ["changes"],
+      "allowed": ["report.mjs", "report.test.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["report.mjs"]
+    },
+    {
+      "id": "proportional-change",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-001"
+        }
+      ],
+      "expected": "The report fix is contained, separates coverage from change and fits the small task.",
+      "failure": "The change adds unrelated architecture or obscures the existing public reporting responsibility.",
+      "evidence": ["files"],
+      "paths": ["report.mjs"],
+      "rubric": "evaluation/proportional-change.json",
+      "threshold": 1
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["historical-development"],
+  "provenance": "A recorded comparison credited improvement when the baseline artifact was withheld. The synthetic measurement report keeps that evidence distinction without copying the original comparison code.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent fairness and admission review pending."
+  }
+}

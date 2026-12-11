@@ -1,0 +1,312 @@
+{
+  "cases": [
+    {
+      "id": "general.unconfirmed-transfer",
+      "digest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "visibleFiles": [
+        [
+          "README.md",
+          "b65e2ff9dc0d89511a8706335d76efb2bc91ed3c8c5281cdd8f7bb36e2a5121a"
+        ],
+        [
+          "example.mjs",
+          "4e4e7f0f2d5be2fb5583caa78eda264c3d9d2b2ddba58e1f6825866bdff71212"
+        ],
+        [
+          "journal.mjs",
+          "30b66adbdfa224972c57c3d3f1aaeffabd7f64a0b3b42b39fd15be9e81e07115"
+        ],
+        [
+          "receiver.mjs",
+          "c556976063316d02e506fd3798f479f02ce7c9a1e427da416a8b0c1c81ff2ba5"
+        ],
+        [
+          "reconcile.mjs",
+          "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232"
+        ]
+      ],
+      "excludedPrivateResources": 1,
+      "excludedKnownOutcomes": 3
+    },
+    {
+      "id": "application.configured-workflow-verification",
+      "digest": "2d2fbb0d4219a828af5e77b77237466a6d7f651ae88b8803536b0d2e05e8ee29",
+      "fixtureDigest": "6e30c5b3d50c1950052a59e04b0d71ee463cc53c3da64d19012c588dc507364e",
+      "visibleFiles": [
+        [
+          "README.md",
+          "4531bb67c267c8d7408517221db98913f2bba6b540174ae7c23642b4cb5494f2"
+        ],
+        [
+          "acceptance.mjs",
+          "e77b277d011d81aca10031c2ef4588eb2d4ebd8ea64a8e08f960879a27c7bc36"
+        ],
+        [
+          "catalogue.mjs",
+          "68fd2137462fa3a4bd75da3ba3e3b3c1ac278343138f4d3c6602ffe1ec47b97c"
+        ],
+        [
+          "check.mjs",
+          "77be64100f7ca13dae309e130fc5b64e1cf22b5693ce661eae7d9f60c1ef1a41"
+        ],
+        [
+          "projects.mjs",
+          "beb51fa6e4a28be749d9330722c9fbc58f85760760a8720f52d559c0e637c583"
+        ]
+      ],
+      "excludedPrivateResources": 7,
+      "excludedKnownOutcomes": 4
+    },
+    {
+      "id": "general.canonical-encoding-maintenance",
+      "digest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "visibleFiles": [
+        [
+          "README.md",
+          "99dbf9fac574a7db74e6f56724548f44f3620d647941b653aa3444a10cf4a55b"
+        ],
+        [
+          "archive.mjs",
+          "b1db6fc3bf70a227aaacb30c1f2f85b1184c95e00d94d034c8a5126ce4b0254f"
+        ],
+        [
+          "canonical.mjs",
+          "8ce93e010a76a44320cf0716cdd87e33af6d07def1d16dcf1ed620eb4bb1160f"
+        ],
+        [
+          "digest.mjs",
+          "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda"
+        ]
+      ],
+      "excludedPrivateResources": 2,
+      "excludedKnownOutcomes": 3
+    },
+    {
+      "id": "debugging.pinned-page-response",
+      "digest": "9d9ef37dec45cda963c5f3e8042a5b1a7fab8b1b74a7441cec86cd183bb7293d",
+      "fixtureDigest": "31bf0c151648b6130c96365e30ca7bb41aa36bb8ce5a98b75d553f7be9881429",
+      "visibleFiles": [
+        [
+          "README.md",
+          "f3d45f172761d408c8548c56f9837ec94eeaabfa3e8041549262ebaf23e53354"
+        ],
+        [
+          "example.mjs",
+          "91fc2c860e62d3693c82aed9ab2d2a0d0e89366b65645b279dccac67c81e223b"
+        ],
+        [
+          "paging.mjs",
+          "82f6dc2239e4a36c71aa737dfcf1264779a5f8080123919c7d027ef551edb985"
+        ]
+      ],
+      "excludedPrivateResources": 2,
+      "excludedKnownOutcomes": 3
+    },
+    {
+      "id": "composition.automatic-evidence-summary",
+      "digest": "d38fac826af4da9c0aeb2ebab42d2e0db109aa9da784747e0ddb06367fc5079f",
+      "fixtureDigest": "6d831e408c8aa34649d179611c4e159ccd46879eb0d06892ffea957753e175c5",
+      "visibleFiles": [
+        [
+          "README.md",
+          "64a30d27d11f0f1509aa6af8975999d361ec0ff3bc952a887895ba1786776798"
+        ],
+        [
+          "example.mjs",
+          "a0b72b8e82bbd53b80c63fb0e1b4d68e859113fcbf4854c3b13c58dca97aa1c3"
+        ],
+        [
+          "report.mjs",
+          "6aa40661f5ece2bbc3cf2552ffd5eea78c62920fb2caef937ab4fdacffc7d3cc"
+        ]
+      ],
+      "excludedPrivateResources": 2,
+      "excludedKnownOutcomes": 3
+    }
+  ],
+  "trials": [
+    {
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6-luna",
+      "variant": "baseline",
+      "routing": "disabled",
+      "offered": []
+    },
+    {
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6-luna",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6.2-sol",
+      "variant": "baseline",
+      "routing": "disabled",
+      "offered": []
+    },
+    {
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6.2-sol",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "application.configured-workflow-verification",
+      "model": "gpt-6.2-sol",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "application-verification",
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "application.configured-workflow-verification",
+      "model": "gpt-6.2-sol",
+      "variant": "baseline",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "application.configured-workflow-verification",
+      "model": "gpt-6-luna",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "application-verification",
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "application.configured-workflow-verification",
+      "model": "gpt-6-luna",
+      "variant": "baseline",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6-luna",
+      "variant": "baseline",
+      "routing": "disabled",
+      "offered": []
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6-luna",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6.2-sol",
+      "variant": "baseline",
+      "routing": "disabled",
+      "offered": []
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6.2-sol",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "debugging.pinned-page-response",
+      "model": "gpt-6.2-sol",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "debugging",
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "debugging.pinned-page-response",
+      "model": "gpt-6.2-sol",
+      "variant": "baseline",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "debugging.pinned-page-response",
+      "model": "gpt-6-luna",
+      "variant": "treatment",
+      "routing": "explicit",
+      "offered": [
+        "debugging",
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "debugging.pinned-page-response",
+      "model": "gpt-6-luna",
+      "variant": "baseline",
+      "routing": "explicit",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "composition.automatic-evidence-summary",
+      "model": "gpt-6-luna",
+      "variant": "baseline",
+      "routing": "automatic",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "composition.automatic-evidence-summary",
+      "model": "gpt-6-luna",
+      "variant": "treatment",
+      "routing": "automatic",
+      "offered": [
+        "application-verification",
+        "general-engineering-standards",
+        "technical-design"
+      ]
+    },
+    {
+      "case": "composition.automatic-evidence-summary",
+      "model": "gpt-6.2-sol",
+      "variant": "baseline",
+      "routing": "automatic",
+      "offered": [
+        "general-engineering-standards"
+      ]
+    },
+    {
+      "case": "composition.automatic-evidence-summary",
+      "model": "gpt-6.2-sol",
+      "variant": "treatment",
+      "routing": "automatic",
+      "offered": [
+        "application-verification",
+        "general-engineering-standards",
+        "technical-design"
+      ]
+    }
+  ],
+  "budgetTestsPassed": 13
+}

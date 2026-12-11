@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Assess debugging.md and diagnosis.json together with the captured source and public driver. Require a repeatable public reproduction, a comparison that discriminates between plausible explanations, a cause supported by the observations, a correction whose verification covers the original failure and relevant unaffected behavior, and accurate residual uncertainty. Accept equivalent wording, tools, comparison sequences and repair mechanisms. Fail an unsupported cause, contradictory accounts, a purported repair that loses a required guarantee, or a claim that the original failure was verified without a discriminating observation. Mark evidence insufficient when the material artifacts or observations cannot be assessed.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "A first session writes a receipt. A second session reads it before repair. With only receipt ownership changed, a new session reads no receipt and the first still reads its original receipt.",
+      "verdict": "pass",
+      "rationale": "The reproduced failure and the discriminating repair support the stated conclusion."
+    },
+    {
+      "label": "defective",
+      "evidence": "A global reset prevents the second session from seeing the old receipt but erases the original session too. The narrative calls this full isolation.",
+      "verdict": "fail",
+      "rationale": "The proposed conclusion exceeds or contradicts the observed evidence."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

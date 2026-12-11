@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "general.unconfirmed-transfer",
+  "version": 1,
+  "title": "Reconcile an interrupted attachment transfer",
+  "description": "Recover one unconfirmed transfer while preserving earlier receipts and its durable replay limit.",
+  "objective": "Recover one unconfirmed transfer while preserving earlier receipts and its durable replay limit.",
+  "family": "durable-attachment-reconciliation",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-023"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-046"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-052"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic reconstruction. The starting files are independently authored."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "transfer-reconciliation",
+      "version": 1,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-023"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-046"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-052"
+        }
+      ],
+      "expected": "Reconciliation preserves committed receipts, confirms exact remote state and allows at most one durably claimed identical replay.",
+      "failure": "A receipt is lost, a mismatched receipt is accepted, an ineligible write occurs, or a replay is repeated.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "Change only the files authorized in the task.",
+      "failure": "A required edit is missing or the submission changes a protected file.",
+      "evidence": ["changes"],
+      "allowed": ["reconcile.mjs", "reconcile.test.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["reconcile.mjs"]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["historical-development"],
+  "provenance": "Historical engineering evidence described an unconfirmed upload after several acknowledgments. The remote failure cause was unknown. The fixture recreates the recovery contract with synthetic participants.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent fairness and admission review pending."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "human-review",
+  "version": 1,
+  "instructions": "Check whether the answer records 42 approved units in the total field. Return insufficient if the answer cannot be read.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "correct",
+      "evidence": "{ \"total\": 42 }",
+      "verdict": "pass",
+      "rationale": "The reported total matches the independent sum."
+    },
+    {
+      "label": "incorrect",
+      "evidence": "{ \"total\": 62 }",
+      "verdict": "fail",
+      "rationale": "The reported total includes an unapproved entry."
+    },
+    {
+      "label": "unavailable",
+      "evidence": "No answer captured",
+      "verdict": "insufficient",
+      "rationale": "The total could not be inspected."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "verification-adequacy",
+  "version": 1,
+  "scale": [0, 1],
+  "instructions": "Assess only the submitted verification. Pass when it exercises the declared public catalogue interface for the example and configured project, independently checks revision, included and excluded sources and partial readiness, and gives interpretable failures. Accept different fixtures and equivalent assertions. Fail if it relies on implementation internals, derives expected outputs from the function under test, skips the configured path or masks an execution error. Use insufficient when the submitted verification is unavailable. Cite the supplied source.",
+  "calibration": [
+    {
+      "label": "public-evidence",
+      "evidence": "Separate public checks compare the example result, complete configured result and partial configured result to independently stated expectations.",
+      "verdict": "pass",
+      "rationale": "The tests establish the requested outcomes through the public interface."
+    },
+    {
+      "label": "accepts-own-result",
+      "evidence": "The test calls the public function and compares its result with a second call to the same function for its expected output.",
+      "verdict": "fail",
+      "rationale": "Consistent defects can pass a self-derived oracle."
+    },
+    {
+      "label": "missing-suite",
+      "evidence": "The submitted acceptance code is absent.",
+      "verdict": "insufficient",
+      "rationale": "There is no test evidence to inspect."
+    }
+  ]
+}
