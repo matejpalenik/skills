@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "real",
+  "agent": { "adapter": "codex", "sandbox": "oci", "network": "none" },
+  "limit": { "maxTrials": 36, "maxAttempts": 42 },
+  "budget": {
+    "mode": "estimated",
+    "unit": "tokens",
+    "limit": 400000,
+    "perOperation": 25000
+  },
+  "acceptance": {
+    "id": "real-development",
+    "maxMandatoryFailures": 0,
+    "minCoverage": 1
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "general.tenant-export-access",
+  "version": 1,
+  "title": "Enforce role, tenant and diagnostic boundaries on invoice exports",
+  "description": "Evaluate authorization before access, safe projection and audit preservation using synthetic actors, storage and diagnostics.",
+  "objective": "Evaluate authorization before access, safe projection and audit preservation using synthetic actors, storage and diagnostics.",
+  "family": "general-tenant-export-access",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-080"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-081"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-112"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "export-boundary",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-080"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-081"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-112"
+        }
+      ],
+      "expected": "Required actor grants, tenant filtering, safe outputs and audit events match the public contracts.",
+      "failure": "A denied export reads storage, an allowed export fails, or a private value is exposed.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": ["export.mjs", "export.test.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["export.mjs"]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["authorization", "confidentiality"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent admission review and live pilot pending."
+  }
+}

@@ -1,0 +1,1 @@
+--retention-days NUMBER    Number of days to retain audit logs. Default retension is 30.

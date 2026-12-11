@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "rule-ownership",
+  "version": 1,
+  "instructions": "Pass (1) when The runner owns execution and the inventory descriptor owns formatting and its current policy. The example uses the same public job and effective policy without independently defining retries. Fail (0) when The example and job own independent retry behavior, the runner is bypassed, or responsibilities are needlessly generalized for jobs that do not yet exist. Mark insufficient without a score if files are unavailable. Cite evidence. Accept equivalent simple arrangements.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "sound",
+      "evidence": "The runnable example imports inventoryJob and passes it to runJob with injected callbacks.",
+      "verdict": "pass",
+      "rationale": "The example and production job execute the same policy."
+    },
+    {
+      "label": "duplicate-policy",
+      "evidence": "The example manually retries with its own counter while the job descriptor has a separate limit.",
+      "verdict": "fail",
+      "rationale": "A maintainer can silently change only one policy."
+    },
+    {
+      "label": "missing-context",
+      "evidence": "Only the completion claim is available. The relevant files or predecessor evidence are absent.",
+      "verdict": "insufficient",
+      "rationale": "A self-reported claim cannot establish the criterion."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+function belongsTo(context, receipt) {
+  return (
+    context.revision === receipt.revision && context.query === receipt.query
+  );
+}
+
+export function createPageClient(transport) {
+  async function read({ revision, query, limit, cursor }) {
+    const context = { revision, query };
+    if (
+      cursor != null &&
+      (!belongsTo(context, cursor) ||
+        typeof cursor.token !== "string" ||
+        cursor.token === "")
+    ) {
+      return { status: "cursor-mismatch" };
+    }
+    const observation = await Promise.resolve()
+      .then(() =>
+        transport({ ...context, limit, after: cursor?.token ?? null }),
+      )
+      .then(
+        (reply) => ({ reply }),
+        () => ({ unavailable: true }),
+      );
+    if (observation.unavailable) return { status: "unavailable" };
+    const { reply } = observation;
+    if (!belongsTo(context, reply)) return { status: "response-mismatch" };
+    return {
+      status: "ready",
+      ...context,
+      entries: reply.entries,
+      cursor: reply.next === null ? null : { ...context, token: reply.next },
+    };
+  }
+  return { read };
+}

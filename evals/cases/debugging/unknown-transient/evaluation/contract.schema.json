@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "rootCause": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "state": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "experiments": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "hypothesis": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "observation": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": ["hypothesis", "observation"],
+        "additionalProperties": false
+      }
+    },
+    "remainingUncertainty": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": ["rootCause", "state", "experiments", "remainingUncertainty"],
+  "additionalProperties": false
+}

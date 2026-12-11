@@ -1,0 +1,4335 @@
+[
+  {
+    "skill": "application-verification",
+    "digest": "942c24544185c2fddea60fd947a69e752e550ed7d231f5156b1bf14ca934e8e2",
+    "status": "defined",
+    "cases": [
+      "application.basket-lifecycle",
+      "application.customer-state",
+      "application.response-media-type",
+      "composition.automatic-fulfillment",
+      "composition.debugging-runtime-reset"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#engineering-standards",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#requirements-specification",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#reference-routing",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#completion",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-001",
+        "source": "references/discovery-and-journeys.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-002",
+        "source": "references/discovery-and-journeys.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-003",
+        "source": "references/discovery-and-journeys.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "application.response-media-type",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "AV-006",
+        "source": "references/driving-and-evidence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "application-access",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "AV-007",
+        "source": "references/driving-and-evidence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.response-media-type",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "AV-004",
+        "source": "references/environment.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-005",
+        "source": "references/environment.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-010",
+        "source": "references/reporting-and-maintenance.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-011",
+        "source": "references/reporting-and-maintenance.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.basket-lifecycle",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "application.customer-state",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "AV-012",
+        "source": "references/reporting-and-maintenance.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-008",
+        "source": "references/reusable-verification.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "AV-009",
+        "source": "references/reusable-verification.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "debugging",
+    "digest": "6fb49cb08e745b8c878bf7bf0a07c6acc929686c671d1041c12b7511d169cb29",
+    "status": "defined",
+    "cases": [
+      "composition.automatic-copy-edit",
+      "composition.automatic-fulfillment",
+      "composition.debugging-runtime-reset",
+      "debugging.distance-conversion",
+      "debugging.unknown-transient",
+      "debugging.zero-override"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#engineering-standards",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#references",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#completion",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "DBG-005",
+        "source": "references/correction-and-closure.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "DBG-006",
+        "source": "references/correction-and-closure.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "DBG-001",
+        "source": "references/scientific-investigation.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "help-text",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "DBG-002",
+        "source": "references/scientific-investigation.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "DBG-003",
+        "source": "references/scientific-investigation.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "debugging-access",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-fulfillment",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.debugging-runtime-reset",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.distance-conversion",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.unknown-transient",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "debugging.zero-override",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "DBG-004",
+        "source": "references/scientific-investigation.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "engineering-artifact-management",
+    "digest": "b5558bbcef876ee81142bff763ea3bb040f89666686c0320f60ba1e844b22aac",
+    "status": "unevaluated",
+    "cases": [],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#applicability-and-precedence",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#requirements-specification",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#resources",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-001",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-002",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-003",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-004",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-005",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-006",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-007",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EAM-008",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#procedure",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#verification",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#default-repository-layout",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#classification-and-admission",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#skill-output-routing",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#naming-and-traceability",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#retention-and-closure",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#evidence-selection",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#retrieval",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/artifact-routing.md#examples",
+        "source": "references/artifact-routing.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "engineering-feedback",
+    "digest": "2ceb38a5449f17075eb854ddea507d5cd4de7cd80a3096850d06daa588ebc594",
+    "status": "unevaluated",
+    "cases": [],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#purpose",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#normative-language",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#resources",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-001",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-002",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-003",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-004",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-005",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-006",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-007",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-008",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "EF-009",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#procedure",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#completion-criteria",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#references",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "formal-verification",
+    "digest": "173c79d1d28f2d927c729fd3d910d8c607fa31321fc37385ccd846640a1d2395",
+    "status": "defined",
+    "cases": [
+      "composition.automatic-copy-edit",
+      "composition.automatic-fulfillment",
+      "composition.design-formal-seal",
+      "formal.claim-race",
+      "formal.method-scope",
+      "formal.reservation-model"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#requirements-specification",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#reference-routing",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#completion",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "FV-008",
+        "source": "references/code-and-constraint-verification.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "FV-009",
+        "source": "references/code-and-constraint-verification.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "FV-005",
+        "source": "references/implementation-correspondence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "FV-006",
+        "source": "references/implementation-correspondence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-007",
+        "source": "references/model-checking.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.claim-race",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.claim-race",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.reservation-model",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.reservation-model",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-001",
+        "source": "references/properties-and-specifications.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "help-text",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "no-formal-procedure",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.method-scope",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.method-scope",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.method-scope",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-002",
+        "source": "references/properties-and-specifications.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "formal.method-scope",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.method-scope",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.method-scope",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-003",
+        "source": "references/properties-and-specifications.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "formal.reservation-model",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.reservation-model",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-004",
+        "source": "references/properties-and-specifications.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "FV-010",
+        "source": "references/theorem-proving.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "FV-011",
+        "source": "references/verification-evidence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "formal.claim-race",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.claim-race",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.claim-race",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-012",
+        "source": "references/verification-evidence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "formal.claim-race",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.claim-race",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-013",
+        "source": "references/verification-evidence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "formal.reservation-model",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.reservation-model",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-014",
+        "source": "references/verification-maintenance.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "formal.claim-race",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "formal.reservation-model",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "FV-015",
+        "source": "references/verification-maintenance.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "general-engineering-standards",
+    "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+    "status": "defined",
+    "cases": [
+      "composition.automatic-copy-edit",
+      "composition.typescript-rate-plan",
+      "general.invoice-refactor",
+      "general.review-pages",
+      "general.shipping-threshold",
+      "harness.arithmetic"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#companion-skills",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#precedence",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#requirements-specification",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#standards-foundations",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#engineering-principles",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#architectural-pattern-selection",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#references",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#completion",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#templates",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/agent-workflow.md#scope",
+        "source": "references/agent-workflow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-101",
+        "source": "references/agent-workflow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-102",
+        "source": "references/agent-workflow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-107",
+        "source": "references/agent-workflow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-108",
+        "source": "references/agent-workflow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-115",
+        "source": "references/agent-workflow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-116",
+        "source": "references/agent-workflow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-117",
+        "source": "references/agent-workflow.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "general.review-pages",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.review-pages",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.review-pages",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "GE-001",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-002",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-007",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-009",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-010",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-011",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-012",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-013",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-014",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-015",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-016",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-017",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-018",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-042",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-104",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-106",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/architecture.md#review-and-enforcement",
+        "source": "references/architecture.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-021",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-023",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-024",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-035",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-036",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-037",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-038",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-039",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-040",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-041",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-075",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-076",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-077",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-079",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-080",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-081",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-103",
+        "source": "references/contracts-and-failures.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "help-text",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.invoice-refactor",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.invoice-refactor",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.invoice-refactor",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "general.review-pages",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.review-pages",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.review-pages",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "general.shipping-threshold",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.shipping-threshold",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.shipping-threshold",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "references/contracts-and-failures.md#verification",
+        "source": "references/contracts-and-failures.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-003",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-004",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-005",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-006",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-025",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-026",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-027",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-028",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-029",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-030",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-031",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-032",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-033",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-034",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-057",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-058",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-078",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/domain-model.md#review-and-enforcement",
+        "source": "references/domain-model.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-053",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-054",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-055",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-056",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-059",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-060",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-061",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-062",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-063",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-064",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-065",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-066",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/events.md#verification-and-official-contract-references",
+        "source": "references/events.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-008",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-022",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-067",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-068",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-069",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-070",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-071",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-072",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-073",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-074",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-083",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-084",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-085",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-086",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-087",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-114",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/implementation.md#review",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-119",
+        "source": "references/implementation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-043",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-044",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-045",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-046",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-047",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-048",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-049",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-050",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-051",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-052",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-113",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/persistence.md#verification-matrix",
+        "source": "references/persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-109",
+        "source": "references/security-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-110",
+        "source": "references/security-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-111",
+        "source": "references/security-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-112",
+        "source": "references/security-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/security-and-operations.md#verification",
+        "source": "references/security-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/standards.md#scope",
+        "source": "references/standards.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-118",
+        "source": "references/standards.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-089",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-090",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-091",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-092",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-093",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-094",
+        "source": "references/testing.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.invoice-refactor",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.invoice-refactor",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.invoice-refactor",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "general.shipping-threshold",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.shipping-threshold",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "general.shipping-threshold",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "harness.arithmetic",
+            "criterion": "ledger-total",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "harness.arithmetic",
+            "criterion": "human-review",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "GE-095",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-096",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-098",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "GE-105",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/testing.md#test-review-checklist",
+        "source": "references/testing.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "property-based-verification",
+    "digest": "81e79cb2adaf9e0be123056f577b68dd6decd3bc6722c473b8830f3353fbdb88",
+    "status": "defined",
+    "cases": [
+      "property.allocation-mutations",
+      "property.capacity-sequences",
+      "property.clamp-invariants"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#engineering-standards",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#requirements-specification",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#reference-routing",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#completion",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PBV-008",
+        "source": "references/evidence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "PBV-009",
+        "source": "references/evidence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "property.capacity-sequences",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.capacity-sequences",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.capacity-sequences",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "PBV-010",
+        "source": "references/evidence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PBV-004",
+        "source": "references/execution.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PBV-005",
+        "source": "references/execution.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PBV-006",
+        "source": "references/execution.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "property.capacity-sequences",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.capacity-sequences",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.capacity-sequences",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "PBV-007",
+        "source": "references/execution.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/fast-check.md#setup",
+        "source": "references/fast-check.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/fast-check.md#examples",
+        "source": "references/fast-check.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/fast-check.md#reproduction",
+        "source": "references/fast-check.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/fast-check.md#references",
+        "source": "references/fast-check.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/hypothesis.md#setup",
+        "source": "references/hypothesis.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/hypothesis.md#examples",
+        "source": "references/hypothesis.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/hypothesis.md#reproduction",
+        "source": "references/hypothesis.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/hypothesis.md#references",
+        "source": "references/hypothesis.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PBV-001",
+        "source": "references/properties-and-generators.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PBV-002",
+        "source": "references/properties-and-generators.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.allocation-mutations",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "PBV-003",
+        "source": "references/properties-and-generators.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "mutation-sensitivity",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "property.clamp-invariants",
+            "criterion": "property-design",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "skill": "python-engineering-standards",
+    "digest": "8e07b4546ed7beaf761fa337554210e0b238d69c809215e31554412cd72d8596",
+    "status": "defined",
+    "cases": [
+      "python.atomic-import",
+      "python.reserve-seats",
+      "python.routing-refactor"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#language-and-platform-specifications",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#implementation-standards",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#references",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-01",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-02",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-05",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-06",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-07",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-11",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-23",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-25",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-32",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-39",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-42",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-45",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-49",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-50",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/classes-and-oop.md#review",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-38",
+        "source": "references/configuration-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/configuration-and-operations.md#python-implementation-of-operational-guarantees",
+        "source": "references/configuration-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/configuration-and-operations.md#verification",
+        "source": "references/configuration-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-08",
+        "source": "references/contracts-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-33",
+        "source": "references/contracts-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-34",
+        "source": "references/contracts-and-validation.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "python.atomic-import",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.atomic-import",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.reserve-seats",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.reserve-seats",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "PY-35",
+        "source": "references/contracts-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/contracts-and-validation.md#native-immutable-mapping-with-pydantic-py081335",
+        "source": "references/contracts-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-47",
+        "source": "references/contracts-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-48",
+        "source": "references/contracts-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/contracts-and-validation.md#verification",
+        "source": "references/contracts-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-03",
+        "source": "references/domain-and-immutability.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-04",
+        "source": "references/domain-and-immutability.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "python.reserve-seats",
+            "criterion": "declared-domain-contract",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.reserve-seats",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.reserve-seats",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "PY-09",
+        "source": "references/domain-and-immutability.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-13",
+        "source": "references/domain-and-immutability.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-24",
+        "source": "references/domain-and-immutability.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-36",
+        "source": "references/domain-and-immutability.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-37",
+        "source": "references/domain-and-immutability.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-43",
+        "source": "references/domain-and-immutability.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "python.atomic-import",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.atomic-import",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.routing-refactor",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.routing-refactor",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.routing-refactor",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "references/domain-and-immutability.md#review",
+        "source": "references/domain-and-immutability.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-18",
+        "source": "references/execution-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-19",
+        "source": "references/execution-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/execution-and-persistence.md#conditional-unit-of-work-implementation-ge043052",
+        "source": "references/execution-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-22",
+        "source": "references/execution-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-41",
+        "source": "references/execution-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/execution-and-persistence.md#verification",
+        "source": "references/execution-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-14",
+        "source": "references/modules-and-imports.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-15",
+        "source": "references/modules-and-imports.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-16",
+        "source": "references/modules-and-imports.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-17",
+        "source": "references/modules-and-imports.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/modules-and-imports.md#review",
+        "source": "references/modules-and-imports.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-26",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-27",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-28",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-29",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-30",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-31",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/testing-and-tooling.md#verification-and-completion",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-10",
+        "source": "references/types-and-control-flow.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "python.routing-refactor",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.routing-refactor",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "python.routing-refactor",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "PY-12",
+        "source": "references/types-and-control-flow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-20",
+        "source": "references/types-and-control-flow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-21",
+        "source": "references/types-and-control-flow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-40",
+        "source": "references/types-and-control-flow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-44",
+        "source": "references/types-and-control-flow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "PY-46",
+        "source": "references/types-and-control-flow.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/types-and-control-flow.md#review",
+        "source": "references/types-and-control-flow.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "technical-design",
+    "digest": "7a429477e4962fd4380ffc128df33c3fb6c9910f6f94fea6cd72e9b93af7ca50",
+    "status": "defined",
+    "cases": [
+      "composition.automatic-copy-edit",
+      "composition.automatic-fulfillment",
+      "composition.design-formal-seal",
+      "design.conflicting-deletion",
+      "design.delivery-webhook",
+      "design.worker-lease"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#engineering-standards",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#requirements-specification",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#reference-routing",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#completion",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TD-008",
+        "source": "references/delivery-and-review.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TD-009",
+        "source": "references/delivery-and-review.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TD-010",
+        "source": "references/delivery-and-review.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TD-011",
+        "source": "references/delivery-and-review.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TD-006",
+        "source": "references/program-design.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TD-007",
+        "source": "references/program-design.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "tlc-observation",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.design-formal-seal",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "references/requirements-and-research.md#scope",
+        "source": "references/requirements-and-research.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TD-001",
+        "source": "references/requirements-and-research.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "help-text",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.automatic-copy-edit",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TD-002",
+        "source": "references/requirements-and-research.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.delivery-webhook",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TD-003",
+        "source": "references/requirements-and-research.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TD-004",
+        "source": "references/system-design.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.conflicting-deletion",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "structured-outcome",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "design.worker-lease",
+            "criterion": "engineering-judgment",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TD-005",
+        "source": "references/system-design.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  },
+  {
+    "skill": "typescript-engineering-standards",
+    "digest": "2f4704407e216160a11e8c0087171d6c85e0533cd3ce5c31988da48bc8e9b9a3",
+    "status": "defined",
+    "cases": [
+      "composition.typescript-rate-plan",
+      "typescript.concurrent-counter",
+      "typescript.message-boundary",
+      "typescript.reserve-credit"
+    ],
+    "reviewedCases": [],
+    "observations": [],
+    "requirements": [
+      {
+        "requirement": "SKILL.md#scope",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#language-and-platform-specifications",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#implementation-standards",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#references",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "SKILL.md#workflow",
+        "source": "SKILL.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-035",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-036",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-037",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-038",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-039",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-053",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-054",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-055",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-056",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-059",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-060",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-061",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-062",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-063",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-064",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-065",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-066",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-077",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-079",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-080",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-109",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-110",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-111",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-112",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/boundaries-and-operations.md#verification",
+        "source": "references/boundaries-and-operations.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-002",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-003",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-004",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-005",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-006",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-007",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-008",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-009",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-010",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-011",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-031",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-032",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/classes-and-oop.md#review",
+        "source": "references/classes-and-oop.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-067",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-068",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-069",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-071",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-072",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-073",
+        "source": "references/control-flow-and-async.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "storage-ownership",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TS-074",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-083",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-087",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-114",
+        "source": "references/control-flow-and-async.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-001",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-016",
+        "source": "references/domain-and-persistence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "typescript.reserve-credit",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.reserve-credit",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.reserve-credit",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TS-017",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-018",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-034",
+        "source": "references/domain-and-persistence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "composition.typescript-rate-plan",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.message-boundary",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.message-boundary",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.message-boundary",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.reserve-credit",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.reserve-credit",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.reserve-credit",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TS-042",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-043",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-044",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-045",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-046",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-047",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-048",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-049",
+        "source": "references/domain-and-persistence.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.concurrent-counter",
+            "criterion": "storage-ownership",
+            "method": "qualitative",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TS-050",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-051",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-052",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-057",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-078",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/domain-and-persistence.md#verification",
+        "source": "references/domain-and-persistence.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-012",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-013",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-014",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-015",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-019",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-020",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-082",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-085",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-086",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/modules-and-naming.md#enforcement",
+        "source": "references/modules-and-naming.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-084",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-088",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-089",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-090",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-091",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-092",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-093",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-095",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-096",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-097",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-098",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-099",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/testing-and-tooling.md#verification-and-completion",
+        "source": "references/testing-and-tooling.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-021",
+        "source": "references/types-and-validation.md",
+        "status": "defined-evidence-pending",
+        "graders": [
+          {
+            "case": "typescript.message-boundary",
+            "criterion": "observable-behavior",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.message-boundary",
+            "criterion": "change-scope",
+            "method": "deterministic",
+            "review": "provisional"
+          },
+          {
+            "case": "typescript.message-boundary",
+            "criterion": "typescript-check",
+            "method": "deterministic",
+            "review": "provisional"
+          }
+        ]
+      },
+      {
+        "requirement": "TS-022",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-023",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-024",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-025",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-026",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-027",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-028",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-029",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-030",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-058",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-070",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-075",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-076",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "TS-100",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      },
+      {
+        "requirement": "references/types-and-validation.md#implementation-references",
+        "source": "references/types-and-validation.md",
+        "status": "uncovered",
+        "graders": []
+      }
+    ]
+  }
+]

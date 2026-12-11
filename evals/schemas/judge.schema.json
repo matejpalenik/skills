@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "criterion": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "insufficientEvidence": {
+      "type": "boolean"
+    },
+    "rationale": {
+      "maxLength": 3000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "insufficient"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "criterion",
+    "verdict",
+    "score",
+    "evidence",
+    "rationale",
+    "insufficientEvidence"
+  ],
+  "type": "object"
+}

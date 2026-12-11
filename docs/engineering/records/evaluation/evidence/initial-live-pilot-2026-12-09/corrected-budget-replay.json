@@ -1,0 +1,124 @@
+{
+  "replay": [
+    {
+      "case": "general.checkout-unit-of-work",
+      "originalAdmission": [
+        {
+          "variant": "treatment",
+          "admitted": true
+        },
+        {
+          "variant": "baseline",
+          "admitted": true
+        }
+      ],
+      "observations": [
+        {
+          "variant": "treatment",
+          "trial": "a34a2bf3f770a5a650137d6a6419d66b5f5e571a904b6f125258568e3568075b",
+          "run": "bb7da8ef-8d27-4d09-9963-05fda46a50ef",
+          "attemptDigest": "4f4201bd517bac2249c207d424ccfdeb03de0e9e1507f61e6f7fcc3a8c34841c",
+          "measuredTokens": 147865
+        },
+        {
+          "variant": "baseline",
+          "trial": "353ca36f7f78e35c7445b43dc008006ee68188c095ef53c3e96707b03d014156",
+          "run": "bb7da8ef-8d27-4d09-9963-05fda46a50ef",
+          "attemptDigest": "9c2a68cd644518cdf61326ff6d4437e5b618b6ff4c5d4a5b4c8bb5fff7c4af8f",
+          "measuredTokens": 82256
+        }
+      ],
+      "admission": [
+        {
+          "variant": "treatment",
+          "measuredTokens": 147865,
+          "reservedAtStart": 50000,
+          "reconciled": {
+            "attempts": 1,
+            "spent": 147865,
+            "reserved": 25000,
+            "overshoot": 0
+          }
+        },
+        {
+          "variant": "baseline",
+          "measuredTokens": 82256,
+          "reservedAtStart": 25000,
+          "reconciled": {
+            "attempts": 2,
+            "spent": 230121,
+            "reserved": 0,
+            "overshoot": 30121
+          }
+        }
+      ],
+      "after": {
+        "attempts": 2,
+        "spent": 230121,
+        "reserved": 0,
+        "overshoot": 30121
+      }
+    },
+    {
+      "case": "general.inventory-writer-conflict",
+      "originalAdmission": [
+        {
+          "variant": "treatment",
+          "admitted": true
+        },
+        {
+          "variant": "baseline",
+          "admitted": false
+        }
+      ],
+      "observations": [
+        {
+          "variant": "treatment",
+          "trial": "665ec6dbdbbee3566ccde0fff8723b06a86cd0306e56f570aff8798cd9e51337",
+          "run": "169a6ecd-89df-4031-b84b-5e607b6c6541",
+          "attemptDigest": "7395eeecc39517fcb8c2cb39db63401b8889d7ec126e9af6602b1ab917c15c73",
+          "measuredTokens": 176606
+        },
+        {
+          "variant": "baseline",
+          "trial": "7a86246aa70585b8d0d95a01b7d54b53a5052a287798d363005d77f6ff88d1ab",
+          "run": "c9d355d5-261d-405f-be00-7f0711ffd4bb",
+          "attemptDigest": "35d0ddda18753a9aefd45bd328ca8a30c0653b13112024d95626a776d5574b6f",
+          "measuredTokens": 94883
+        }
+      ],
+      "admission": [
+        {
+          "variant": "treatment",
+          "measuredTokens": 176606,
+          "reservedAtStart": 50000,
+          "reconciled": {
+            "attempts": 1,
+            "spent": 176606,
+            "reserved": 25000,
+            "overshoot": 0
+          }
+        },
+        {
+          "variant": "baseline",
+          "measuredTokens": 94883,
+          "reservedAtStart": 25000,
+          "reconciled": {
+            "attempts": 2,
+            "spent": 271489,
+            "reserved": 0,
+            "overshoot": 71489
+          }
+        }
+      ],
+      "after": {
+        "attempts": 2,
+        "spent": 271489,
+        "reserved": 0,
+        "overshoot": 71489
+      }
+    }
+  ],
+  "agentCalls": 0,
+  "judgeCalls": 0
+}

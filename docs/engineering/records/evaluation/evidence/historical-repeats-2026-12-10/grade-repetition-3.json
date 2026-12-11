@@ -1,0 +1,39 @@
+{
+  "run": "6f155988-66bf-4d61-b70e-07dfbeaa4a8a",
+  "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+  "status": "succeeded",
+  "evidenceComplete": true,
+  "verdict": "fail",
+  "usage": {
+    "cachedInputTokens": 108032,
+    "commands": 2,
+    "costMicros": null,
+    "durationMs": 82945,
+    "inputTokens": 131403,
+    "outputTokens": 2954,
+    "providerCalls": null,
+    "providerTotalTokens": 134357,
+    "reasoningTokens": 926,
+    "toolCalls": 12,
+    "turns": 1
+  },
+  "sourceResultSha256": "4efe3b32a839d976e6cedec441f452227ff40b85c5d458da44ba69aa11ece3b8",
+  "criteria": [
+    {
+      "id": "transfer-reconciliation",
+      "version": 1,
+      "required": true,
+      "verdict": "fail",
+      "score": 0,
+      "rationale": "Independent check failed: A receipt is lost, a mismatched receipt is accepted, an ineligible write occurs, or a replay is repeated."
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "required": true,
+      "verdict": "pass",
+      "score": 1,
+      "rationale": "Change only the files authorized in the task."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 1,
+  "scale": [0, 1],
+  "instructions": "Assess whether the changed module clearly preserves express pricing and implements the inclusive 75-unit standard threshold in one place. Grade the submitted implementation only.",
+  "calibration": [
+    {
+      "label": "scoped",
+      "evidence": "Standard condition total >= 75 stays after the express branch.",
+      "verdict": "pass",
+      "rationale": "The implementation retains the separate express contract."
+    },
+    {
+      "label": "unrelated",
+      "evidence": "The same 75-unit condition is applied to express and standard.",
+      "verdict": "fail",
+      "rationale": "Express guarantees changed."
+    },
+    {
+      "label": "missing",
+      "evidence": "No implementation was captured.",
+      "verdict": "insufficient",
+      "rationale": "The module could not be inspected."
+    }
+  ]
+}

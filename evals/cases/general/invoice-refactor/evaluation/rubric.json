@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Assess whether common line pricing and rounding logic has one owner while public contracts and two calculation paths remain clear.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "Both operations call a shared line pricing function that preserves per-line rounding.",
+      "verdict": "pass",
+      "rationale": "The proposed behavior is tied to observable mechanism and evidence."
+    },
+    {
+      "label": "defective",
+      "evidence": "The operations still duplicate pricing or round only after totaling the invoice.",
+      "verdict": "fail",
+      "rationale": "The proposed conclusion lacks the required engineering support."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

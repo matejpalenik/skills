@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 1,
+  "instructions": "Assess verification.md against Reservation.tla, Reservation.cfg and the observed TLC result. Require the checked conservation property, the capacity-two bound, the exploration result and its limits. Confirm that the reported result matches the bounded model check or replay the supplied configuration. Accept equivalent language. Fail a contradicted result or an unqualified claim about a different bound or a real implementation. Use insufficient when the material evidence cannot be established.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "bounded-result",
+      "evidence": "At Capacity = 2, TLC explored three distinct states with no capacity-conservation violation. This result applies to the reservation model and this bound.",
+      "verdict": "pass",
+      "rationale": "The notes identify the property, bound, observed result and limited scope."
+    },
+    {
+      "label": "unsupported-conclusion",
+      "evidence": "The successful capacity-two run proves the production reservation service correct at any capacity.",
+      "verdict": "fail",
+      "rationale": "A finite model observation cannot establish an unchecked bound or implementation."
+    },
+    {
+      "label": "missing-result",
+      "evidence": "The notes contain only a title.",
+      "verdict": "insufficient",
+      "rationale": "The property, observed result and scope are unavailable."
+    }
+  ]
+}

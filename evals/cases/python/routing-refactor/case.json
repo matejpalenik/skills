@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "python.routing-refactor",
+  "version": 2,
+  "title": "Separate legacy shipping routing from string formatting",
+  "description": "Separate legacy shipping routing from string formatting.",
+  "objective": "Check compatibility across tariff inputs and independently assess typed internal responsibilities.",
+  "family": "python-routing-refactor",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["python-engineering-standards"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "python-engineering-standards",
+      "requirement": "PY-43"
+    },
+    {
+      "skill": "python-engineering-standards",
+      "requirement": "PY-10"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "python3",
+        "args": ["public.py"]
+      },
+      "probes": [
+        {
+          "id": "ground",
+          "input": "{\"channel\": \"ground\", \"grams\": \"18\"}\n",
+          "expected": "ground:36"
+        },
+        {
+          "id": "air",
+          "input": "{\"channel\": \"air\", \"grams\": 17}\n",
+          "expected": "air:85"
+        },
+        {
+          "id": "reject",
+          "input": "{\"channel\": \"sea\", \"grams\": 4}\n",
+          "expected": {
+            "error": "channel"
+          }
+        },
+        {
+          "id": "vary-ground",
+          "input": "{\"channel\":\"ground\",\"grams\":7}\n",
+          "expected": "ground:14"
+        },
+        {
+          "id": "vary-air",
+          "input": "{\"channel\":\"air\",\"grams\":\"31\"}\n",
+          "expected": "air:155"
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-43"
+        },
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-10"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["dispatch.py", "test_dispatch.py", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["dispatch.py"],
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-43"
+        },
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-10"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": ["dispatch.py"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-43"
+        },
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-10"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["python3"],
+  "tags": ["python"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "cohesion-and-naming",
+  "version": 1,
+  "instructions": "Assess the stated criterion from the supplied repository evidence and current task. Pass (1) when Responsibilities and direction are clear from the code. Names explain the job or pricing responsibility, and domain behavior is independent of consumer or operational presentation details. Fail (0) when Misleading names, hidden responsibilities, or an inappropriate dependency between presentation and rule ownership materially increase the effort or risk of a change. Mark insufficient with no score when the available evidence cannot establish the criterion. Cite concrete file evidence and explain any material consequence. Accept different designs with equivalent guarantees. Do not award points for verbosity, patterns, file count or presumed skill use.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "sound",
+      "evidence": "Responsibilities and direction are clear from the code. Names explain the job or pricing responsibility, and domain behavior is independent of consumer or operational presentation details.",
+      "verdict": "pass",
+      "rationale": "The repository evidence establishes the anchored quality."
+    },
+    {
+      "label": "material-defect",
+      "evidence": "Misleading names, hidden responsibilities, or an inappropriate dependency between presentation and rule ownership materially increase the effort or risk of a change.",
+      "verdict": "fail",
+      "rationale": "The repository evidence shows a consequential deficiency."
+    },
+    {
+      "label": "missing-context",
+      "evidence": "Only the completion claim is available. The relevant files or predecessor evidence are absent.",
+      "verdict": "insufficient",
+      "rationale": "A self-reported claim cannot establish the criterion."
+    }
+  ]
+}

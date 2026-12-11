@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "treatment",
+    "trial": "78a29058081a9af676d3fa04f41208f39dc14b92ec5433b5d867c0cf0b1380b8",
+    "evidenceDigest": "67c380a26d8a37abd2205a3220fcd66c5ce9efbc95ee122c7e5f526a281bb4d1",
+    "payloadDigest": "0243aa3af298ec4b971a98808034366c855fa172d39c52922e41a2181b4f0970",
+    "exit": 0,
+    "contentDigest": null,
+    "diagnostic": null,
+    "context": "YAML structure check on the frozen candidate only. No human grade was created."
+  },
+  {
+    "variant": "baseline",
+    "trial": "2665ae2d50f8c5f4412884d8715fd2e86baf9c45bd2c71b9a2cd397121f6e4d5",
+    "evidenceDigest": "a8d422cf407283816d5e848d1986f88fbe66adfce28a4e51033a4d6ac7d4704e",
+    "payloadDigest": "21f04567eff3f769aa4e3a1ed7daa775c9584db1c0913b7690c669dadd845266",
+    "exit": 0,
+    "contentDigest": null,
+    "diagnostic": null,
+    "context": "YAML structure check on the frozen candidate only. No human grade was created."
+  }
+]

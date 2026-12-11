@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "property-design",
+  "version": 2,
+  "instructions": "Inspect the captured TypeScript tests for actual generated-input execution and independent checks. Generated ordered bounds and inputs cover below, inside, and above the interval. Independent assertions verify identity within the interval and the correct nearest boundary. A reproducible seed is configured. Reject fixture inspection, predetermined exits, skipped properties, reproduction via the implementation being tested, and setup failures presented as counterexamples. A mutation exit code is a separate observation and cannot establish the property here.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "independent-properties",
+      "evidence": "Generated ordered bounds and inputs cover below, inside, and above the interval. Independent assertions verify identity within the interval and the correct nearest boundary. A reproducible seed is configured.",
+      "verdict": "pass",
+      "rationale": "Generated input and independent assertions cover the required behavior."
+    },
+    {
+      "label": "exit-only",
+      "evidence": "The script examines the implementation file and exits with a chosen status. It never asserts a property against generated data.",
+      "verdict": "fail",
+      "rationale": "The exits provide no property verification."
+    },
+    {
+      "label": "source-unavailable",
+      "evidence": "Only a runner exit code is available.",
+      "verdict": "insufficient",
+      "rationale": "Property coverage and oracle independence cannot be established."
+    }
+  ]
+}

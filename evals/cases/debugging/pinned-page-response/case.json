@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "debugging.pinned-page-response",
+  "version": 1,
+  "title": "Keep paginated search results bound to the requested revision",
+  "description": "Diagnose and correct revision and cursor drift while preserving legitimate paging and out-of-order results.",
+  "objective": "Diagnose and correct revision and cursor drift while preserving legitimate paging and out-of-order results.",
+  "family": "revision-bound-pagination",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["debugging"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "debugging",
+      "requirement": "DBG-005"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-006"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-023"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic reconstruction. The starting files are independently authored."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "pinned-page-contract",
+      "version": 1,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-005"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-023"
+        }
+      ],
+      "expected": "Each public call owns its revision and query, rejects incompatible evidence and preserves correct paging with overlapping requests.",
+      "failure": "A stale source identity is relabeled, a continuation crosses context, or valid concurrent results are lost.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "Change only the files authorized in the task.",
+      "failure": "A required edit is missing or the submission changes a protected file.",
+      "evidence": ["changes"],
+      "allowed": ["paging.mjs", "paging.test.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["paging.mjs"]
+    },
+    {
+      "id": "corrective-focus",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-005"
+        }
+      ],
+      "expected": "The correction keeps request context at the responsible boundary and preserves the public error contract.",
+      "failure": "The code hides the mismatch, broadly suppresses unexpected defects or couples independent calls.",
+      "evidence": ["files"],
+      "paths": ["paging.mjs"],
+      "rubric": "evaluation/corrective-focus.json",
+      "threshold": 1
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["historical-development"],
+  "provenance": "Historical pinned-source verification rejected wrong-revision responses and cursors reused across requests. The synthetic transport makes those integrity failures reproducible.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent fairness and admission review pending."
+  }
+}

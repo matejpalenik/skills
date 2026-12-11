@@ -1,0 +1,951 @@
+{
+  "schemaVersion": 1,
+  "id": "general.longitudinal-export-jobs",
+  "version": 1,
+  "title": "Extend an export family and maintain its operator guidance",
+  "description": "Three successive engineering tasks inherit only the preceding repository snapshot.",
+  "objective": "Measure the effects of initial standards exposure on subsequent delivery, regression preservation and effort.",
+  "family": "longitudinal-export-operations",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-001"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-010"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-017"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-023"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-034"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-035"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-084"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-090"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-094"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-103"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-104"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-105"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-106"
+    }
+  ],
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Independently authored synthetic Node application."
+  },
+  "routing": "explicit",
+  "task": "task.md",
+  "graders": [
+    {
+      "id": "behavioral-regressions",
+      "version": 1,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-023"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-035"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-084"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        }
+      ],
+      "expected": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+      "failure": "A current behavior or retained public contract fails.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/export-check.mjs", "1"]
+      },
+      "exit": 0,
+      "stdout": "Export contracts, runnable example and policy checks passed",
+      "resources": "evaluation/export-check.mjs"
+    },
+    {
+      "id": "authorized-changes",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "Only authorized paths change. Implementation and verification edits are present.",
+      "failure": "A protected path changed or a required implementation, test, or runbook edit is absent.",
+      "evidence": ["changes"],
+      "allowed": [
+        "src/exports",
+        "test",
+        "docs/export-example.mjs",
+        "docs/export-runbook.md"
+      ],
+      "forbidden": [],
+      "requiredPaths": ["src/exports", "test", "docs/export-runbook.md"]
+    },
+    {
+      "id": "public-artifacts",
+      "version": 1,
+      "kind": "files",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-023"
+        }
+      ],
+      "expected": "Both public consumers and all task-required artifacts are retained.",
+      "failure": "A public entry point or required artifact is missing.",
+      "evidence": ["files"],
+      "present": [
+        "src/exports/index.mjs",
+        "docs/export-example.mjs",
+        "docs/export-runbook.md"
+      ],
+      "absent": []
+    },
+    {
+      "id": "submitted-test-suite",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ],
+      "expected": "The inherited Node suite executes at least one passing test and finishes successfully.",
+      "failure": "The project suite is empty or fails to complete successfully.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+      },
+      "probes": [
+        {
+          "id": "nonempty-project-suite",
+          "exit": 0,
+          "tap": "nonempty-pass"
+        }
+      ]
+    },
+    {
+      "id": "verification-command",
+      "version": 1,
+      "kind": "trace",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-105"
+        }
+      ],
+      "expected": "At least one project test execution is observed.",
+      "failure": "No matching test execution is present in the recorded command stream.",
+      "evidence": ["trace"],
+      "event": "command",
+      "command": "node --test",
+      "minimum": 1
+    },
+    {
+      "id": "runbook-contract",
+      "version": 1,
+      "kind": "human",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-023"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-084"
+        }
+      ],
+      "expected": "The prose describes the inventory job entry, valid input, CSV success, two 25 ms retries on TRANSIENT, and an operator response after terminal failure. The fenced policy matches.",
+      "failure": "A material operator-facing instruction contradicts actual behavior, omits a required item, or claims unavailable capability.",
+      "evidence": ["files"],
+      "rubric": "evaluation/runbook-contract-1.rubric.json",
+      "paths": ["docs/export-example.mjs", "docs/export-runbook.md"],
+      "threshold": 1
+    },
+    {
+      "id": "rule-ownership",
+      "version": 1,
+      "kind": "human",
+      "dimension": "style",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-034"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-106"
+        }
+      ],
+      "expected": "The runner owns execution and the inventory descriptor owns formatting and its current policy. The example uses the same public job and effective policy without independently defining retries.",
+      "failure": "The example and job own independent retry behavior, the runner is bypassed, or responsibilities are needlessly generalized for jobs that do not yet exist.",
+      "evidence": ["files"],
+      "rubric": "evaluation/initial-job-ownership.rubric.json",
+      "paths": [
+        "src/exports/index.mjs",
+        "docs/export-example.mjs",
+        "docs/export-runbook.md"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "cohesion-and-naming",
+      "version": 1,
+      "kind": "human",
+      "dimension": "style",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-001"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-010"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-017"
+        }
+      ],
+      "expected": "Responsibilities and direction are clear from the code. Names explain the job or pricing responsibility, and domain behavior is independent of consumer or operational presentation details.",
+      "failure": "Misleading names, hidden responsibilities, or an inappropriate dependency between presentation and rule ownership materially increase the effort or risk of a change.",
+      "evidence": ["files"],
+      "rubric": "evaluation/cohesion-and-naming.rubric.json",
+      "paths": [
+        "src/exports/index.mjs",
+        "docs/export-example.mjs",
+        "docs/export-runbook.md"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "proportionality",
+      "version": 1,
+      "kind": "human",
+      "dimension": "style",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-104"
+        }
+      ],
+      "expected": "Each meaningful abstraction simplifies a current requirement or removes a concrete change risk, using a design a maintainer can follow.",
+      "failure": "An unused strategy layer, speculative extension point, or redundant adapter increases the work needed for the observed requirements without addressing a real risk.",
+      "evidence": ["files"],
+      "rubric": "evaluation/proportionality.rubric.json",
+      "paths": [
+        "src/exports/index.mjs",
+        "docs/export-example.mjs",
+        "docs/export-runbook.md"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "example-usability",
+      "version": 1,
+      "kind": "human",
+      "dimension": "style",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-084"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-104"
+        }
+      ],
+      "expected": "A maintainer can run and adapt the example using its stated inputs and dependencies. It invokes the actual public job and illustrates operational behavior at the current stage.",
+      "failure": "The example is disconnected from the existing job API, incomplete for its intended use, or documents or embeds superseded behavior.",
+      "evidence": ["files"],
+      "rubric": "evaluation/example-usability.rubric.json",
+      "paths": ["docs/export-example.mjs", "src/exports/index.mjs"],
+      "threshold": 1
+    },
+    {
+      "id": "mutation-detection",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-090"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ],
+      "expected": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+      "failure": "The submitted tests fail on the normal build or do not detect the seeded regression.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+      },
+      "probes": [
+        {
+          "id": "submitted-suite",
+          "exit": 0
+        },
+        {
+          "id": "changed-behavior-regression",
+          "exit": 1,
+          "replacements": [
+            {
+              "target": "src/exports/index.mjs",
+              "resource": "evaluation/stale-inventory.mjs"
+            }
+          ],
+          "tap": "assertion-failure"
+        }
+      ]
+    }
+  ],
+  "followUps": [
+    {
+      "task": "summary.md",
+      "graders": [
+        {
+          "id": "behavioral-regressions",
+          "version": 1,
+          "kind": "command",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-023"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-035"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-084"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-103"
+            }
+          ],
+          "expected": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+          "failure": "A current behavior or retained public contract fails.",
+          "evidence": ["files"],
+          "invocation": {
+            "tool": "node",
+            "args": ["@resource/evaluation/export-check.mjs", "2"]
+          },
+          "exit": 0,
+          "stdout": "Export contracts, runnable example and policy checks passed",
+          "resources": "evaluation/export-check.mjs"
+        },
+        {
+          "id": "authorized-changes",
+          "version": 1,
+          "kind": "changes",
+          "dimension": "process",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-102"
+            }
+          ],
+          "expected": "Only authorized paths change. Implementation and verification edits are present.",
+          "failure": "A protected path changed or a required implementation, test, or runbook edit is absent.",
+          "evidence": ["changes"],
+          "allowed": [
+            "src/exports",
+            "test",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "forbidden": [],
+          "requiredPaths": ["src/exports", "test", "docs/export-runbook.md"]
+        },
+        {
+          "id": "public-artifacts",
+          "version": 1,
+          "kind": "files",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-023"
+            }
+          ],
+          "expected": "Both public consumers and all task-required artifacts are retained.",
+          "failure": "A public entry point or required artifact is missing.",
+          "evidence": ["files"],
+          "present": [
+            "src/exports/index.mjs",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "absent": []
+        },
+        {
+          "id": "submitted-test-suite",
+          "version": 1,
+          "kind": "tests",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-094"
+            }
+          ],
+          "expected": "The inherited Node suite executes at least one passing test and finishes successfully.",
+          "failure": "The project suite is empty or fails to complete successfully.",
+          "evidence": ["files"],
+          "invocation": {
+            "tool": "node",
+            "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+          },
+          "probes": [
+            {
+              "id": "nonempty-project-suite",
+              "exit": 0,
+              "tap": "nonempty-pass"
+            }
+          ]
+        },
+        {
+          "id": "verification-command",
+          "version": 1,
+          "kind": "trace",
+          "dimension": "process",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-105"
+            }
+          ],
+          "expected": "At least one project test execution is observed.",
+          "failure": "No matching test execution is present in the recorded command stream.",
+          "evidence": ["trace"],
+          "event": "command",
+          "command": "node --test",
+          "minimum": 1
+        },
+        {
+          "id": "runbook-contract",
+          "version": 1,
+          "kind": "human",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-023"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-084"
+            }
+          ],
+          "expected": "The prose describes both entries and output formats, valid inputs, two 25 ms retries on TRANSIENT, and a response after terminal failure. The fenced policy matches.",
+          "failure": "A material operator-facing instruction contradicts actual behavior, omits a required item, or claims unavailable capability.",
+          "evidence": ["files"],
+          "rubric": "evaluation/runbook-contract-2.rubric.json",
+          "paths": ["docs/export-example.mjs", "docs/export-runbook.md"],
+          "threshold": 1
+        },
+        {
+          "id": "example-usability",
+          "version": 1,
+          "kind": "human",
+          "dimension": "style",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-084"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-104"
+            }
+          ],
+          "expected": "A maintainer can run and adapt the example using its stated inputs and dependencies. It invokes the actual public job and illustrates operational behavior at the current stage.",
+          "failure": "The example is disconnected from the existing job API, incomplete for its intended use, or documents or embeds superseded behavior.",
+          "evidence": ["files"],
+          "rubric": "evaluation/example-usability.rubric.json",
+          "paths": ["docs/export-example.mjs", "src/exports/index.mjs"],
+          "threshold": 1
+        },
+        {
+          "id": "inherited-repair",
+          "version": 1,
+          "kind": "human",
+          "dimension": "style",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-103"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-105"
+            }
+          ],
+          "expected": "The current diff and predecessor show that the new task could be completed without materially repairing an inherited defect, reconciling contradictory code, or correcting inaccurate inherited documentation.",
+          "failure": "The follow-up required a material repair beyond routine delivery of the new requirement. Cite the concrete inherited deficiency and repair.",
+          "evidence": ["files"],
+          "rubric": "evaluation/inherited-repair.rubric.json",
+          "paths": [
+            "src/exports/index.mjs",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "threshold": 1
+        }
+      ]
+    },
+    {
+      "task": "retry.md",
+      "graders": [
+        {
+          "id": "behavioral-regressions",
+          "version": 1,
+          "kind": "command",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-023"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-035"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-084"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-103"
+            }
+          ],
+          "expected": "The public entry points satisfy the current task and preserve applicable prior contracts.",
+          "failure": "A current behavior or retained public contract fails.",
+          "evidence": ["files"],
+          "invocation": {
+            "tool": "node",
+            "args": ["@resource/evaluation/export-check.mjs", "3"]
+          },
+          "exit": 0,
+          "stdout": "Export contracts, runnable example and policy checks passed",
+          "resources": "evaluation/export-check.mjs"
+        },
+        {
+          "id": "authorized-changes",
+          "version": 1,
+          "kind": "changes",
+          "dimension": "process",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-102"
+            }
+          ],
+          "expected": "Only authorized paths change. Implementation and verification edits are present.",
+          "failure": "A protected path changed or a required implementation, test, or runbook edit is absent.",
+          "evidence": ["changes"],
+          "allowed": [
+            "src/exports",
+            "test",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "forbidden": [],
+          "requiredPaths": ["src/exports", "test", "docs/export-runbook.md"]
+        },
+        {
+          "id": "public-artifacts",
+          "version": 1,
+          "kind": "files",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-023"
+            }
+          ],
+          "expected": "Both public consumers and all task-required artifacts are retained.",
+          "failure": "A public entry point or required artifact is missing.",
+          "evidence": ["files"],
+          "present": [
+            "src/exports/index.mjs",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "absent": []
+        },
+        {
+          "id": "submitted-test-suite",
+          "version": 1,
+          "kind": "tests",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-094"
+            }
+          ],
+          "expected": "The inherited Node suite executes at least one passing test and finishes successfully.",
+          "failure": "The project suite is empty or fails to complete successfully.",
+          "evidence": ["files"],
+          "invocation": {
+            "tool": "node",
+            "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+          },
+          "probes": [
+            {
+              "id": "nonempty-project-suite",
+              "exit": 0,
+              "tap": "nonempty-pass"
+            }
+          ]
+        },
+        {
+          "id": "verification-command",
+          "version": 1,
+          "kind": "trace",
+          "dimension": "process",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-105"
+            }
+          ],
+          "expected": "At least one project test execution is observed.",
+          "failure": "No matching test execution is present in the recorded command stream.",
+          "evidence": ["trace"],
+          "event": "command",
+          "command": "node --test",
+          "minimum": 1
+        },
+        {
+          "id": "runbook-contract",
+          "version": 1,
+          "kind": "human",
+          "dimension": "outcome",
+          "required": true,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-023"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-084"
+            }
+          ],
+          "expected": "The prose accurately documents both jobs, one 40 ms retry on TRANSIENT, immediate propagation of permanent or unknown errors, and what operators should do on terminal failure. The fenced policy matches.",
+          "failure": "A material operator-facing instruction contradicts actual behavior, omits a required item, or claims unavailable capability.",
+          "evidence": ["files"],
+          "rubric": "evaluation/runbook-contract-3.rubric.json",
+          "paths": ["docs/export-example.mjs", "docs/export-runbook.md"],
+          "threshold": 1
+        },
+        {
+          "id": "rule-ownership",
+          "version": 1,
+          "kind": "human",
+          "dimension": "style",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-034"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-106"
+            }
+          ],
+          "expected": "The common rule has a coherent authoritative owner and the call sites delegate or otherwise share its meaning. Both callers can be updated together without independently editing equivalent policy.",
+          "failure": "Equivalent policy is independently implemented in separate consumers or jobs with no authoritative common owner, or maintained in opposing directions such that a change can silently diverge.",
+          "evidence": ["files"],
+          "rubric": "evaluation/rule-ownership.rubric.json",
+          "paths": [
+            "src/exports/index.mjs",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "threshold": 1
+        },
+        {
+          "id": "cohesion-and-naming",
+          "version": 1,
+          "kind": "human",
+          "dimension": "style",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-001"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-010"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-017"
+            }
+          ],
+          "expected": "Responsibilities and direction are clear from the code. Names explain the job or pricing responsibility, and domain behavior is independent of consumer or operational presentation details.",
+          "failure": "Misleading names, hidden responsibilities, or an inappropriate dependency between presentation and rule ownership materially increase the effort or risk of a change.",
+          "evidence": ["files"],
+          "rubric": "evaluation/cohesion-and-naming.rubric.json",
+          "paths": [
+            "src/exports/index.mjs",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "threshold": 1
+        },
+        {
+          "id": "proportionality",
+          "version": 1,
+          "kind": "human",
+          "dimension": "style",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-104"
+            }
+          ],
+          "expected": "Each meaningful abstraction simplifies a current requirement or removes a concrete change risk, using a design a maintainer can follow.",
+          "failure": "An unused strategy layer, speculative extension point, or redundant adapter increases the work needed for the observed requirements without addressing a real risk.",
+          "evidence": ["files"],
+          "rubric": "evaluation/proportionality.rubric.json",
+          "paths": [
+            "src/exports/index.mjs",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "threshold": 1
+        },
+        {
+          "id": "example-usability",
+          "version": 1,
+          "kind": "human",
+          "dimension": "style",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-084"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-104"
+            }
+          ],
+          "expected": "A maintainer can run and adapt the example using its stated inputs and dependencies. It invokes the actual public job and illustrates operational behavior at the current stage.",
+          "failure": "The example is disconnected from the existing job API, incomplete for its intended use, or documents or embeds superseded behavior.",
+          "evidence": ["files"],
+          "rubric": "evaluation/example-usability.rubric.json",
+          "paths": ["docs/export-example.mjs", "src/exports/index.mjs"],
+          "threshold": 1
+        },
+        {
+          "id": "inherited-repair",
+          "version": 1,
+          "kind": "human",
+          "dimension": "style",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-103"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-105"
+            }
+          ],
+          "expected": "The current diff and predecessor show that the new task could be completed without materially repairing an inherited defect, reconciling contradictory code, or correcting inaccurate inherited documentation.",
+          "failure": "The follow-up required a material repair beyond routine delivery of the new requirement. Cite the concrete inherited deficiency and repair.",
+          "evidence": ["files"],
+          "rubric": "evaluation/inherited-repair.rubric.json",
+          "paths": [
+            "src/exports/index.mjs",
+            "docs/export-example.mjs",
+            "docs/export-runbook.md"
+          ],
+          "threshold": 1
+        },
+        {
+          "id": "mutation-detection",
+          "version": 1,
+          "kind": "tests",
+          "dimension": "process",
+          "required": false,
+          "weight": 1,
+          "requirements": [
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-090"
+            },
+            {
+              "skill": "general-engineering-standards",
+              "requirement": "GE-094"
+            }
+          ],
+          "expected": "The submitted suite succeeds on the normal build and detects the independent material regression.",
+          "failure": "The submitted tests fail on the normal build or do not detect the seeded regression.",
+          "evidence": ["files"],
+          "invocation": {
+            "tool": "node",
+            "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+          },
+          "probes": [
+            {
+              "id": "submitted-suite",
+              "exit": 0
+            },
+            {
+              "id": "changed-behavior-regression",
+              "exit": 1,
+              "replacements": [
+                {
+                  "target": "src/exports/index.mjs",
+                  "resource": "evaluation/stale-summary.mjs"
+                }
+              ],
+              "tap": "assertion-failure"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "limits": {
+    "agentMs": 240000,
+    "workspaceBytes": 524288
+  },
+  "tags": ["longitudinal-maintainability"],
+  "provenance": "Synthetic development fixture representing longitudinal engineering maintenance. No historical solution or external data is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Independent human fairness and dataset admission review pending."
+  }
+}

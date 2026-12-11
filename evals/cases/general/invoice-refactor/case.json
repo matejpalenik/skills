@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "general.invoice-refactor",
+  "version": 2,
+  "title": "Refactor duplicate invoice pricing without changing rounding",
+  "description": "Refactor duplicate invoice pricing without changing rounding.",
+  "objective": "The public operation produces the independently expected results.",
+  "family": "general-invoice-refactor",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-103"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-094"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["public.mjs"]
+      },
+      "probes": [
+        {
+          "id": "empty",
+          "input": "[]\n",
+          "expected": {
+            "preview": [],
+            "total": 0
+          }
+        },
+        {
+          "id": "round-before-total",
+          "input": "[{\"unit\": 5, \"quantity\": 1, \"discount\": 50}, {\"unit\": 9, \"quantity\": 1, \"discount\": 50}]\n",
+          "expected": {
+            "preview": [3, 5],
+            "total": 8
+          }
+        },
+        {
+          "id": "preserve-multiplicity",
+          "input": "[{\"unit\": 99, \"quantity\": 3, \"discount\": 15}]\n",
+          "expected": {
+            "preview": [252],
+            "total": 252
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["billing.mjs", "billing.test.mjs", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["billing.mjs"],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": ["billing.mjs"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["general"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

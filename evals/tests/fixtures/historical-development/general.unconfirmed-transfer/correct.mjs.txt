@@ -1,0 +1,37 @@
+import { fingerprint } from "./journal.mjs";
+
+const pending = { status: "pending" };
+
+function matches(receipt, expected) {
+  return (
+    receipt &&
+    receipt.batch === expected.batch &&
+    receipt.path === expected.path &&
+    receipt.size === expected.size &&
+    receipt.digest === expected.digest
+  );
+}
+
+export async function reconcile(id, bytes, { journal, receiver, canUpload }) {
+  const saved = journal.get(id);
+  if (!saved) return pending;
+  if (saved.receipt) return { status: "confirmed", receipt: saved.receipt };
+  if (bytes.length !== saved.size || fingerprint(bytes) !== saved.digest)
+    return pending;
+
+  let receipt;
+  try {
+    if (!(await receiver.isIdle(saved.batch))) return pending;
+    receipt = await receiver.lookup(saved.batch, saved.path);
+    if (receipt === null) {
+      if (!(await canUpload(saved.batch)) || !journal.claimReplay(id))
+        return pending;
+      receipt = await receiver.upload(saved.batch, saved.path, bytes);
+    }
+  } catch {
+    return pending;
+  }
+  if (!matches(receipt, saved)) return pending;
+  journal.acknowledge(id, receipt);
+  return { status: "confirmed", receipt: journal.get(id).receipt };
+}

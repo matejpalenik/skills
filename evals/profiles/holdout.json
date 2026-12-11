@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "holdout",
+  "agent": { "adapter": "codex", "sandbox": "oci", "network": "none" },
+  "artifacts": { "visibility": "restricted", "retainDays": 90 },
+  "budget": {
+    "mode": "estimated",
+    "unit": "tokens",
+    "limit": 300000,
+    "perOperation": 25000
+  },
+  "acceptance": { "id": "holdout", "maxMandatoryFailures": 0, "minCoverage": 1 }
+}

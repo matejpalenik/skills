@@ -1,0 +1,1 @@
+The billing operation rounds cent adjustments to whole units. For exact half values, round away from zero for both charges and credits. Preserve the existing CLI contract and change only rounding.mjs. Inputs are signed integers in cents.

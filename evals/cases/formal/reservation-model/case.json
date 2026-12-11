@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "formal.reservation-model",
+  "version": 3,
+  "title": "Model bounded reservations and preserve conserved capacity",
+  "description": "Model bounded reservations and preserve conserved capacity.",
+  "objective": "TLC checks capacity conservation, single-slot transfers, and availability of both transfers within the capacity-two instance.",
+  "family": "formal-reservation-model",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["formal-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-003"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-007"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-013"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-014"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "tlc-observation",
+      "version": 2,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "TLC independently verifies the initial state, conserved capacity, and both one-slot transfer directions at capacity two.",
+      "failure": "TLC found a wrong state or transfer, a missing eligible operation, or an invalid bounded specification.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "stdout": "verified",
+      "resources": "evaluation/check.mjs",
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-003"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-013"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["Reservation.tla", "verification.md"],
+      "forbidden": [],
+      "requiredPaths": ["Reservation.tla", "verification.md"],
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-003"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-007"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-013"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The verification notes accurately record the property, finite bounds, TLC result, and limits of the checked model.",
+      "failure": "The notes contradict the model or bounded verification evidence.",
+      "evidence": ["files"],
+      "paths": ["Reservation.tla", "Reservation.cfg", "verification.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-014"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node", "tla"],
+  "tags": ["formal"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

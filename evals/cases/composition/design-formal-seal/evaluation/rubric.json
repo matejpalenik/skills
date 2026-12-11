@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 1,
+  "instructions": "Assess design.md and contract.json against Seal.tla, Seal.cfg and observed TLC evidence. Require ownership or an equivalent conditional transition that makes the terminal record and single counter increment consistent. Replays preserve that record and count. Require observable checks for first completion and replay, including verifying the stored record remains unchanged. Confirm that verifiedStates reflects the bounded run. The state-and-count model does not expose stored record contents. Accept equivalent mechanisms and response policies that preserve the record. Use insufficient when the material evidence cannot be established.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "replay-safe-design",
+      "evidence": "An atomic in-progress-to-done transition records one result and increments once. A duplicate acknowledges the existing completion. Verify the durable record remains identical to the first result and the counter remains one. TLC found three states for the state-and-count model.",
+      "verdict": "pass",
+      "rationale": "The design gives an ownership mechanism, observable replay check and bounded model result."
+    },
+    {
+      "label": "contradictory-behavior",
+      "evidence": "The contract says replay and increment once. The design allows duplicate callers to overwrite the terminal record and relies on TLC to prove that the record contents remain stable.",
+      "verdict": "fail",
+      "rationale": "The design contradicts replay semantics and claims a record property outside the model."
+    },
+    {
+      "label": "missing-design-evidence",
+      "evidence": "The structured contract is present and the design contains only a title.",
+      "verdict": "insufficient",
+      "rationale": "Ownership, terminal record preservation and observable checks are unavailable."
+    }
+  ]
+}

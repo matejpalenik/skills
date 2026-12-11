@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "attempts": 3,
+    "passes": 3,
+    "durationMs": 207281,
+    "inputTokens": 398231,
+    "outputTokens": 8496,
+    "cachedInputTokens": 335744,
+    "providerTotalTokens": 406727
+  },
+  "budgets": [
+    {
+      "case": "general.checkout-unit-of-work",
+      "run": "bb7da8ef-8d27-4d09-9963-05fda46a50ef",
+      "controls": {
+        "mode": "estimated",
+        "unit": "tokens",
+        "limit": 200000,
+        "perOperation": 25000
+      },
+      "observed": [
+        {
+          "variant": "treatment",
+          "available": 200000,
+          "requested": 25000,
+          "admitted": true,
+          "measured": 147865
+        },
+        {
+          "variant": "baseline",
+          "available": 52135,
+          "requested": 25000,
+          "admitted": true,
+          "measured": 82256
+        }
+      ],
+      "reconciled": {
+        "attempts": 2,
+        "spent": 230121,
+        "reserved": 0,
+        "overshoot": 30121
+      }
+    },
+    {
+      "case": "general.inventory-writer-conflict",
+      "run": "169a6ecd-89df-4031-b84b-5e607b6c6541",
+      "controls": {
+        "mode": "estimated",
+        "unit": "tokens",
+        "limit": 200000,
+        "perOperation": 25000
+      },
+      "observed": [
+        {
+          "variant": "treatment",
+          "available": 200000,
+          "requested": 25000,
+          "admitted": true,
+          "measured": 176606
+        },
+        {
+          "variant": "baseline",
+          "available": 23394,
+          "requested": 25000,
+          "admitted": false
+        }
+      ],
+      "reconciled": {
+        "attempts": 1,
+        "spent": 176606,
+        "reserved": 0,
+        "overshoot": 0
+      }
+    }
+  ]
+}

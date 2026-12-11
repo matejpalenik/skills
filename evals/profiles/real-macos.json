@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "real-macos",
+  "agent": {
+    "adapter": "codex",
+    "sandbox": "seatbelt",
+    "network": "none",
+    "reasoning": "medium"
+  },
+  "limit": {
+    "maxTrials": 2,
+    "maxAttempts": 2,
+    "retries": 0,
+    "agentMs": 240000,
+    "inactivityMs": 120000
+  },
+  "budget": {
+    "mode": "estimated",
+    "unit": "tokens",
+    "limit": 200000,
+    "perOperation": 25000
+  },
+  "acceptance": {
+    "id": "real-development",
+    "maxMandatoryFailures": 0,
+    "minCoverage": 1
+  }
+}

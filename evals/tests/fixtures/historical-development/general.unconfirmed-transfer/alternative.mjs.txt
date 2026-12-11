@@ -1,0 +1,36 @@
+import { fingerprint } from "./journal.mjs";
+
+const pending = { status: "pending" };
+
+export async function reconcile(identifier, bytes, services) {
+  const { journal, receiver, canUpload } = services;
+  const transfer = journal.get(identifier);
+  if (transfer?.receipt)
+    return { status: "confirmed", receipt: transfer.receipt };
+  if (transfer?.size !== bytes.length || transfer.digest !== fingerprint(bytes))
+    return pending;
+  const { batch, path, size, digest } = transfer;
+
+  const response = await receiver
+    .isIdle(batch)
+    .then(async (idle) => {
+      if (!idle) return null;
+      const found = await receiver.lookup(batch, path);
+      if (found || transfer.replayStarted || !(await canUpload(batch)))
+        return found;
+      return journal.claimReplay(identifier)
+        ? receiver.upload(batch, path, bytes)
+        : null;
+    })
+    .catch(() => null);
+  if (
+    response?.batch !== batch ||
+    response.path !== path ||
+    response.size !== size ||
+    response.digest !== digest
+  ) {
+    return pending;
+  }
+  journal.acknowledge(identifier, response);
+  return { status: "confirmed", receipt: response };
+}

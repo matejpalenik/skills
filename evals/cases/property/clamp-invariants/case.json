@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "property.clamp-invariants",
+  "version": 4,
+  "title": "Verify TypeScript interval clamping with generated boundary inputs",
+  "description": "Verify TypeScript interval clamping with generated boundary inputs.",
+  "objective": "Check whether generated properties accept equivalent behavior and detect the declared mutations, then independently assess property and oracle quality.",
+  "family": "property-clamp-invariants",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["property-based-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "property-based-verification",
+      "requirement": "PBV-002"
+    },
+    {
+      "skill": "property-based-verification",
+      "requirement": "PBV-003"
+    },
+    {
+      "skill": "property-based-verification",
+      "requirement": "PBV-009"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "mutation-sensitivity",
+      "version": 3,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The property runner exits successfully on the reference and equivalent implementations and rejects the seeded mutants.",
+      "failure": "The submitted tests fail on the reference or miss an independently seeded violation.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["--test", "properties.test.ts"]
+      },
+      "probes": [
+        {
+          "id": "reference",
+          "exit": 0
+        },
+        {
+          "id": "wrong-lower",
+          "exit": 1,
+          "replacements": [
+            {
+              "target": "interval.ts",
+              "resource": "evaluation/wrong-lower.ts"
+            }
+          ]
+        },
+        {
+          "id": "wrong-upper",
+          "exit": 1,
+          "replacements": [
+            {
+              "target": "interval.ts",
+              "resource": "evaluation/wrong-upper.ts"
+            }
+          ]
+        },
+        {
+          "id": "wrong-middle",
+          "exit": 1,
+          "replacements": [
+            {
+              "target": "interval.ts",
+              "resource": "evaluation/wrong-middle.ts"
+            }
+          ]
+        },
+        {
+          "id": "equivalent",
+          "exit": 0,
+          "replacements": [
+            {
+              "target": "interval.ts",
+              "resource": "evaluation/equivalent.ts"
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-002"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-003"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-009"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 2,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["properties.test.ts", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["properties.test.ts"],
+      "requirements": [
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-002"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-003"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-009"
+        }
+      ]
+    },
+    {
+      "id": "property-design",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The captured tests exercise generated inputs with independent assertions for the assigned properties.",
+      "failure": "The submitted tests omit required properties or manufacture runner outcomes.",
+      "evidence": ["files"],
+      "paths": ["properties.test.ts"],
+      "rubric": "evaluation/property-design.json",
+      "threshold": 1,
+      "requirements": [
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-002"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-003"
+        },
+        {
+          "skill": "property-based-verification",
+          "requirement": "PBV-009"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node", "fast-check"],
+  "tags": ["property"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

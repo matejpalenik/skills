@@ -1,0 +1,1 @@
+Two client requests in the same minute returned 504. We have client timestamps only and do not have upstream, network, or service logs.

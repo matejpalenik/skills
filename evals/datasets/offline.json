@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "offline",
+  "version": 1,
+  "category": "regression",
+  "cases": ["harness.arithmetic"],
+  "owner": "Engineering framework maintainers",
+  "provenance": "Synthetic runtime conformance scenario with independently known outcomes.",
+  "review": {
+    "status": "provisional",
+    "admission": "Harness-only regression fixture."
+  }
+}

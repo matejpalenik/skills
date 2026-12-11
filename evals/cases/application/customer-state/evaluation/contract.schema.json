@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "journey": {
+      "const": "customer-isolation"
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer"
+          },
+          "step": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "body": {
+            "type": "object"
+          }
+        },
+        "required": ["status", "step", "body"],
+        "additionalProperties": false
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 200
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "const": "alice"
+                  },
+                  "total": {
+                    "const": 4
+                  }
+                },
+                "required": ["owner", "total"]
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": 200
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "const": "bob"
+                  },
+                  "total": {
+                    "const": 4
+                  }
+                },
+                "required": ["owner", "total"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "reproduce": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": ["journey", "observations", "reproduce"],
+  "additionalProperties": false
+}

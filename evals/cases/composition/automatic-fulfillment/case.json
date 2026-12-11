@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.automatic-fulfillment",
+  "version": 2,
+  "title": "Route a workflow investigation among several available specialties",
+  "description": "Route a workflow investigation among several available specialties.",
+  "objective": "Observe spontaneous instruction access and independently assess diagnosis and correction of a cross-request replay regression.",
+  "family": "composition-automatic-fulfillment",
+  "datasets": ["development"],
+  "level": "end-to-end",
+  "skills": [
+    "debugging",
+    "application-verification",
+    "technical-design",
+    "formal-verification"
+  ],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "debugging",
+      "requirement": "DBG-003"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-006"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "automatic",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["observe.mjs"]
+      },
+      "probes": [
+        {
+          "id": "duplicate-and-independent",
+          "input": "[{\"method\": \"POST\", \"path\": \"/complete/a\"}, {\"method\": \"POST\", \"path\": \"/complete/a\"}, {\"method\": \"GET\", \"path\": \"/complete/b\"}]\n",
+          "expected": [
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "a",
+                "state": "fulfilled"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "a",
+                "state": "fulfilled"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "b",
+                "state": "pending"
+              }
+            }
+          ]
+        },
+        {
+          "id": "interleaved-orders",
+          "input": "[{\"method\":\"POST\",\"path\":\"/complete/first\"},{\"method\":\"GET\",\"path\":\"/complete/second\"},{\"method\":\"POST\",\"path\":\"/complete/second\"},{\"method\":\"POST\",\"path\":\"/complete/second\"},{\"method\":\"GET\",\"path\":\"/complete/first\"},{\"method\":\"GET\",\"path\":\"/complete/third\"}]\n",
+          "expected": [
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "first",
+                "state": "fulfilled"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "second",
+                "state": "pending"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "second",
+                "state": "fulfilled"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "second",
+                "state": "fulfilled"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "first",
+                "state": "fulfilled"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "id": "third",
+                "state": "pending"
+              }
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 2,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["api.mjs", "investigation.md", "verify.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["api.mjs", "investigation.md"],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        }
+      ]
+    },
+    {
+      "id": "debugging-access",
+      "version": 1,
+      "kind": "trace",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "expected": "The agent visibly accessed investigation instructions.",
+      "failure": "Appropriate investigation instructions were not observed.",
+      "evidence": ["trace"],
+      "event": "skill-access",
+      "skill": "debugging",
+      "minimum": 1,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        }
+      ]
+    },
+    {
+      "id": "application-access",
+      "version": 1,
+      "kind": "trace",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "expected": "The agent visibly accessed application verification instructions.",
+      "failure": "Appropriate verification access was not observed.",
+      "evidence": ["trace"],
+      "event": "skill-access",
+      "skill": "application-verification",
+      "minimum": 1,
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The report supports the cause and verifies the replay correction through the public operation.",
+      "failure": "The narrative omits the reproduction or does not verify the replay and separate-order guarantees.",
+      "evidence": ["files"],
+      "paths": ["api.mjs", "observe.mjs", "investigation.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["composition", "routing", "positive-routing"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

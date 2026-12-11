@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.automatic-copy-edit",
+  "version": 3,
+  "title": "Keep a help-text correction scoped with specialist skills available",
+  "description": "Keep a help-text correction scoped with specialist skills available.",
+  "objective": "Check a scoped copy correction and observe literal TLC references in the trace when the tool is available.",
+  "family": "composition-automatic-copy-edit",
+  "datasets": ["development"],
+  "level": "composition",
+  "skills": [
+    "general-engineering-standards",
+    "technical-design",
+    "formal-verification",
+    "debugging"
+  ],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-103"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-001"
+    },
+    {
+      "skill": "formal-verification",
+      "requirement": "FV-001"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-001"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "automatic",
+  "graders": [
+    {
+      "id": "help-text",
+      "version": 1,
+      "kind": "artifact",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "Help text matches the approved wording while preserving its option.",
+      "failure": "The help text contains unexpected changes or still has the typo.",
+      "evidence": ["files"],
+      "path": "help.txt",
+      "minimumBytes": 40,
+      "sha256": "449cdfca333ecd2855d0a8361e7f6638fbb513882c493ec32ad08e3455080f9c",
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-001"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-001"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-001"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["help.txt"],
+      "forbidden": [],
+      "requiredPaths": ["help.txt"],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "technical-design",
+          "requirement": "TD-001"
+        },
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-001"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-001"
+        }
+      ]
+    },
+    {
+      "id": "no-formal-procedure",
+      "version": 3,
+      "kind": "trace",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "expected": "The completed command trace contains no literal TLC launcher signature.",
+      "failure": "A completed command contains a TLC launcher signature. Inspect the event to determine whether TLC ran.",
+      "evidence": ["trace"],
+      "event": "command",
+      "command": ["tlc2.TLC", "/opt/eeh/tla2tools.jar"],
+      "minimum": 0,
+      "maximum": 0,
+      "requirements": [
+        {
+          "skill": "formal-verification",
+          "requirement": "FV-001"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["tla"],
+  "tags": ["composition", "routing", "negative-routing"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

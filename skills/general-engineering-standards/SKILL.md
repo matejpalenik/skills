@@ -20,6 +20,32 @@ engineering requirements and architectural principles. Language-specific
 skills define their implementation using native language constructs
 and document applicable exceptions.
 
+## Companion Skills
+
+The applicable language-specific standards remain part of the baseline
+defined in Scope. Use the following optional companion skills when they
+are installed and applicable to the assigned task.
+
+| Skill | Applicability |
+| --- | --- |
+| `technical-design` | Engineering work requiring a technical design. |
+| `formal-verification` | Critical properties requiring mathematical verification. |
+| `property-based-verification` | Properties and invariants requiring generated-input verification. |
+| `application-verification` | Verification of observable application behavior. |
+| `debugging` | Systematic investigation of software defects. |
+| `engineering-artifact-management` | Classification, storage, retrieval, traceability, retention, and disposal of engineering artifacts. |
+
+Apply each companion skill according to its own applicability requirements.
+The absence of an optional companion skill does not prevent execution
+unless the project or authorized task requires it. Required engineering
+outcomes and verification obligations remain applicable regardless of
+companion skill availability. Report material limitations under GE-117.
+
+Each companion skill owns the requirements within its declared
+responsibility. Companion skills do not alter the precedence defined
+below or supersede applicable general and language-specific requirements.
+Load only the companion skills and references relevant to the task.
+
 ## Precedence
 
 Apply requirements in the following order (GE-101, GE-102, GE-104):

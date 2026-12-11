@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "general.checkout-unit-of-work",
+  "version": 1,
+  "title": "Repair atomic checkout and outbox persistence",
+  "description": "Evaluate a real storage failure at the second write, concurrent-reader isolation and the lifetime of the existing scoped Unit of Work.",
+  "objective": "Evaluate a real storage failure at the second write, concurrent-reader isolation and the lifetime of the existing scoped Unit of Work.",
+  "family": "general-checkout-unit-of-work",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-049"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-050"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-051"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "checkout-transaction",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-049"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-050"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-051"
+        }
+      ],
+      "expected": "The order and outbox commit together, failed writes roll back, and scoped collaborators expire.",
+      "failure": "A partial write is visible, the failed command alters durable state, retry behavior differs, or an expired scope writes.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": ["unit-of-work.mjs", "checkout.test.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["unit-of-work.mjs"]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["persistence", "atomicity"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent admission review and live pilot pending."
+  }
+}

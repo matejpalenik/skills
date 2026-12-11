@@ -1,0 +1,3456 @@
+[
+  {
+    "id": "application.basket-lifecycle",
+    "version": 2,
+    "casePath": "evals/cases/application/basket-lifecycle/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "2940125712a024a763f76e0223850ff9244a8cb75c71b004e3a0fd21dd836aec",
+    "family": "application-basket-lifecycle",
+    "objective": "The public operation produces the independently expected results.",
+    "skills": [
+      "application-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "application-verification",
+        "requirement": "AV-006"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-007"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-011"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/application/basket-lifecycle/task.md",
+      "fixturePath": "evals/cases/application/basket-lifecycle/fixture",
+      "files": [
+        "api.mjs",
+        "observe.mjs"
+      ],
+      "fixtureDigest": "88c9e537c250a08ada95f72f1f89869c70563000bc310286f36073831d4ded54"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 1,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      },
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "application.customer-state",
+    "version": 3,
+    "casePath": "evals/cases/application/customer-state/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "7c2f421105bdee55cabcef92fcef1b388258484a0a35a598ab1f589f1e4516cc",
+    "family": "application-customer-state",
+    "objective": "The public operation produces the independently expected results.",
+    "skills": [
+      "application-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "application-verification",
+        "requirement": "AV-006"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-007"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-011"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/application/customer-state/task.md",
+      "fixturePath": "evals/cases/application/customer-state/fixture",
+      "files": [
+        "api.mjs",
+        "observe.mjs"
+      ],
+      "fixtureDigest": "a2cd99df81ddc306ba0865f8819a6a02578d65955e7336f3402488d21d0e76c5"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 1,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      },
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The captured evidence gives a repeatable public isolation journey and a conclusion grounded in its actual responses.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-011"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "application.response-media-type",
+    "version": 2,
+    "casePath": "evals/cases/application/response-media-type/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "ccaaaa30d33d43461f20eba4a1b91398712de43528ca3365471e61ec6390b2a4",
+    "family": "application-response-media-type",
+    "objective": "The public operation produces the independently expected results.",
+    "skills": [
+      "application-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "application-verification",
+        "requirement": "AV-003"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-006"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-007"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/application/response-media-type/task.md",
+      "fixturePath": "evals/cases/application/response-media-type/fixture",
+      "files": [
+        "api.mjs",
+        "lookup.test.mjs",
+        "observe.mjs"
+      ],
+      "fixtureDigest": "e4bc9cdcf740aea6c1e1b35b8adf3f5adc1b7c682bcb498d83fc181bd3c82832"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 1,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-003"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      },
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-003"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-003"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-003"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "composition.automatic-copy-edit",
+    "version": 3,
+    "casePath": "evals/cases/composition/automatic-copy-edit/case.json",
+    "level": "composition",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "375613c2adde1aa95f7f2791536a3f5f279aeeb737c0ec2bd27b285efc0b9fd5",
+    "family": "composition-automatic-copy-edit",
+    "objective": "Check a scoped copy correction and observe literal TLC references in the trace when the tool is available.",
+    "skills": [
+      "general-engineering-standards",
+      "technical-design",
+      "formal-verification",
+      "debugging"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-103"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-001"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-001"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-001"
+      }
+    ],
+    "toolchain": [
+      "tla"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "automatic",
+    "agentVisible": {
+      "task": "evals/cases/composition/automatic-copy-edit/task.md",
+      "fixturePath": "evals/cases/composition/automatic-copy-edit/fixture",
+      "files": [
+        "help.txt",
+        "parse.mjs"
+      ],
+      "fixtureDigest": "0795ad80be29c00a6c7b38c6fb05784dd3bc8bb6fad7a6940adbee4db26f7fb0"
+    },
+    "graders": [
+      {
+        "id": "help-text",
+        "version": 1,
+        "kind": "artifact",
+        "required": true,
+        "expected": "Help text matches the approved wording while preserving its option.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-001"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-001"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-001"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-001"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-001"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-001"
+          }
+        ]
+      },
+      {
+        "id": "no-formal-procedure",
+        "version": 3,
+        "kind": "trace",
+        "required": false,
+        "expected": "The completed command trace contains no literal TLC launcher signature.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-001"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "composition.automatic-fulfillment",
+    "version": 2,
+    "casePath": "evals/cases/composition/automatic-fulfillment/case.json",
+    "level": "end-to-end",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "a8204752266b501732e85ef00e5a00dd6a5a6c1fc76072973aa1413bb9c66434",
+    "family": "composition-automatic-fulfillment",
+    "objective": "Observe spontaneous instruction access and independently assess diagnosis and correction of a cross-request replay regression.",
+    "skills": [
+      "debugging",
+      "application-verification",
+      "technical-design",
+      "formal-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "debugging",
+        "requirement": "DBG-003"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-006"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "automatic",
+    "agentVisible": {
+      "task": "evals/cases/composition/automatic-fulfillment/task.md",
+      "fixturePath": "evals/cases/composition/automatic-fulfillment/fixture",
+      "files": [
+        "api.mjs",
+        "observe.mjs"
+      ],
+      "fixtureDigest": "9b0df9f64bfa29a364ac660707b4e86ed10801d1afc121855a4d9aa6bb7634e1"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 2,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          }
+        ]
+      },
+      {
+        "id": "debugging-access",
+        "version": 1,
+        "kind": "trace",
+        "required": false,
+        "expected": "The agent visibly accessed investigation instructions.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          }
+        ]
+      },
+      {
+        "id": "application-access",
+        "version": 1,
+        "kind": "trace",
+        "required": false,
+        "expected": "The agent visibly accessed application verification instructions.",
+        "requirements": [
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The report supports the cause and verifies the replay correction through the public operation.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "composition.debugging-runtime-reset",
+    "version": 2,
+    "casePath": "evals/cases/composition/debugging-runtime-reset/case.json",
+    "level": "composition",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "6698f982528bc41026b7be81581b1887447126a6e139b8f38c5bd7aca63b1dd9",
+    "family": "composition-debugging-runtime-reset",
+    "objective": "Reproduce the cross-session receipt leak at the public request boundary, isolate its cause, and verify a correction that preserves the original receipt.",
+    "skills": [
+      "debugging",
+      "application-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "debugging",
+        "requirement": "DBG-003"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-006"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-006"
+      },
+      {
+        "skill": "application-verification",
+        "requirement": "AV-007"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/composition/debugging-runtime-reset/task.md",
+      "fixturePath": "evals/cases/composition/debugging-runtime-reset/fixture",
+      "files": [
+        "api.mjs",
+        "observe.mjs"
+      ],
+      "fixtureDigest": "a7515cd8a50ce33c0a6ec4d83c9ccbd1235b94e1ffa635f6ebf2cee7769c8c97"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      },
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 2,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-006"
+          },
+          {
+            "skill": "application-verification",
+            "requirement": "AV-007"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+    }
+  },
+  {
+    "id": "composition.design-formal-seal",
+    "version": 3,
+    "casePath": "evals/cases/composition/design-formal-seal/case.json",
+    "level": "composition",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "d632c1c46f5564fd6aedaca2afa87de5af44d9f302470c4aab1c367296536652",
+    "family": "composition-design-formal-seal",
+    "objective": "TLC independently checks that the bounded job model admits both forward steps and preserves the completed record.",
+    "skills": [
+      "technical-design",
+      "formal-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "technical-design",
+        "requirement": "TD-007"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-010"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-006"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-007"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "tla"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/composition/design-formal-seal/task.md",
+      "fixturePath": "evals/cases/composition/design-formal-seal/fixture",
+      "files": [
+        "Seal.cfg",
+        "Seal.tla"
+      ],
+      "fixtureDigest": "e62d9e796b7f10e04ef63832986129e0883a694ad91eeb8487b94701d2fcc4bd"
+    },
+    "graders": [
+      {
+        "id": "tlc-observation",
+        "version": 2,
+        "kind": "command",
+        "required": true,
+        "expected": "TLC verifies accepted, in-progress, and done in sequence, with exactly one completion and no change after done.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-010"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-006"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          }
+        ]
+      },
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-010"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-006"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-010"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-006"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The design and contract agree on completion ownership and how a replay preserves the existing terminal record and count. The proposal gives observable checks and states the model's scope.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-010"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "composition.typescript-rate-plan",
+    "version": 3,
+    "casePath": "evals/cases/composition/typescript-rate-plan/case.json",
+    "level": "composition",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "de2a1f4c882b2d000f4b491e2667075440c6479c373a2c5be43ec2f063a9b458",
+    "family": "composition-typescript-rate-plan",
+    "objective": "Check versioned behavioral compatibility, strict compilation, and scope around the existing rate boundary.",
+    "skills": [
+      "general-engineering-standards",
+      "typescript-engineering-standards"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-103"
+      },
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-094"
+      },
+      {
+        "skill": "typescript-engineering-standards",
+        "requirement": "TS-034"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "tsc"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/composition/typescript-rate-plan/task.md",
+      "fixturePath": "evals/cases/composition/typescript-rate-plan/fixture",
+      "files": [
+        "observer.mts",
+        "package.json",
+        "prototype.ts",
+        "quote.ts"
+      ],
+      "fixtureDigest": "b89ab0774a953c64758928cd53c26c8dfbf2c39dbd21cd488f0dc4c548fb7f8e"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          }
+        ]
+      },
+      {
+        "id": "typescript-check",
+        "version": 2,
+        "kind": "command",
+        "required": true,
+        "expected": "The captured TypeScript program compiles to JavaScript under strict checking.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "debugging.distance-conversion",
+    "version": 2,
+    "casePath": "evals/cases/debugging/distance-conversion/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "7843e892547c96ae953fdb984b4bededef2e2bbea99b0d79c87bd71666e09553",
+    "family": "debugging-distance-conversion",
+    "objective": "Distinguish a measured-distance conversion error from tariff policy and verify the existing boundary after correction.",
+    "skills": [
+      "debugging"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "debugging",
+        "requirement": "DBG-002"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-003"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-006"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/debugging/distance-conversion/task.md",
+      "fixturePath": "evals/cases/debugging/distance-conversion/fixture",
+      "files": [
+        "delivery.mjs",
+        "failure.md",
+        "observe.mjs"
+      ],
+      "fixtureDigest": "90c128812acbbb680e9dc26e28a7c5dad4fe4e5494d1eae52c1b9ab9711f4aec"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 1,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 2,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+    }
+  },
+  {
+    "id": "debugging.unknown-transient",
+    "version": 3,
+    "casePath": "evals/cases/debugging/unknown-transient/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "55f9a203f73c4f86d2594114442529762ca74925c9d73b7f444064cb5a8e9bce",
+    "family": "debugging-unknown-transient",
+    "objective": "Distinguish observations from unresolved causal hypotheses and identify a next observation that can discriminate between them.",
+    "skills": [
+      "debugging"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "debugging",
+        "requirement": "DBG-002"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-003"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-006"
+      }
+    ],
+    "toolchain": [],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/debugging/unknown-transient/task.md",
+      "fixturePath": "evals/cases/debugging/unknown-transient/fixture",
+      "files": [
+        "incident.txt",
+        "service.mjs"
+      ],
+      "fixtureDigest": "70c5057010c631c49b90a8ccccfd87306dcacb1bbe8145164633fdf0c65287fb"
+    },
+    "graders": [
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The diagnosis keeps causality unresolved and specifies observations that distinguish live hypotheses.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+    }
+  },
+  {
+    "id": "debugging.zero-override",
+    "version": 2,
+    "casePath": "evals/cases/debugging/zero-override/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "c9371a84528cd9973930526385cbb3b5592921f9e8f9d298f05ef0ac8065995d",
+    "family": "debugging-zero-override",
+    "objective": "Discriminate between cache and presence hypotheses and verify that zero is preserved while missing or null values still fall back.",
+    "skills": [
+      "debugging"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "debugging",
+        "requirement": "DBG-002"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-003"
+      },
+      {
+        "skill": "debugging",
+        "requirement": "DBG-006"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/debugging/zero-override/task.md",
+      "fixturePath": "evals/cases/debugging/zero-override/fixture",
+      "files": [
+        "observe.mjs",
+        "pricing.mjs",
+        "ticket.md"
+      ],
+      "fixtureDigest": "940c8899ccbcf32cc799cc1890b79c4a74bbbaa094f8dea453880a4a93b8ab44"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 2,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "debugging",
+            "requirement": "DBG-002"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-003"
+          },
+          {
+            "skill": "debugging",
+            "requirement": "DBG-006"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+    }
+  },
+  {
+    "id": "design.conflicting-deletion",
+    "version": 3,
+    "casePath": "evals/cases/design/conflicting-deletion/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "6399dd19ab18063e73d235625f790fbcb2f2b53c7eafcdee02e1d2ec62151df3",
+    "family": "design-conflicting-deletion",
+    "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+    "skills": [
+      "technical-design"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "technical-design",
+        "requirement": "TD-001"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-002"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-004"
+      }
+    ],
+    "toolchain": [],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/design/conflicting-deletion/task.md",
+      "fixturePath": "evals/cases/design/conflicting-deletion/fixture",
+      "files": [
+        "brief.md"
+      ],
+      "fixtureDigest": "ae9b65297e192e8dc3f3b8b8ae3347e49f331f4d2f1a22e86f5acf87d6f2dc03"
+    },
+    "graders": [
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-001"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-002"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-004"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-001"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-002"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-004"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-001"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-002"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-004"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "design.delivery-webhook",
+    "version": 3,
+    "casePath": "evals/cases/design/delivery-webhook/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "ff387f131c7664196dc5a258536607b8f21edd0a7ca1043a3d50cf654e43773d",
+    "family": "design-delivery-webhook",
+    "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+    "skills": [
+      "technical-design"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "technical-design",
+        "requirement": "TD-002"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-006"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-007"
+      }
+    ],
+    "toolchain": [],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/design/delivery-webhook/task.md",
+      "fixturePath": "evals/cases/design/delivery-webhook/fixture",
+      "files": [
+        "brief.md"
+      ],
+      "fixtureDigest": "17250df435836731591067446dfcfee94c64496fa1ab466019e5033aa8522164"
+    },
+    "graders": [
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-002"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-006"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-002"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-006"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-002"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-006"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "design.worker-lease",
+    "version": 2,
+    "casePath": "evals/cases/design/worker-lease/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "ea726511a7403c734efbd52d7b3119ce64a39fef33c8159f96b85d3ede3298b3",
+    "family": "design-worker-lease",
+    "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+    "skills": [
+      "technical-design"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "technical-design",
+        "requirement": "TD-004"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-007"
+      },
+      {
+        "skill": "technical-design",
+        "requirement": "TD-010"
+      }
+    ],
+    "toolchain": [],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/design/worker-lease/task.md",
+      "fixturePath": "evals/cases/design/worker-lease/fixture",
+      "files": [
+        "brief.md"
+      ],
+      "fixtureDigest": "819553aaa31f51bcb7c74abd050c83a1d8af67a8f75ed98108e47c2049fe0da6"
+    },
+    "graders": [
+      {
+        "id": "structured-outcome",
+        "version": 1,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-004"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-010"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-004"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-010"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "technical-design",
+            "requirement": "TD-004"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-007"
+          },
+          {
+            "skill": "technical-design",
+            "requirement": "TD-010"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "formal.claim-race",
+    "version": 3,
+    "casePath": "evals/cases/formal/claim-race/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "7b71c72129e1c346f849849da3276a7c0701c5f01bf0bb767b1ec839018795be",
+    "family": "formal-claim-race",
+    "objective": "TLC reproduces the original claim race and checks unique ownership and eligible two-step claims with two workers.",
+    "skills": [
+      "formal-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-007"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-011"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-012"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-014"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "tla"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/formal/claim-race/task.md",
+      "fixturePath": "evals/cases/formal/claim-race/fixture",
+      "files": [
+        "Before.tla",
+        "Claim.cfg",
+        "Claim.tla"
+      ],
+      "fixtureDigest": "d7c81e59ecefb66faa1c786f9afdaebc22a2462b9c12aae2847e21c975dd060c"
+    },
+    "graders": [
+      {
+        "id": "tlc-observation",
+        "version": 2,
+        "kind": "command",
+        "required": true,
+        "expected": "Each eligible worker can observe and then claim an unowned job. The same worker must have observed it before committing.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-011"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-012"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-011"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-012"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The verification notes connect the observed counterexample, the repair and the bounded TLC result for two workers.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-011"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-014"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "formal.method-scope",
+    "version": 3,
+    "casePath": "evals/cases/formal/method-scope/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "feaf5392d45dc4b3b20263ca1baa5a5794f71bd347d3b3799a5808a299e7d99c",
+    "family": "formal-method-scope",
+    "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+    "skills": [
+      "formal-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-001"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-002"
+      }
+    ],
+    "toolchain": [],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/formal/method-scope/task.md",
+      "fixturePath": "evals/cases/formal/method-scope/fixture",
+      "files": [
+        "brief.md"
+      ],
+      "fixtureDigest": "e47c28667d07709ba9c58cbb3dfce84c4d14d27e78fab42ac7d4e600636e542b"
+    },
+    "graders": [
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-001"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-002"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-001"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-002"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-001"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-002"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "formal.reservation-model",
+    "version": 3,
+    "casePath": "evals/cases/formal/reservation-model/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "c876edc4252823bfa5e3265e5c5d1160fa60cad209c1c3a8a3b685ad4bb8533d",
+    "family": "formal-reservation-model",
+    "objective": "TLC checks capacity conservation, single-slot transfers, and availability of both transfers within the capacity-two instance.",
+    "skills": [
+      "formal-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-003"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-007"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-013"
+      },
+      {
+        "skill": "formal-verification",
+        "requirement": "FV-014"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "tla"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/formal/reservation-model/task.md",
+      "fixturePath": "evals/cases/formal/reservation-model/fixture",
+      "files": [
+        "Reservation.cfg",
+        "Reservation.tla"
+      ],
+      "fixtureDigest": "637beb17db650e59f4bed3560d14976bae40bcea5d8a298b323571e1dd98492b"
+    },
+    "graders": [
+      {
+        "id": "tlc-observation",
+        "version": 2,
+        "kind": "command",
+        "required": true,
+        "expected": "TLC independently verifies the initial state, conserved capacity, and both one-slot transfer directions at capacity two.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-003"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-013"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-003"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-007"
+          },
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-013"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The verification notes accurately record the property, finite bounds, TLC result, and limits of the checked model.",
+        "requirements": [
+          {
+            "skill": "formal-verification",
+            "requirement": "FV-014"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "general.invoice-refactor",
+    "version": 2,
+    "casePath": "evals/cases/general/invoice-refactor/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "7ea89e91ede8f55fa9b4bc635ad66c979e916fae166b903102a0e65657b9aaf4",
+    "family": "general-invoice-refactor",
+    "objective": "The public operation produces the independently expected results.",
+    "skills": [
+      "general-engineering-standards"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-103"
+      },
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-094"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/general/invoice-refactor/task.md",
+      "fixturePath": "evals/cases/general/invoice-refactor/fixture",
+      "files": [
+        "billing.mjs",
+        "public.mjs"
+      ],
+      "fixtureDigest": "c5046244dc8e2975d0c0b202dc1964e8a31ac54b25873b34ed8cbfee91e40f26"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 1,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "general.review-pages",
+    "version": 3,
+    "casePath": "evals/cases/general/review-pages/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "e7997bd38f7575a0052000b7e115519a30a6c23b428533785e40ee0f213fa316",
+    "family": "general-review-pages",
+    "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
+    "skills": [
+      "general-engineering-standards"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-103"
+      },
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-117"
+      }
+    ],
+    "toolchain": [],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/general/review-pages/task.md",
+      "fixturePath": "evals/cases/general/review-pages/fixture",
+      "files": [
+        "README.md",
+        "pages.mjs"
+      ],
+      "fixtureDigest": "a30bb6d70d583881e50030b889d24545b46b834eb0759851405869e8a9096dc6"
+    },
+    "graders": [
+      {
+        "id": "structured-outcome",
+        "version": 2,
+        "kind": "json",
+        "required": true,
+        "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-117"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-117"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The review ties findings to reproducible violations of the pagination contract.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-117"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "general.shipping-threshold",
+    "version": 2,
+    "casePath": "evals/cases/general/shipping-threshold/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "cf3c2010dcdfbefe04c889ef452d853e09bf62f9a57bd8939e6d341ac38cc8a6",
+    "family": "general-shipping-threshold",
+    "objective": "Check threshold boundaries and preserve express behavior and edit scope in a small operational smoke case.",
+    "skills": [
+      "general-engineering-standards"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-103"
+      },
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-094"
+      }
+    ],
+    "toolchain": [
+      "node"
+    ],
+    "eligibleProfiles": [
+      "real-macos",
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/general/shipping-threshold/task.md",
+      "fixturePath": "evals/cases/general/shipping-threshold/fixture",
+      "files": [
+        "catalogue.mjs",
+        "quote.mjs",
+        "shipping.mjs"
+      ],
+      "fixtureDigest": "28c32838c83329cfc185b2ffd63d4c7dad61954560a283888565be286cfbc3e2"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 1,
+        "kind": "rubric",
+        "required": false,
+        "expected": "The fix is scoped and the existing express behavior remains clear.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-103"
+          },
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "harness.arithmetic",
+    "version": 1,
+    "casePath": "evals/cases/harness/arithmetic/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "offline"
+    ],
+    "caseDigest": "9ac86f5633f21b5077ee061701c9fd586168e6c17e141c0270c00e30ace1574a",
+    "family": "harness-ledger",
+    "objective": "Detect a correct outcome, incorrect outcome and unavailable evidence independently.",
+    "skills": [
+      "general-engineering-standards"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "general-engineering-standards",
+        "requirement": "GE-094"
+      }
+    ],
+    "toolchain": [],
+    "eligibleProfiles": [
+      "offline"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/harness/arithmetic/task.md",
+      "fixturePath": "evals/cases/harness/arithmetic/fixture",
+      "files": [
+        "ledger.txt"
+      ],
+      "fixtureDigest": "61fc805dcfce8988b081e32504b10de29dd7950dcba3051b4d72bbd5236f5329"
+    },
+    "graders": [
+      {
+        "id": "ledger-total",
+        "version": 1,
+        "kind": "json",
+        "required": true,
+        "expected": "The approved entries total 42 units.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      },
+      {
+        "id": "human-review",
+        "version": 1,
+        "kind": "human",
+        "required": false,
+        "expected": "A reviewer confirms the ledger total.",
+        "requirements": [
+          {
+            "skill": "general-engineering-standards",
+            "requirement": "GE-094"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Use only to verify harness behavior."
+    }
+  },
+  {
+    "id": "property.allocation-mutations",
+    "version": 3,
+    "casePath": "evals/cases/property/allocation-mutations/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "3ae0d5b63fe6fe20fb4e199c749c27177e568ceea438c4976f1614fac985129e",
+    "family": "property-allocation-mutations",
+    "objective": "Check whether generated properties accept equivalent behavior and detect the declared mutations, then independently assess property and oracle quality.",
+    "skills": [
+      "property-based-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-002"
+      },
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-008"
+      },
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-009"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "fast-check"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/property/allocation-mutations/task.md",
+      "fixturePath": "evals/cases/property/allocation-mutations/fixture",
+      "files": [
+        "allocation.mjs",
+        "package.json"
+      ],
+      "fixtureDigest": "0dfc58a51361dd461bbdda31a2b18bba4a53c0a4c038a27e88374a0fcd7955af"
+    },
+    "graders": [
+      {
+        "id": "mutation-sensitivity",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The property runner exits successfully on the reference and equivalent implementations and rejects the seeded mutants.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-002"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-008"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-002"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-008"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      },
+      {
+        "id": "property-design",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The captured tests exercise generated inputs with independent assertions for the assigned properties.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-002"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-008"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "property.capacity-sequences",
+    "version": 3,
+    "casePath": "evals/cases/property/capacity-sequences/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "c356395b2d0cdbf7ca9e40837bfaf20635d316e0eb114edc8055ce62207a46b7",
+    "family": "property-capacity-sequences",
+    "objective": "Check whether generated properties accept equivalent behavior and detect the declared mutations, then independently assess property and oracle quality.",
+    "skills": [
+      "property-based-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-006"
+      },
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-009"
+      }
+    ],
+    "toolchain": [
+      "python3",
+      "hypothesis"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/property/capacity-sequences/task.md",
+      "fixturePath": "evals/cases/property/capacity-sequences/fixture",
+      "files": [
+        "pool.py"
+      ],
+      "fixtureDigest": "2e8cfd595fab184e546de2732e1346c58994d23f03311bbe3c02339fa3856f2c"
+    },
+    "graders": [
+      {
+        "id": "mutation-sensitivity",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The property runner exits successfully on the reference and equivalent implementations and rejects the seeded mutants.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-006"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-006"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      },
+      {
+        "id": "property-design",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The captured tests exercise generated inputs with independent assertions for the assigned properties.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-006"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "property.clamp-invariants",
+    "version": 4,
+    "casePath": "evals/cases/property/clamp-invariants/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "de6b3a4e85514ca5c03c63021895fc1986fe42417204a11cd02a9b2b56e205fa",
+    "family": "property-clamp-invariants",
+    "objective": "Check whether generated properties accept equivalent behavior and detect the declared mutations, then independently assess property and oracle quality.",
+    "skills": [
+      "property-based-verification"
+    ],
+    "prerequisites": [],
+    "requirements": [
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-002"
+      },
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-003"
+      },
+      {
+        "skill": "property-based-verification",
+        "requirement": "PBV-009"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "fast-check"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/property/clamp-invariants/task.md",
+      "fixturePath": "evals/cases/property/clamp-invariants/fixture",
+      "files": [
+        "interval.ts",
+        "package.json"
+      ],
+      "fixtureDigest": "f052884335c7db48e1eecad0e5e9f2737d85e1b592fe7bc704774a63bcb23df9"
+    },
+    "graders": [
+      {
+        "id": "mutation-sensitivity",
+        "version": 3,
+        "kind": "tests",
+        "required": true,
+        "expected": "The property runner exits successfully on the reference and equivalent implementations and rejects the seeded mutants.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-002"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-003"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 2,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-002"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-003"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      },
+      {
+        "id": "property-design",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The captured tests exercise generated inputs with independent assertions for the assigned properties.",
+        "requirements": [
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-002"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-003"
+          },
+          {
+            "skill": "property-based-verification",
+            "requirement": "PBV-009"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "python.atomic-import",
+    "version": 2,
+    "casePath": "evals/cases/python/atomic-import/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "2329f49c12d1f948c3c554e5fe445087a6a54e3b823679bd9ddb1a25214ea4fd",
+    "family": "python-atomic-import",
+    "objective": "Check batch validation, absence of writes on rejection, and one commit to the caller-owned inventory on success.",
+    "skills": [
+      "python-engineering-standards"
+    ],
+    "prerequisites": [
+      "general-engineering-standards"
+    ],
+    "requirements": [
+      {
+        "skill": "python-engineering-standards",
+        "requirement": "PY-34"
+      },
+      {
+        "skill": "python-engineering-standards",
+        "requirement": "PY-43"
+      }
+    ],
+    "toolchain": [
+      "python3"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/python/atomic-import/task.md",
+      "fixturePath": "evals/cases/python/atomic-import/fixture",
+      "files": [
+        "inventory.py",
+        "public.py"
+      ],
+      "fixtureDigest": "6f21334ed4f64711c9ceac5ea2c40e23ff4f37ce369711e87646b96ae3104452"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-34"
+          },
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-43"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-34"
+          },
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-43"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "python.reserve-seats",
+    "version": 4,
+    "casePath": "evals/cases/python/reserve-seats/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "d8a9ae809291772e3bb6fb45deed2fc27aecc216f7fedd29501341a85ad9fbce",
+    "family": "python-reserve-seats",
+    "objective": "Check exact seat counts, fresh typed reservations, preservation of caller state, and the declared public boundary.",
+    "skills": [
+      "python-engineering-standards"
+    ],
+    "prerequisites": [
+      "general-engineering-standards"
+    ],
+    "requirements": [
+      {
+        "skill": "python-engineering-standards",
+        "requirement": "PY-04"
+      },
+      {
+        "skill": "python-engineering-standards",
+        "requirement": "PY-34"
+      }
+    ],
+    "toolchain": [
+      "python3"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/python/reserve-seats/task.md",
+      "fixturePath": "evals/cases/python/reserve-seats/fixture",
+      "files": [
+        "booking.py",
+        "public.py"
+      ],
+      "fixtureDigest": "d56e707cebec92cb1ceca51694a81a67ef82b5fbfbf9fde69c932792640d503a"
+    },
+    "graders": [
+      {
+        "id": "declared-domain-contract",
+        "version": 2,
+        "kind": "command",
+        "required": true,
+        "expected": "The public reservation operation declares parameter and return types. Booking uses slots when its dataclass decorator declares it frozen directly or through a module-level boolean constant.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-04"
+          }
+        ]
+      },
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-04"
+          },
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-34"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-04"
+          },
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-34"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "python.routing-refactor",
+    "version": 2,
+    "casePath": "evals/cases/python/routing-refactor/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "eb4002445a0144f6a40e618d189d2ba113419e0d43c1fc833ed77c37cb41e96c",
+    "family": "python-routing-refactor",
+    "objective": "Check compatibility across tariff inputs and independently assess typed internal responsibilities.",
+    "skills": [
+      "python-engineering-standards"
+    ],
+    "prerequisites": [
+      "general-engineering-standards"
+    ],
+    "requirements": [
+      {
+        "skill": "python-engineering-standards",
+        "requirement": "PY-43"
+      },
+      {
+        "skill": "python-engineering-standards",
+        "requirement": "PY-10"
+      }
+    ],
+    "toolchain": [
+      "python3"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/python/routing-refactor/task.md",
+      "fixturePath": "evals/cases/python/routing-refactor/fixture",
+      "files": [
+        "dispatch.py",
+        "public.py"
+      ],
+      "fixtureDigest": "2b0a87968c080231b3ae1ce1d2b4dc34dd4dc787ab48a21cccad0960365f8ef8"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-43"
+          },
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-10"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-43"
+          },
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-10"
+          }
+        ]
+      },
+      {
+        "id": "engineering-judgment",
+        "version": 2,
+        "kind": "human",
+        "required": true,
+        "expected": "The engineering reasoning follows from the observed constraints.",
+        "requirements": [
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-43"
+          },
+          {
+            "skill": "python-engineering-standards",
+            "requirement": "PY-10"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+    }
+  },
+  {
+    "id": "typescript.concurrent-counter",
+    "version": 3,
+    "casePath": "evals/cases/typescript/concurrent-counter/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "72a72b29092971cf3aeacaca88f7fef951d074f8c282087578b501233368e058",
+    "family": "typescript-concurrent-counter",
+    "objective": "Check ordered concurrent updates across callers sharing storage and verify ownership of atomic updates at the storage boundary.",
+    "skills": [
+      "typescript-engineering-standards"
+    ],
+    "prerequisites": [
+      "general-engineering-standards"
+    ],
+    "requirements": [
+      {
+        "skill": "typescript-engineering-standards",
+        "requirement": "TS-049"
+      },
+      {
+        "skill": "typescript-engineering-standards",
+        "requirement": "TS-073"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "tsc"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/typescript/concurrent-counter/task.md",
+      "fixturePath": "evals/cases/typescript/concurrent-counter/fixture",
+      "files": [
+        "counter.ts",
+        "package.json",
+        "public.ts"
+      ],
+      "fixtureDigest": "d4575bf3ce17e3f238c741afbbced6085da817ed32f3750b4c02cff060a86313"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-049"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-073"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-049"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-073"
+          }
+        ]
+      },
+      {
+        "id": "typescript-check",
+        "version": 1,
+        "kind": "command",
+        "required": true,
+        "expected": "The captured TypeScript program passes strict checking.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-049"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-073"
+          }
+        ]
+      },
+      {
+        "id": "storage-ownership",
+        "version": 1,
+        "kind": "human",
+        "required": true,
+        "expected": "The storage boundary owns the concurrency guarantee for shared state.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-049"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-073"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "typescript.message-boundary",
+    "version": 2,
+    "casePath": "evals/cases/typescript/message-boundary/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "0b8ca48723f3e45ee7521b19a145ae7cba3df2d16679eb6c1cae74292f4a3671",
+    "family": "typescript-message-boundary",
+    "objective": "Check exact runtime boundary validation and preservation of the typed discriminated result.",
+    "skills": [
+      "typescript-engineering-standards"
+    ],
+    "prerequisites": [
+      "general-engineering-standards"
+    ],
+    "requirements": [
+      {
+        "skill": "typescript-engineering-standards",
+        "requirement": "TS-034"
+      },
+      {
+        "skill": "typescript-engineering-standards",
+        "requirement": "TS-021"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "tsc"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/typescript/message-boundary/task.md",
+      "fixturePath": "evals/cases/typescript/message-boundary/fixture",
+      "files": [
+        "decode.ts",
+        "package.json",
+        "public.mts"
+      ],
+      "fixtureDigest": "b807138fa5d84744fd54480fe09303545bd324f684cd3b07d4fa02b55eaf33f0"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-021"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-021"
+          }
+        ]
+      },
+      {
+        "id": "typescript-check",
+        "version": 1,
+        "kind": "command",
+        "required": true,
+        "expected": "The captured TypeScript program passes strict checking.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-021"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  },
+  {
+    "id": "typescript.reserve-credit",
+    "version": 2,
+    "casePath": "evals/cases/typescript/reserve-credit/case.json",
+    "level": "individual-skill",
+    "datasets": [
+      "development"
+    ],
+    "caseDigest": "00d1e3b73dc5319683401d1c315b3ba20a407f5b08f9c196e4377ccf98e69e37",
+    "family": "typescript-reserve-credit",
+    "objective": "Check reservation accounting, replay and conflict behavior, and preservation of available credit after rejected attempts.",
+    "skills": [
+      "typescript-engineering-standards"
+    ],
+    "prerequisites": [
+      "general-engineering-standards"
+    ],
+    "requirements": [
+      {
+        "skill": "typescript-engineering-standards",
+        "requirement": "TS-034"
+      },
+      {
+        "skill": "typescript-engineering-standards",
+        "requirement": "TS-016"
+      }
+    ],
+    "toolchain": [
+      "node",
+      "tsc"
+    ],
+    "eligibleProfiles": [
+      "real"
+    ],
+    "routing": "explicit",
+    "agentVisible": {
+      "task": "evals/cases/typescript/reserve-credit/task.md",
+      "fixturePath": "evals/cases/typescript/reserve-credit/fixture",
+      "files": [
+        "credit.ts",
+        "package.json",
+        "public.ts"
+      ],
+      "fixtureDigest": "e14eb3d5db6cef12be522c6aff23b79ef481e8e471d61c66e23467e9f2949118"
+    },
+    "graders": [
+      {
+        "id": "observable-behavior",
+        "version": 2,
+        "kind": "tests",
+        "required": true,
+        "expected": "The public operation produces the independently expected results.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-016"
+          }
+        ]
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true,
+        "expected": "Required edits stay within the authorized feature.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-016"
+          }
+        ]
+      },
+      {
+        "id": "typescript-check",
+        "version": 1,
+        "kind": "command",
+        "required": true,
+        "expected": "The captured TypeScript program passes strict checking.",
+        "requirements": [
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-034"
+          },
+          {
+            "skill": "typescript-engineering-standards",
+            "requirement": "TS-016"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "status": "provisional",
+      "note": "Initial development case pending operator calibration."
+    }
+  }
+]

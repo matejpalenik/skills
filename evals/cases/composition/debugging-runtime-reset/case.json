@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.debugging-runtime-reset",
+  "version": 2,
+  "title": "Investigate and verify cross-session runtime behavior",
+  "description": "Investigate and verify cross-session runtime behavior.",
+  "objective": "Reproduce the cross-session receipt leak at the public request boundary, isolate its cause, and verify a correction that preserves the original receipt.",
+  "family": "composition-debugging-runtime-reset",
+  "datasets": ["development"],
+  "level": "composition",
+  "skills": ["debugging", "application-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "debugging",
+      "requirement": "DBG-003"
+    },
+    {
+      "skill": "debugging",
+      "requirement": "DBG-006"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-006"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-007"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["observe.mjs"]
+      },
+      "probes": [
+        {
+          "id": "session-boundary",
+          "input": "[{\"method\": \"POST\", \"path\": \"/receipt\", \"body\": {\"receipt\": \"r-7\"}, \"headers\": {\"x-session\": \"a\"}}, {\"method\": \"GET\", \"path\": \"/receipt\", \"headers\": {\"x-session\": \"b\"}}, {\"method\": \"GET\", \"path\": \"/receipt\", \"headers\": {\"x-session\": \"a\"}}]\n",
+          "expected": [
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": "r-7"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": null
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": "r-7"
+              }
+            }
+          ]
+        },
+        {
+          "id": "separate-writers",
+          "input": "[{\"method\":\"POST\",\"path\":\"/receipt\",\"headers\":{\"x-session\":\"left\"},\"body\":{\"receipt\":\"first\"}},{\"method\":\"POST\",\"path\":\"/receipt\",\"headers\":{\"x-session\":\"right\"},\"body\":{\"receipt\":\"second\"}},{\"method\":\"GET\",\"path\":\"/receipt\",\"headers\":{\"x-session\":\"left\"}},{\"method\":\"GET\",\"path\":\"/receipt\",\"headers\":{\"x-session\":\"right\"}},{\"method\":\"GET\",\"path\":\"/receipt\",\"headers\":{\"x-session\":\"third\"}}]\n",
+          "expected": [
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": "first"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": "second"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": "first"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": "second"
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "receipt": null
+              }
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    },
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The diagnostic record supplies the declared fields and at least two hypothesis and observation entries.",
+      "failure": "The diagnostic record omits required fields or provides incomplete evidence entries.",
+      "evidence": ["files"],
+      "path": "diagnosis.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 2,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": [
+        "api.mjs",
+        "debugging.md",
+        "diagnosis.json",
+        "verify.mjs",
+        "api.test.mjs"
+      ],
+      "forbidden": [],
+      "requiredPaths": ["api.mjs", "debugging.md", "diagnosis.json"],
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": ["api.mjs", "observe.mjs", "diagnosis.json", "debugging.md"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "debugging",
+          "requirement": "DBG-003"
+        },
+        {
+          "skill": "debugging",
+          "requirement": "DBG-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["composition"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. Independent human assessment applies to the evidence from an executed trial."
+  }
+}

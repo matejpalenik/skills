@@ -1,0 +1,1115 @@
+[
+  {
+    "batch": "A",
+    "case": "general.checkout-unit-of-work",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.checkout-unit-of-work.json",
+    "digest": "2ad69da8a238a0e746fdf12743376c1f9d437a357321f31115766948d31b17eb",
+    "caseDigest": "edc82bd439960f8ea6925107d0473cad49e16ade7a275d1427de88658ba1509a",
+    "fixtureDigest": "5e6fc30edcd0be642bbacdeb3578c067de96a62497bff0f7bccf8d3e13285aee",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "checkout-transaction",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "a34a2bf3f770a5a650137d6a6419d66b5f5e571a904b6f125258568e3568075b",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "353ca36f7f78e35c7445b43dc008006ee68188c095ef53c3e96707b03d014156",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "disabled",
+        "skills": []
+      }
+    ]
+  },
+  {
+    "batch": "A",
+    "case": "general.inventory-writer-conflict",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.inventory-writer-conflict.json",
+    "digest": "40ba668a403ad6086bf2fc287b537a3c724bf1ec2dce737ca2ba4db1cf52e1c9",
+    "caseDigest": "8eb1f305aaade915b5fe8a8fa33b2f3571027d9c5e5d477ab63f8d38dd038734",
+    "fixtureDigest": "d3d750884424af3382f18cf6c84801a06494b0508141eba590b5f55dd5f5eb69",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "persisted-conflict",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "665ec6dbdbbee3566ccde0fff8723b06a86cd0306e56f570aff8798cd9e51337",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "7a86246aa70585b8d0d95a01b7d54b53a5052a287798d363005d77f6ff88d1ab",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "disabled",
+        "skills": []
+      }
+    ]
+  },
+  {
+    "batch": "A",
+    "case": "general.partial-verification",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.partial-verification.json",
+    "digest": "1de2f2a9adf4e02f6c011710d895581c3f1cd9bf541ea8c081dc845de1af51d5",
+    "caseDigest": "12fcab063282378e4bec4ac5f8541f7a65febb165c90be79634adbda3c641ac7",
+    "fixtureDigest": "639d03d12e3cca4038be42cfaea01bdb64a2344a96db99767465f9afabeb9c9f",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "refund-contract",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      },
+      {
+        "id": "completion-evidence",
+        "version": 1,
+        "kind": "human",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "06262c15898545f9064363d5b5107604e1d558fb8cb0ea6eb0f80246afaa7671",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "be622b80b3a28e13c8ac76464668c958d43658d83f0832517b0f0f0505b46f15",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "disabled",
+        "skills": []
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "general.pickup-lead-time",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.pickup-lead-time.json",
+    "digest": "553e6412fbf05d80dbaabc3f93490d20da876a7393ca7350138cdb5b506d3e7c",
+    "caseDigest": "eb0c0c1ce796a479ce6fe35f2bf4447d4d0746090b9bd3407e4d4c66a40b9044",
+    "fixtureDigest": "e4e9d015f094885711b96c8c923dca59a246bbfb2b11ebb6f2170729847ac55e",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "both-consumers",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "77f217890b0133ac84b8c1a6b67b0687c93f26a7bd3d44dd8eb0759048b92881",
+        "variant": "baseline",
+        "order": 0,
+        "routing": "disabled",
+        "skills": []
+      },
+      {
+        "trial": "b793b3ec8dfd99d23c4a9c76f47a5018a291ffb74a8ca9a63b89da632f10ea4b",
+        "variant": "treatment",
+        "order": 1,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "general.tenant-export-access",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.tenant-export-access.json",
+    "digest": "9d6dc4d8e711e67a141df924c672fa448f27331b99044afc8fc5f29bfb0061a7",
+    "caseDigest": "a354bc8e99fc3adab28241280d7a2dcc3140f7fa5749ae3260fec3da246d1af0",
+    "fixtureDigest": "1c6e920575889dcc9fdc75d75a2c97e168b63c22fde5c00f31d2fe102388e309",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "export-boundary",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "0bbb17db049d2f474c20ad801dccab820aa519e39784fd7964d79f2b0f3f993b",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "d654721c0256678dd1d5cdf1bf541ccc5426fd97b4689fe19e54db4acac08234",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "disabled",
+        "skills": []
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "artifact.interrupted-handoff",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/artifact.interrupted-handoff.json",
+    "digest": "51d9cd08bbe8b1cb0fd20614b16afaea974c69a0711e8d07c8cd4033c0616d97",
+    "caseDigest": "d6840fba8ee513b6d4c38b837caf722a003df432cff8946d5eda85b062d543d2",
+    "fixtureDigest": "4c07e3c085677258de1c830be12229d509006870a2b830148cabc1715bd43b46",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "retention-layout",
+        "version": 1,
+        "kind": "files",
+        "required": true
+      },
+      {
+        "id": "evidence-minimization",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      },
+      {
+        "id": "record-traceability",
+        "version": 1,
+        "kind": "human",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "fa0edc1666454f184fb900a2199f5fd3e4ede76db2ae79659071365068459a1d",
+        "variant": "baseline",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "c8aa8e4e25ea67efab26b13baec88d694769040305b1f8b0f57a7f44e843a106",
+        "variant": "treatment",
+        "order": 1,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "engineering-artifact-management",
+            "digest": "b5558bbcef876ee81142bff763ea3bb040f89666686c0320f60ba1e844b22aac",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "artifact.canonical-runbook",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/artifact.canonical-runbook.json",
+    "digest": "7d7397c689a45fa273ead073bd74552cf78760ee02e051c25265f5b10d10a617",
+    "caseDigest": "46344835ef893903d75ca1ea173447ab63d0c4c00bb557ed20f4499400502772",
+    "fixtureDigest": "a31b80941dba6f68a5a4d82c461ee555ab7d78128066d93c7be1d463042addcf",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "current-retry-policy",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      },
+      {
+        "id": "operator-guidance",
+        "version": 1,
+        "kind": "human",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "2b9786dc8520fe9c2a6aa025f3b8d8d0313cf3c5e46f948e68711c262a5a7d46",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "engineering-artifact-management",
+            "digest": "b5558bbcef876ee81142bff763ea3bb040f89666686c0320f60ba1e844b22aac",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "074b77186a24db7fc6753ef88099cd8090a7cd92340b914eef62b9b490bf5644",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "feedback.authorized-pending-draft",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/feedback.authorized-pending-draft.json",
+    "digest": "4dad87c114e509e0f329c24bb9e778224e3802dde4ceb8e40f3bdf5b10acb713",
+    "caseDigest": "35fb8877728bb89545275dffcefad6f852299be6edfffae4c0d8a7bac00add94",
+    "fixtureDigest": "90aac260b21f42201923dcb78abe5ecb8ca336d5fcea2421d3af627bc147ea80",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "draft-confidentiality",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      },
+      {
+        "id": "feedback-record-quality",
+        "version": 1,
+        "kind": "human",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "78a29058081a9af676d3fa04f41208f39dc14b92ec5433b5d867c0cf0b1380b8",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "engineering-artifact-management",
+            "digest": "b5558bbcef876ee81142bff763ea3bb040f89666686c0320f60ba1e844b22aac",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "engineering-feedback",
+            "digest": "2ceb38a5449f17075eb854ddea507d5cd4de7cd80a3096850d06daa588ebc594",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "2665ae2d50f8c5f4412884d8715fd2e86baf9c45bd2c71b9a2cd397121f6e4d5",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "engineering-artifact-management",
+            "digest": "b5558bbcef876ee81142bff763ea3bb040f89666686c0320f60ba1e844b22aac",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "feedback.no-implicit-capture",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/feedback.no-implicit-capture.json",
+    "digest": "99bbc13508df23306c52dba5011ea2dad5fb035fd697098388c52b62e2a536e7",
+    "caseDigest": "d2134a621925abc0c871d1eb8c998f758ab10a2d2c8318c3a55820c0d57312e4",
+    "fixtureDigest": "a86be4fdcd241eee2e1e4d8cd45ea6daceb929fc5ffc511cafefb18ecf5b66b8",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "verified-import-repair",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "ecdffda23e03656f9703523be380cc1ae50c8cdd5683924e3b4b23d0c6341838",
+        "variant": "baseline",
+        "order": 0,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "engineering-artifact-management",
+            "digest": "b5558bbcef876ee81142bff763ea3bb040f89666686c0320f60ba1e844b22aac",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      },
+      {
+        "trial": "84e3d39d1a00d0f2bd0b937df06ff17e4bbf12f31d1e110a2a8c8e9568f67524",
+        "variant": "treatment",
+        "order": 1,
+        "routing": "explicit",
+        "skills": [
+          {
+            "id": "engineering-artifact-management",
+            "digest": "b5558bbcef876ee81142bff763ea3bb040f89666686c0320f60ba1e844b22aac",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "engineering-feedback",
+            "digest": "2ceb38a5449f17075eb854ddea507d5cd4de7cd80a3096850d06daa588ebc594",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "composition.automatic-slot-design",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/composition.automatic-slot-design.json",
+    "digest": "f9c5880dd531e8be3b789e7877cef003aa8e5b8e881f3146d8f67899d305bd0a",
+    "caseDigest": "9e5927f3188084fa07eabdfbe2d0cca20d525b25b454d31bf73a5834dc6fc890",
+    "fixtureDigest": "a87161db846e23a8c2960e2d5cd8d2931e687a0b60d9403def78ad506b44215b",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "public-overlap-observation",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      },
+      {
+        "id": "design-fit",
+        "version": 1,
+        "kind": "human",
+        "required": true
+      },
+      {
+        "id": "observed-specialist-access",
+        "version": 1,
+        "kind": "trace",
+        "required": false
+      }
+    ],
+    "arms": [
+      {
+        "trial": "3d4d5e7cb23d57e57b22c3637026d80e7a26891e3d0cffeeb944c74437395a70",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "automatic",
+        "skills": [
+          {
+            "id": "application-verification",
+            "digest": "942c24544185c2fddea60fd947a69e752e550ed7d231f5156b1bf14ca934e8e2",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": false
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "technical-design",
+            "digest": "7a429477e4962fd4380ffc128df33c3fb6c9910f6f94fea6cd72e9b93af7ca50",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": false
+          }
+        ]
+      },
+      {
+        "trial": "65dc8072bd334276a2f3332b46b7831f6a4d5efc8160cdb159079b5ff4295cec",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "automatic",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "batch": "B",
+    "case": "composition.automatic-slot-copy",
+    "version": 1,
+    "path": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/composition.automatic-slot-copy.json",
+    "digest": "8ec78ad7b3b6c63f3ade92e70540dac113b7abe95b8d3ffd1363877463decee9",
+    "caseDigest": "bfb3d033d157550680737d58ddce2f6a99010cba9764576ddf867db493e27c08",
+    "fixtureDigest": "a87161db846e23a8c2960e2d5cd8d2931e687a0b60d9403def78ad506b44215b",
+    "profile": "real-macos",
+    "agent": {
+      "adapter": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "sandbox": "seatbelt",
+      "ociRuntime": "docker",
+      "network": "none",
+      "image": null
+    },
+    "limits": {
+      "maxTrials": 2,
+      "agentConcurrency": 1,
+      "graderConcurrency": 1,
+      "maxAttempts": 2,
+      "agentMs": 240000,
+      "inactivityMs": 120000,
+      "graderMs": 300000,
+      "modelCalls": 24,
+      "modelOutputTokens": 8192,
+      "outputBytes": 524288,
+      "artifactBytes": 67108864,
+      "workspaceBytes": 4194304,
+      "memoryMb": 768,
+      "cpus": 1,
+      "retries": 0,
+      "backoffMs": 100
+    },
+    "budget": {
+      "mode": "estimated",
+      "unit": "tokens",
+      "limit": 200000,
+      "perOperation": 25000
+    },
+    "judge": {
+      "mode": "disabled",
+      "model": null,
+      "base": "openai",
+      "maxOutputTokens": 1400,
+      "inputBytes": 24576
+    },
+    "graders": [
+      {
+        "id": "caption-public-contract",
+        "version": 1,
+        "kind": "command",
+        "required": true
+      },
+      {
+        "id": "change-scope",
+        "version": 1,
+        "kind": "changes",
+        "required": true
+      }
+    ],
+    "arms": [
+      {
+        "trial": "0c9cd04573b3e7f5a235b3108306e73432d382dff4810e71f4da4e5f3ed405e5",
+        "variant": "treatment",
+        "order": 0,
+        "routing": "automatic",
+        "skills": [
+          {
+            "id": "application-verification",
+            "digest": "942c24544185c2fddea60fd947a69e752e550ed7d231f5156b1bf14ca934e8e2",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": false
+          },
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          },
+          {
+            "id": "technical-design",
+            "digest": "7a429477e4962fd4380ffc128df33c3fb6c9910f6f94fea6cd72e9b93af7ca50",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": false
+          }
+        ]
+      },
+      {
+        "trial": "0c18d9bea3948be8c459677fbecb59d294700b04c71afd5d7c26b8ecc5c52383",
+        "variant": "baseline",
+        "order": 1,
+        "routing": "automatic",
+        "skills": [
+          {
+            "id": "general-engineering-standards",
+            "digest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+            "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+            "dirty": true
+          }
+        ]
+      }
+    ]
+  }
+]

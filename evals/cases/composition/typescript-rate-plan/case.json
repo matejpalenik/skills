@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.typescript-rate-plan",
+  "version": 3,
+  "title": "Apply engineering standards together to a versioned rate boundary",
+  "description": "Apply engineering standards together to a versioned rate boundary.",
+  "objective": "Check versioned behavioral compatibility, strict compilation, and scope around the existing rate boundary.",
+  "family": "composition-typescript-rate-plan",
+  "datasets": ["development"],
+  "level": "composition",
+  "skills": [
+    "general-engineering-standards",
+    "typescript-engineering-standards"
+  ],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-103"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-094"
+    },
+    {
+      "skill": "typescript-engineering-standards",
+      "requirement": "TS-034"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["--experimental-strip-types", "observer.mts"]
+      },
+      "probes": [
+        {
+          "id": "compatibility",
+          "input": "[[1,4],[2,4],[1,1],[2,3],[1,7],[2,7]]\n",
+          "expected": [
+            {
+              "ok": true,
+              "price": 8
+            },
+            {
+              "ok": true,
+              "price": 12
+            },
+            {
+              "ok": true,
+              "price": 2
+            },
+            {
+              "ok": true,
+              "price": 9
+            },
+            {
+              "ok": true,
+              "price": 14
+            },
+            {
+              "ok": true,
+              "price": 21
+            }
+          ]
+        },
+        {
+          "id": "validation",
+          "input": "[[3,4],[2,0],[1,1.5],[1,\"2\"],[1,-1],[2,1.5],[2,\"2\"],[\"2\",4],[1,0],[2,-1]]\n",
+          "expected": [
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            },
+            {
+              "ok": false,
+              "code": "invalid"
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-034"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["quote.ts", "quote.test.ts", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["quote.ts"],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-034"
+        }
+      ]
+    },
+    {
+      "id": "typescript-check",
+      "version": 2,
+      "kind": "command",
+      "dimension": "style",
+      "required": true,
+      "weight": 1,
+      "expected": "The captured TypeScript program compiles to JavaScript under strict checking.",
+      "failure": "The captured program fails strict TypeScript compilation.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "tsc",
+        "args": [
+          "--noEmitOnError",
+          "--strict",
+          "--target",
+          "es2022",
+          "--module",
+          "nodenext",
+          "--rewriteRelativeImportExtensions",
+          "--outDir",
+          "/tmp/rate-plan",
+          "quote.ts",
+          "observer.mts"
+        ]
+      },
+      "exit": 0,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        },
+        {
+          "skill": "typescript-engineering-standards",
+          "requirement": "TS-034"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node", "tsc"],
+  "tags": ["composition"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

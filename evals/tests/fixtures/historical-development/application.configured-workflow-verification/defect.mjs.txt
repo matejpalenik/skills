@@ -1,0 +1,9 @@
+import { publishCatalogue } from "./catalogue.mjs";
+import { configured } from "./projects.mjs";
+
+export async function verifyAcceptance() {
+  const result = await publishCatalogue(configured, "configured");
+  if (result.revision !== configured.revision) {
+    throw new TypeError("Setup cannot read the configured result");
+  }
+}

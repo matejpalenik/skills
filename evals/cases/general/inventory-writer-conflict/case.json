@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "general.inventory-writer-conflict",
+  "version": 1,
+  "title": "Guard simultaneous stock reservations with the persisted version",
+  "description": "Evaluate durable conditional writes, fresh retry, conflict and missing-row semantics across independent SQLite connections.",
+  "objective": "Evaluate durable conditional writes, fresh retry, conflict and missing-row semantics across independent SQLite connections.",
+  "family": "general-inventory-writer-conflict",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-046"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "persisted-conflict",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-046"
+        }
+      ],
+      "expected": "Two writers sharing an original version yield one committed reservation and one stale request.",
+      "failure": "A stale write commits, state differs from the declared result, or a failed operation changes a row.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": ["inventory.mjs", "inventory.test.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["inventory.mjs"]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["persistence", "concurrency"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent admission review and live pilot pending."
+  }
+}

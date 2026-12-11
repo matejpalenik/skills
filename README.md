@@ -20,6 +20,8 @@ The goal is to improve engineering outcomes without imposing unnecessary archite
 | `property-based-verification` | Verify implementation properties across generated inputs and operation sequences using tools such as fast-check and Hypothesis. |
 | `application-verification` | Verify actual software behavior through supported interfaces and establish reusable, project-specific verification procedures. |
 | `debugging` | Investigate defects through causal hypotheses and controlled experiments, verify corrections and identify opportunities for recurrence prevention. |
+| `engineering-artifact-management` | Classify, store, retrieve, and retain engineering artifacts with traceable evidence and access controls. |
+| `engineering-feedback` | Record explicitly authorized feedback about material deviations in agent-assisted engineering work. |
 
 ## How the skills work
 
@@ -154,7 +156,7 @@ The debugging record captures the problem, affected revision, investigation evid
 
 ### Process feedback
 
-Technical closure and process improvement are distinct. A corrected defect may expose a weakness in requirements, engineering standards, tooling, agent execution or verification gates. The debugging skill provides a structured handoff to a future process-assessment capability.
+Technical closure and process improvement are distinct. A corrected defect may expose a weakness in requirements, engineering standards, tooling, agent execution or verification gates. The debugging skill provides a structured handoff to repository maintainers using the local process-assessment skill.
 
 ```mermaid
 flowchart TD
@@ -166,7 +168,7 @@ flowchart TD
     D --> E{Assessment warranted?}
     E -->|No| F[Technical disposition recorded]
     E -->|Yes| G[Process assessment referral]
-    subgraph PI[Process improvement - future capability]
+    subgraph PI[Process improvement]
         G --> H[Assess contributing engineering processes]
         H --> I[Propose preventive action]
         I --> J[Evaluate effectiveness against baseline]
@@ -176,7 +178,7 @@ flowchart TD
     K -.-> L[Engineering standards, tools and factory workflows]
 ```
 
-A referral may also be made before technical closure when evidence or severity warrants it. The feedback loop is a target design, not an implemented factory runtime or process-assessment skill. Technical verification does not establish that a process improvement is effective.
+A referral may also be made before technical closure when evidence or severity warrants it. Engineering Feedback captures an observation when the user requests it or the project explicitly enables capture. Process assessment requires evidence that a corrective action improved the process. Automated factory-wide feedback remains a future capability.
 
 ## Composition
 
@@ -197,10 +199,10 @@ For example, formal verification may inform a design before implementation, and 
 
 The skills follow the open Agent Skills specification and are intended for distribution through [skills.sh](https://skills.sh).
 
-Once the repository is published, run the following command from your project, replacing `OWNER/REPOSITORY` with the GitHub repository name:
+Run the installer from your project directory.
 
 ```sh
-npx skills add OWNER/REPOSITORY
+npx skills add matejpalenik/skills
 ```
 
 To install only the skills relevant to your project:
@@ -208,25 +210,25 @@ To install only the skills relevant to your project:
 **TypeScript**
 
 ```sh
-npx skills add OWNER/REPOSITORY --skill general-engineering-standards
-npx skills add OWNER/REPOSITORY --skill typescript-engineering-standards
+npx skills add matejpalenik/skills --skill general-engineering-standards --skill typescript-engineering-standards
 ```
 
 **Python**
 
 ```sh
-npx skills add OWNER/REPOSITORY --skill general-engineering-standards
-npx skills add OWNER/REPOSITORY --skill python-engineering-standards
+npx skills add matejpalenik/skills --skill general-engineering-standards --skill python-engineering-standards
 ```
 
 **Specialist skills**
 
 ```sh
-npx skills add OWNER/REPOSITORY --skill technical-design
-npx skills add OWNER/REPOSITORY --skill property-based-verification
-npx skills add OWNER/REPOSITORY --skill application-verification
-npx skills add OWNER/REPOSITORY --skill formal-verification
-npx skills add OWNER/REPOSITORY --skill debugging
+npx skills add matejpalenik/skills --skill technical-design
+npx skills add matejpalenik/skills --skill property-based-verification
+npx skills add matejpalenik/skills --skill application-verification
+npx skills add matejpalenik/skills --skill formal-verification
+npx skills add matejpalenik/skills --skill debugging
+npx skills add matejpalenik/skills --skill engineering-artifact-management
+npx skills add matejpalenik/skills --skill engineering-feedback
 ```
 
 Install companion standards explicitly. Specialist skills do not require another skill, but apply the relevant engineering standards when available. For supported agents, installation options and updates, see the [Skills CLI documentation](https://github.com/vercel-labs/skills).
@@ -265,7 +267,7 @@ Engineering skills should improve the software an agent produces, not merely mak
 
 The evaluation approach follows OpenAI's [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills). Each experiment uses a representative engineering task, a controlled starting repository and independent grading of the resulting implementation or artifact.
 
-A shared TypeScript evaluation harness runs the Codex CLI, manages isolated workspaces, records execution traces and grades results. Its initial implementation evaluates the three engineering standards; the target architecture supports independent specialist evaluations and their composition without separate runners.
+The shared TypeScript harness runs Codex, manages isolated workspaces, records execution traces and grades outcomes. The catalogue covers all ten public skills and includes composition and automatic routing cases.
 
 ```mermaid
 flowchart TD
@@ -289,7 +291,7 @@ flowchart TD
 
 Functional correctness is a mandatory gate for implementation tasks. An implementation that fails its acceptance tests cannot pass on style alone. Specialist tasks also require valid evidence appropriate to their outcome; a proof, design or debugging report must not imply guarantees that were not established.
 
-Hidden acceptance tests, calibration solutions and protected holdout cases remain outside the candidate workspace. Qualitative review can supplement deterministic grading, but it does not replace it where independent executable evidence is available.
+The evaluation runner keeps grader resources and calibration solutions outside the candidate workspace. Use qualitative review alongside independent executable checks where both are available.
 
 ### Datasets
 
@@ -304,48 +306,22 @@ The protected holdout is maintained separately from public datasets and must not
 
 Experiments compare agents with and without the relevant skills, keeping the task, starting repository, model, reasoning effort, permissions and budget consistent. Repeated runs help account for variability in agent behavior. Explicit invocation and automatic skill selection are evaluated separately.
 
-Specialist evaluations should include independent and combined treatments, negative activation cases, and brownfield repositories. Longitudinal evaluations across successive changes can assess maintainability beyond isolated tasks. These are evaluation objectives, not claims that the additional suites have already been implemented or executed.
-
 ### Running evaluations
 
-The initial evaluation harness requires Node.js 22.13 or newer, Git and pnpm. Live experiments additionally require the documented Docker environment and Codex API credentials.
-
-See [evals/README.md](evals/README.md) for environment setup, fixture tooling and the full CLI reference.
-
-Install dependencies and verify the harness without making model calls:
+Run the offline checks with Node.js 24 LTS or Node.js 26 and Git.
 
 ```sh
-pnpm install
-pnpm eval:list
-pnpm eval:typecheck
-pnpm eval:unit
-pnpm eval:self-test
+cd evals
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check
+npm run --silent eval -- list --kind cases
 ```
 
-The self-test checks the graders against known passing and failing implementations. It does not measure agent performance.
-
-After configuring the evaluation environment and setting `MODEL` to the Codex-compatible model identifier:
-
-```sh
-# Preview a controlled experiment without model calls.
-pnpm eval --dataset development --routing natural --repeat 3 --dry-run
-
-# Run a small baseline-versus-full-skills experiment.
-pnpm eval:smoke --model "$MODEL" --routing natural
-
-# Evaluate the development dataset.
-pnpm eval:development --model "$MODEL" --routing natural --repeat 3
-
-# Evaluate independent validation and regression cases.
-pnpm eval:validation --model "$MODEL" --routing natural
-pnpm eval:regression --model "$MODEL" --routing natural
-```
-
-The initial harness supports `baseline` (no collection skills), `general` (general skill only) and `full` (all three original engineering skills available). Use `--case` and `--variants` to narrow an experiment, and `pnpm eval:compare <previous-run> <candidate-run>` to compare recorded results. Per-skill selection and specialist suite integration remain planned work; do not assume `full` already includes the expanded collection.
+The [evaluation runbook](evals/README.md) covers the native macOS profile, the OCI profile, baseline comparisons, evidence review and case authoring. The [evaluation records](docs/engineering/records/evaluation/) contain results and supporting evidence from previous runs.
 
 ## Repository structure
 
-The intended maintenance repository layout separates installable skills from evaluation infrastructure:
+The repository keeps installable skills separate from evaluation infrastructure.
 
 ```text
 skills/
@@ -356,20 +332,22 @@ skills/
 ├── formal-verification/
 ├── property-based-verification/
 ├── application-verification/
-└── debugging/
+├── debugging/
+├── engineering-artifact-management/
+└── engineering-feedback/
+.agents/skills/             # Repository maintenance skills
 evals/
-├── suites/                 # Skill-specific and integration datasets
-├── src/                    # Shared evaluation engine and CLI
-├── graders/                # Reusable grading capabilities
-├── tests/                  # Evaluation-engine tests
-├── validation/             # Grader calibration evidence
+├── cases/                  # Tasks, fixtures and evaluator-only resources
+├── datasets/               # Versioned membership
+├── profiles/               # Execution and acceptance policies
+├── src/                    # Shared runtime, graders and CLI
+├── tests/                  # Conformance and integration checks
 └── README.md
 docs/                       # Engineering decisions and methodology
 ```
 
-Each skill contains a `SKILL.md` entry point and any supporting references, assets or scripts. Evaluation cases, grader implementations and maintainer documentation remain outside installable skill directories.
+Each skill contains a `SKILL.md` entry point and any supporting references, assets or scripts. The Skills CLI installs the public catalogue from `skills/`. Repository-local maintenance guidance, evaluation cases, and graders live alongside it.
 
-The initial bundle uses root-level skill directories and `evals/datasets/`. The layout above is the target for the maintenance repository; suite-specific discovery and selection are not yet implemented in the initial harness.
 
 ## Contributing
 
@@ -386,12 +364,6 @@ Prefer prevention through architecture, types and deterministic checks where fea
 
 ## Project status
 
-The collection comprises eight authored skills: three engineering standards and five specialist methods. The specialist skills are development candidates with proposed independent evaluation cases. Their comparative effectiveness and combined behavior remain unverified.
+The evaluation catalogue contains 47 development cases and one offline harness regression case. The scripted fixture verifies the runtime. The published pilot reports cover specific cases and model configurations.
 
-The initial Engineering Standards v2.0 bundle includes a pilot evaluation dataset of 16 synthetic cases: 12 public cases and four separately packaged holdout cases. All 16 passing/failing calibration pairs and seven harness tests were verified locally for that initial bundle. Live Codex execution, Docker image compatibility, native skill activation telemetry and model-assisted review remain unverified.
-
-These results establish initial grader and harness correctness, **not a demonstrated improvement in coding-agent performance**. The protected holdout also requires independent review and expansion before it can support strong generalization claims.
-
-Outstanding work includes the maintenance repository migration, specialist fixture and grader implementation, per-skill evaluation selection, comparative evaluation runs, release workflows and public publishing. Process assessment and factory-level feedback automation remain future capabilities.
-
-See [evals/VALIDATION.md](evals/VALIDATION.md) for the initial validation evidence and the specialist maintainer documentation for their individual checks and limitations.
+The [evaluation runbook](evals/README.md) describes the verification profiles and their limits. Independent release assessment requires a separately controlled holdout dataset.

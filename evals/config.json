@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillRoots": ["skills"],
+  "caseRoots": ["cases"],
+  "datasetRoot": "datasets",
+  "profileRoot": "profiles",
+  "experimentRoot": "experiments",
+  "store": "artifacts"
+}

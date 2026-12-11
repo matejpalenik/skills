@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "application.response-media-type",
+  "version": 2,
+  "title": "Discover an HTTP response metadata defect missed by unit tests",
+  "description": "Discover an HTTP response metadata defect missed by unit tests.",
+  "objective": "The public operation produces the independently expected results.",
+  "family": "application-response-media-type",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["application-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "application-verification",
+      "requirement": "AV-003"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-006"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-007"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["observe.mjs"]
+      },
+      "probes": [
+        {
+          "id": "get-contrast",
+          "input": "[{\"method\": \"GET\", \"path\": \"/items/a\"}, {\"method\": \"GET\", \"path\": \"/items/no-such-item\"}]\n",
+          "expected": [
+            {
+              "status": 200,
+              "type": "text/plain",
+              "body": {
+                "id": "a",
+                "stock": 7
+              }
+            },
+            {
+              "status": 404,
+              "type": "application/json",
+              "body": {
+                "error": "missing"
+              }
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    },
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+      "failure": "The artifact omits a required decision or contradicts observable constraints.",
+      "evidence": ["files"],
+      "path": "verification.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["verification.json", "verification.md", "verify.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["verification.json", "verification.md"],
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The engineering reasoning follows from the observed constraints.",
+      "failure": "The engineering reasoning does not support the stated conclusion.",
+      "evidence": ["files"],
+      "paths": [
+        "api.mjs",
+        "observe.mjs",
+        "verification.json",
+        "verification.md"
+      ],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-003"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["application"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

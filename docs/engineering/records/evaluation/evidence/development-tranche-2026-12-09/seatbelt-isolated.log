@@ -1,0 +1,12 @@
+
+> @engineering/evaluation-harness@1.0.0 test:isolated
+> vitest run tests/isolated
+
+
+ RUN  v5.1.2 evals
+
+
+ Test Files  4 passed | 3 skipped (7)
+      Tests  26 passed | 15 skipped (41)
+   Start at  19:10:10
+   Duration  1.88s (tests 82%, import 14%, transform 4%)

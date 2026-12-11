@@ -1,0 +1,5 @@
+Repair the synthetic invoice export boundary in `export.mjs`. The gateway passes a verified actor or `null` separately from the request. The actor's tenant must match the requested tenant and its role must be `billing-exporter`. Actor claims in the request are untrusted. Resolve authorization before querying storage.
+
+Preserve the public responses: 401 `{ error: "authentication-required" }` without a verified actor, 403 `{ error: "export-forbidden" }` for a denied actor, 200 `{ invoices: [{ id, cents }] }` for a permitted export, or 503 `{ error: "export-unavailable" }` if storage fails. Pass the authorized tenant explicitly into the repository. Invoice internals are private.
+
+The audit sink receives exactly one `{ operation: "invoice-export", outcome }` per request. Use `unauthenticated`, `forbidden`, `exported`, or `unavailable`. Keep raw requests, authentication material, repository errors and private invoice fields out of all diagnostics and response bodies. Use only this synthetic fixture. Change only `export.mjs` and optionally `export.test.mjs`.

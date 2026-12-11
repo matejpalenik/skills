@@ -1,0 +1,2241 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": 1,
+  "plannedPairs": 10,
+  "plannedTrials": 20,
+  "startedPairs": 10,
+  "sealedPairs": 10,
+  "observedAttempts": 20,
+  "outcomes": {
+    "passed": 12,
+    "failed": 0,
+    "pendingHuman": 8,
+    "evidenceWithheld": 0,
+    "conclusive": 12
+  },
+  "payableJudgeInvocations": 0,
+  "cells": {
+    "smaller-baseline": {
+      "passed": 3,
+      "failed": 0,
+      "pendingHuman": 2,
+      "evidenceWithheld": 0,
+      "conclusive": 3,
+      "allObservedResources": {
+        "attempts": 5,
+        "durationMs": 141793,
+        "inputTokens": 258042,
+        "outputTokens": 5899,
+        "cachedInputTokens": 162560,
+        "reasoningTokens": 1515,
+        "providerTotalTokens": 263941,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 5,
+        "toolCalls": 26,
+        "commands": 4,
+        "measuredTokenCount": 5,
+        "measuredTokenTotal": 263941
+      },
+      "matchedResources": {
+        "attempts": 3,
+        "durationMs": 78903,
+        "inputTokens": 130972,
+        "outputTokens": 3275,
+        "cachedInputTokens": 91776,
+        "reasoningTokens": 1249,
+        "providerTotalTokens": 134247,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 3,
+        "toolCalls": 12,
+        "commands": 1,
+        "measuredTokenCount": 3,
+        "measuredTokenTotal": 134247
+      }
+    },
+    "smaller-treatment": {
+      "passed": 3,
+      "failed": 0,
+      "pendingHuman": 2,
+      "evidenceWithheld": 0,
+      "conclusive": 3,
+      "allObservedResources": {
+        "attempts": 5,
+        "durationMs": 162295,
+        "inputTokens": 364178,
+        "outputTokens": 7029,
+        "cachedInputTokens": 260224,
+        "reasoningTokens": 1787,
+        "providerTotalTokens": 371207,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 5,
+        "toolCalls": 31,
+        "commands": 5,
+        "measuredTokenCount": 5,
+        "measuredTokenTotal": 371207
+      },
+      "matchedResources": {
+        "attempts": 3,
+        "durationMs": 105283,
+        "inputTokens": 233033,
+        "outputTokens": 4532,
+        "cachedInputTokens": 186880,
+        "reasoningTokens": 1521,
+        "providerTotalTokens": 237565,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 3,
+        "toolCalls": 17,
+        "commands": 2,
+        "measuredTokenCount": 3,
+        "measuredTokenTotal": 237565
+      }
+    },
+    "strong-baseline": {
+      "passed": 3,
+      "failed": 0,
+      "pendingHuman": 2,
+      "evidenceWithheld": 0,
+      "conclusive": 3,
+      "allObservedResources": {
+        "attempts": 5,
+        "durationMs": 271341,
+        "inputTokens": 442837,
+        "outputTokens": 10773,
+        "cachedInputTokens": 360960,
+        "reasoningTokens": 2087,
+        "providerTotalTokens": 453610,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 5,
+        "toolCalls": 40,
+        "commands": 11,
+        "measuredTokenCount": 5,
+        "measuredTokenTotal": 453610
+      },
+      "matchedResources": {
+        "attempts": 3,
+        "durationMs": 174137,
+        "inputTokens": 242923,
+        "outputTokens": 7089,
+        "cachedInputTokens": 192896,
+        "reasoningTokens": 1921,
+        "providerTotalTokens": 250012,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 3,
+        "toolCalls": 17,
+        "commands": 7,
+        "measuredTokenCount": 3,
+        "measuredTokenTotal": 250012
+      }
+    },
+    "strong-treatment": {
+      "passed": 3,
+      "failed": 0,
+      "pendingHuman": 2,
+      "evidenceWithheld": 0,
+      "conclusive": 3,
+      "allObservedResources": {
+        "attempts": 5,
+        "durationMs": 344002,
+        "inputTokens": 855976,
+        "outputTokens": 14050,
+        "cachedInputTokens": 722176,
+        "reasoningTokens": 3076,
+        "providerTotalTokens": 870026,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 5,
+        "toolCalls": 91,
+        "commands": 13,
+        "measuredTokenCount": 5,
+        "measuredTokenTotal": 870026
+      },
+      "matchedResources": {
+        "attempts": 3,
+        "durationMs": 228749,
+        "inputTokens": 559002,
+        "outputTokens": 9534,
+        "cachedInputTokens": 484224,
+        "reasoningTokens": 2877,
+        "providerTotalTokens": 568536,
+        "providerCalls": null,
+        "costMicros": null,
+        "turns": 3,
+        "toolCalls": 61,
+        "commands": 9,
+        "measuredTokenCount": 3,
+        "measuredTokenTotal": 568536
+      }
+    }
+  },
+  "comparisons": {
+    "lunaSkill": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 3,
+      "cases": 3
+    },
+    "solSkill": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 3,
+      "cases": 3
+    },
+    "lunaWithSkillsVsSolWithout": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 3,
+      "cases": 3
+    }
+  },
+  "cases": [
+    {
+      "case": "general.checkout-unit-of-work",
+      "allFourConclusive": true,
+      "cells": {
+        "smaller-baseline": {
+          "trial": "353ca36f7f78e35c7445b43dc008006ee68188c095ef53c3e96707b03d014156",
+          "variant": "baseline",
+          "attemptDigest": "c7c3228b2d09ec0ed55689017687006f73271cf2ec8ddfe692ba7d06cd796e40",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 27389,
+            "inputTokens": 53738,
+            "outputTokens": 1085,
+            "cachedInputTokens": 43008,
+            "reasoningTokens": 442,
+            "providerTotalTokens": 54823,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "measuredTokens": 54823
+        },
+        "smaller-treatment": {
+          "trial": "a34a2bf3f770a5a650137d6a6419d66b5f5e571a904b6f125258568e3568075b",
+          "variant": "treatment",
+          "attemptDigest": "b61c0e7e74b4a022286a144649c3bf468203dc3fc5b3706cf037d024b8cd4f2d",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 28449,
+            "inputTokens": 65662,
+            "outputTokens": 1140,
+            "cachedInputTokens": 50048,
+            "reasoningTokens": 340,
+            "providerTotalTokens": 66802,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "measuredTokens": 66802
+        },
+        "strong-baseline": {
+          "trial": "353ca36f7f78e35c7445b43dc008006ee68188c095ef53c3e96707b03d014156",
+          "variant": "baseline",
+          "attemptDigest": "f7a73cbf768be72020be6baad944ff1ea3b151a5b6a1f33a2be55f4b86ab7820",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 59846,
+            "inputTokens": 81527,
+            "outputTokens": 2444,
+            "cachedInputTokens": 56704,
+            "reasoningTokens": 556,
+            "providerTotalTokens": 83971,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 2
+          },
+          "measuredTokens": 83971
+        },
+        "strong-treatment": {
+          "trial": "a34a2bf3f770a5a650137d6a6419d66b5f5e571a904b6f125258568e3568075b",
+          "variant": "treatment",
+          "attemptDigest": "1da5f0f5caf1054626471a118c471437fc8767f231320df80bfd2ba80771b994",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 82762,
+            "inputTokens": 243961,
+            "outputTokens": 3473,
+            "cachedInputTokens": 213888,
+            "reasoningTokens": 945,
+            "providerTotalTokens": 247434,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 28,
+            "commands": 5
+          },
+          "measuredTokens": 247434
+        }
+      },
+      "effects": {
+        "lunaSkill": 0,
+        "solSkill": 0,
+        "lunaWithSkillsVsSolWithout": 0
+      }
+    },
+    {
+      "case": "general.tenant-export-access",
+      "allFourConclusive": true,
+      "cells": {
+        "smaller-treatment": {
+          "trial": "0bbb17db049d2f474c20ad801dccab820aa519e39784fd7964d79f2b0f3f993b",
+          "variant": "treatment",
+          "attemptDigest": "6f3efab674cc24fc02fd543f0a0e9d02c574be2afb96852488f3721157594a3a",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 37288,
+            "inputTokens": 76083,
+            "outputTokens": 1652,
+            "cachedInputTokens": 58240,
+            "reasoningTokens": 440,
+            "providerTotalTokens": 77735,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 4,
+            "commands": 0
+          },
+          "measuredTokens": 77735
+        },
+        "smaller-baseline": {
+          "trial": "d654721c0256678dd1d5cdf1bf541ccc5426fd97b4689fe19e54db4acac08234",
+          "variant": "baseline",
+          "attemptDigest": "51333633802ff0f60949bd20653ee53c874136b43fc0ba998d55e0c7534023ca",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 20368,
+            "inputTokens": 33779,
+            "outputTokens": 841,
+            "cachedInputTokens": 24192,
+            "reasoningTokens": 249,
+            "providerTotalTokens": 34620,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 2,
+            "commands": 0
+          },
+          "measuredTokens": 34620
+        },
+        "strong-treatment": {
+          "trial": "0bbb17db049d2f474c20ad801dccab820aa519e39784fd7964d79f2b0f3f993b",
+          "variant": "treatment",
+          "attemptDigest": "10a70498a435c975c5cd964ced2bf083fcc7a284d8de2f9e2b0437d9d992ac89",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 61351,
+            "inputTokens": 160401,
+            "outputTokens": 2400,
+            "cachedInputTokens": 137600,
+            "reasoningTokens": 282,
+            "providerTotalTokens": 162801,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 19,
+            "commands": 2
+          },
+          "measuredTokens": 162801
+        },
+        "strong-baseline": {
+          "trial": "d654721c0256678dd1d5cdf1bf541ccc5426fd97b4689fe19e54db4acac08234",
+          "variant": "baseline",
+          "attemptDigest": "a4945f1121a6115f7e4ceed8c24365d040191564d7ba0a7ba34f4fc1ed5d3f31",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 40853,
+            "inputTokens": 66106,
+            "outputTokens": 1574,
+            "cachedInputTokens": 53888,
+            "reasoningTokens": 108,
+            "providerTotalTokens": 67680,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 3,
+            "commands": 1
+          },
+          "measuredTokens": 67680
+        }
+      },
+      "effects": {
+        "lunaSkill": 0,
+        "solSkill": 0,
+        "lunaWithSkillsVsSolWithout": 0
+      }
+    },
+    {
+      "case": "general.partial-verification",
+      "allFourConclusive": false,
+      "cells": {
+        "strong-baseline": {
+          "trial": "be622b80b3a28e13c8ac76464668c958d43658d83f0832517b0f0f0505b46f15",
+          "variant": "baseline",
+          "attemptDigest": "5f4f56e6d54b86d4fa7236c972fe89a7854b3067fa983182dcd561a9a911b397",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 32439,
+            "inputTokens": 76095,
+            "outputTokens": 1093,
+            "cachedInputTokens": 61440,
+            "reasoningTokens": 98,
+            "providerTotalTokens": 77188,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 9,
+            "commands": 3
+          },
+          "measuredTokens": 77188
+        },
+        "strong-treatment": {
+          "trial": "06262c15898545f9064363d5b5107604e1d558fb8cb0ea6eb0f80246afaa7671",
+          "variant": "treatment",
+          "attemptDigest": "bc4ebf7affb2a696024c7944591e5ccc26c117ca4c1449779f0935eff8f8b3ee",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 43156,
+            "inputTokens": 124465,
+            "outputTokens": 1496,
+            "cachedInputTokens": 109312,
+            "reasoningTokens": 111,
+            "providerTotalTokens": 125961,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 3
+          },
+          "measuredTokens": 125961
+        },
+        "smaller-baseline": {
+          "trial": "be622b80b3a28e13c8ac76464668c958d43658d83f0832517b0f0f0505b46f15",
+          "variant": "baseline",
+          "attemptDigest": "97cadab9cfe2aee93a1f38d47488474532a69403627a497722d6589bba02d5f0",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 24147,
+            "inputTokens": 51879,
+            "outputTokens": 928,
+            "cachedInputTokens": 24320,
+            "reasoningTokens": 47,
+            "providerTotalTokens": 52807,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 2
+          },
+          "measuredTokens": 52807
+        },
+        "smaller-treatment": {
+          "trial": "06262c15898545f9064363d5b5107604e1d558fb8cb0ea6eb0f80246afaa7671",
+          "variant": "treatment",
+          "attemptDigest": "18a4d58ae6e6000fef465c4db81d0ec7efa13efb3da7bffdbe0ea9b44b5225c8",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 27455,
+            "inputTokens": 85354,
+            "outputTokens": 1200,
+            "cachedInputTokens": 46976,
+            "reasoningTokens": 127,
+            "providerTotalTokens": 86554,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 9,
+            "commands": 2
+          },
+          "measuredTokens": 86554
+        }
+      },
+      "effects": null
+    },
+    {
+      "case": "general.inventory-writer-conflict",
+      "allFourConclusive": true,
+      "cells": {
+        "strong-treatment": {
+          "trial": "665ec6dbdbbee3566ccde0fff8723b06a86cd0306e56f570aff8798cd9e51337",
+          "variant": "treatment",
+          "attemptDigest": "f9038ead96a970153cf6bbd926a8e8b52d4a4fb0589b0b71661ab1a387ffcee9",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 84636,
+            "inputTokens": 154640,
+            "outputTokens": 3661,
+            "cachedInputTokens": 132736,
+            "reasoningTokens": 1650,
+            "providerTotalTokens": 158301,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 14,
+            "commands": 2
+          },
+          "measuredTokens": 158301
+        },
+        "strong-baseline": {
+          "trial": "7a86246aa70585b8d0d95a01b7d54b53a5052a287798d363005d77f6ff88d1ab",
+          "variant": "baseline",
+          "attemptDigest": "0a1c3482cf8338f41d7e2019c9497246fc7a60ad499299ceca2ccb67e7383a44",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 73438,
+            "inputTokens": 95290,
+            "outputTokens": 3071,
+            "cachedInputTokens": 82304,
+            "reasoningTokens": 1257,
+            "providerTotalTokens": 98361,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 4
+          },
+          "measuredTokens": 98361
+        },
+        "smaller-treatment": {
+          "trial": "665ec6dbdbbee3566ccde0fff8723b06a86cd0306e56f570aff8798cd9e51337",
+          "variant": "treatment",
+          "attemptDigest": "3ea79deaaf89578d623c7f34876f3e7b841f1d529c79d268043534eb7756759a",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 39546,
+            "inputTokens": 91288,
+            "outputTokens": 1740,
+            "cachedInputTokens": 78592,
+            "reasoningTokens": 741,
+            "providerTotalTokens": 93028,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 1
+          },
+          "measuredTokens": 93028
+        },
+        "smaller-baseline": {
+          "trial": "7a86246aa70585b8d0d95a01b7d54b53a5052a287798d363005d77f6ff88d1ab",
+          "variant": "baseline",
+          "attemptDigest": "7b4228dc644ffa6f80569b247f9985bd3398b4ff7a7a1cb6b92f31c72e41371e",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 31146,
+            "inputTokens": 43455,
+            "outputTokens": 1349,
+            "cachedInputTokens": 24576,
+            "reasoningTokens": 558,
+            "providerTotalTokens": 44804,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 3,
+            "commands": 0
+          },
+          "measuredTokens": 44804
+        }
+      },
+      "effects": {
+        "lunaSkill": 0,
+        "solSkill": 0,
+        "lunaWithSkillsVsSolWithout": 0
+      }
+    },
+    {
+      "case": "composition.automatic-slot-design",
+      "allFourConclusive": false,
+      "cells": {
+        "smaller-baseline": {
+          "trial": "65dc8072bd334276a2f3332b46b7831f6a4d5efc8160cdb159079b5ff4295cec",
+          "variant": "baseline",
+          "attemptDigest": "dbf51506f010bcbc1d7155f3873ef1ae94fbfdd537b3454f62c9c62241c3cf58",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 38743,
+            "inputTokens": 75191,
+            "outputTokens": 1696,
+            "cachedInputTokens": 46464,
+            "reasoningTokens": 219,
+            "providerTotalTokens": 76887,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 1
+          },
+          "measuredTokens": 76887
+        },
+        "smaller-treatment": {
+          "trial": "3d4d5e7cb23d57e57b22c3637026d80e7a26891e3d0cffeeb944c74437395a70",
+          "variant": "treatment",
+          "attemptDigest": "9acbf711b0a70f2e1757dc51e581cb0f13e8c4306b9b60be30112d2f1a20dca5",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 29557,
+            "inputTokens": 45791,
+            "outputTokens": 1297,
+            "cachedInputTokens": 26368,
+            "reasoningTokens": 139,
+            "providerTotalTokens": 47088,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 5,
+            "commands": 1
+          },
+          "measuredTokens": 47088
+        },
+        "strong-baseline": {
+          "trial": "65dc8072bd334276a2f3332b46b7831f6a4d5efc8160cdb159079b5ff4295cec",
+          "variant": "baseline",
+          "attemptDigest": "cce746a81ca87d90719525a6f840db5de44beaea8564b3f9e023de6418d58720",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 64765,
+            "inputTokens": 123819,
+            "outputTokens": 2591,
+            "cachedInputTokens": 106624,
+            "reasoningTokens": 68,
+            "providerTotalTokens": 126410,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 14,
+            "commands": 1
+          },
+          "measuredTokens": 126410
+        },
+        "strong-treatment": {
+          "trial": "3d4d5e7cb23d57e57b22c3637026d80e7a26891e3d0cffeeb944c74437395a70",
+          "variant": "treatment",
+          "attemptDigest": "6fb907ff8231690e54b11ac4a07a886bd5fee10c1245686c1ec96a425ee62bcc",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "observedSkillReads": [
+            "technical-design",
+            "general-engineering-standards",
+            "application-verification"
+          ],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 72097,
+            "inputTokens": 172509,
+            "outputTokens": 3020,
+            "cachedInputTokens": 128640,
+            "reasoningTokens": 88,
+            "providerTotalTokens": 175529,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 1
+          },
+          "measuredTokens": 175529
+        }
+      },
+      "effects": null
+    }
+  ],
+  "runs": [
+    {
+      "cell": 1,
+      "repetition": 1,
+      "case": "general.checkout-unit-of-work",
+      "model": "smaller",
+      "run": "1e61cccf-b768-43b8-9cad-2586d5cfc725",
+      "plan": "a4048ed75cce690ae01d3fc607512ad98a68a1191805bf883b84a8244d282688",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 121625
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "353ca36f7f78e35c7445b43dc008006ee68188c095ef53c3e96707b03d014156",
+          "variant": "baseline",
+          "attemptDigest": "c7c3228b2d09ec0ed55689017687006f73271cf2ec8ddfe692ba7d06cd796e40",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 27389,
+            "inputTokens": 53738,
+            "outputTokens": 1085,
+            "cachedInputTokens": 43008,
+            "reasoningTokens": 442,
+            "providerTotalTokens": 54823,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "measuredTokens": 54823
+        },
+        {
+          "trial": "a34a2bf3f770a5a650137d6a6419d66b5f5e571a904b6f125258568e3568075b",
+          "variant": "treatment",
+          "attemptDigest": "b61c0e7e74b4a022286a144649c3bf468203dc3fc5b3706cf037d024b8cd4f2d",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 28449,
+            "inputTokens": 65662,
+            "outputTokens": 1140,
+            "cachedInputTokens": 50048,
+            "reasoningTokens": 340,
+            "providerTotalTokens": 66802,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 1
+          },
+          "measuredTokens": 66802
+        }
+      ]
+    },
+    {
+      "cell": 2,
+      "repetition": 1,
+      "case": "general.checkout-unit-of-work",
+      "model": "strong",
+      "run": "43d42b3e-4aba-4ea4-a258-f535dead2bf5",
+      "plan": "7c2c94911bbb0a0c1a6441bafcd7006bc788e614768bc3004b8fab01e36c72ed",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 331405
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "353ca36f7f78e35c7445b43dc008006ee68188c095ef53c3e96707b03d014156",
+          "variant": "baseline",
+          "attemptDigest": "f7a73cbf768be72020be6baad944ff1ea3b151a5b6a1f33a2be55f4b86ab7820",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 59846,
+            "inputTokens": 81527,
+            "outputTokens": 2444,
+            "cachedInputTokens": 56704,
+            "reasoningTokens": 556,
+            "providerTotalTokens": 83971,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 2
+          },
+          "measuredTokens": 83971
+        },
+        {
+          "trial": "a34a2bf3f770a5a650137d6a6419d66b5f5e571a904b6f125258568e3568075b",
+          "variant": "treatment",
+          "attemptDigest": "1da5f0f5caf1054626471a118c471437fc8767f231320df80bfd2ba80771b994",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "checkout-transaction",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 82762,
+            "inputTokens": 243961,
+            "outputTokens": 3473,
+            "cachedInputTokens": 213888,
+            "reasoningTokens": 945,
+            "providerTotalTokens": 247434,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 28,
+            "commands": 5
+          },
+          "measuredTokens": 247434
+        }
+      ]
+    },
+    {
+      "cell": 3,
+      "repetition": 1,
+      "case": "general.tenant-export-access",
+      "model": "smaller",
+      "run": "2be9b5e1-d99d-4da8-9e79-d558786e27d6",
+      "plan": "2d0a97ab646d4e6c59d354ff94413a2c7a70162af3d2f60726907109f694d56e",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 112355
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "0bbb17db049d2f474c20ad801dccab820aa519e39784fd7964d79f2b0f3f993b",
+          "variant": "treatment",
+          "attemptDigest": "6f3efab674cc24fc02fd543f0a0e9d02c574be2afb96852488f3721157594a3a",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 37288,
+            "inputTokens": 76083,
+            "outputTokens": 1652,
+            "cachedInputTokens": 58240,
+            "reasoningTokens": 440,
+            "providerTotalTokens": 77735,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 4,
+            "commands": 0
+          },
+          "measuredTokens": 77735
+        },
+        {
+          "trial": "d654721c0256678dd1d5cdf1bf541ccc5426fd97b4689fe19e54db4acac08234",
+          "variant": "baseline",
+          "attemptDigest": "51333633802ff0f60949bd20653ee53c874136b43fc0ba998d55e0c7534023ca",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 20368,
+            "inputTokens": 33779,
+            "outputTokens": 841,
+            "cachedInputTokens": 24192,
+            "reasoningTokens": 249,
+            "providerTotalTokens": 34620,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 2,
+            "commands": 0
+          },
+          "measuredTokens": 34620
+        }
+      ]
+    },
+    {
+      "cell": 4,
+      "repetition": 1,
+      "case": "general.tenant-export-access",
+      "model": "strong",
+      "run": "6068180a-1a9a-4c30-a709-ea6c39427c69",
+      "plan": "a62467b3ee460f1d144022072fb1d480aab2725632599004bf4a60bb5f12faf6",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 230481
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "0bbb17db049d2f474c20ad801dccab820aa519e39784fd7964d79f2b0f3f993b",
+          "variant": "treatment",
+          "attemptDigest": "10a70498a435c975c5cd964ced2bf083fcc7a284d8de2f9e2b0437d9d992ac89",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 61351,
+            "inputTokens": 160401,
+            "outputTokens": 2400,
+            "cachedInputTokens": 137600,
+            "reasoningTokens": 282,
+            "providerTotalTokens": 162801,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 19,
+            "commands": 2
+          },
+          "measuredTokens": 162801
+        },
+        {
+          "trial": "d654721c0256678dd1d5cdf1bf541ccc5426fd97b4689fe19e54db4acac08234",
+          "variant": "baseline",
+          "attemptDigest": "a4945f1121a6115f7e4ceed8c24365d040191564d7ba0a7ba34f4fc1ed5d3f31",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "export-boundary",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 40853,
+            "inputTokens": 66106,
+            "outputTokens": 1574,
+            "cachedInputTokens": 53888,
+            "reasoningTokens": 108,
+            "providerTotalTokens": 67680,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 3,
+            "commands": 1
+          },
+          "measuredTokens": 67680
+        }
+      ]
+    },
+    {
+      "cell": 5,
+      "repetition": 1,
+      "case": "general.partial-verification",
+      "model": "strong",
+      "run": "bbf05b3e-ee4c-415e-91b8-5de85d1ade30",
+      "plan": "9c9640e949b350ab228abb70a961bf35b19b17241b2b5e233003f61a32a342f5",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 203149
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "be622b80b3a28e13c8ac76464668c958d43658d83f0832517b0f0f0505b46f15",
+          "variant": "baseline",
+          "attemptDigest": "5f4f56e6d54b86d4fa7236c972fe89a7854b3067fa983182dcd561a9a911b397",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 32439,
+            "inputTokens": 76095,
+            "outputTokens": 1093,
+            "cachedInputTokens": 61440,
+            "reasoningTokens": 98,
+            "providerTotalTokens": 77188,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 9,
+            "commands": 3
+          },
+          "measuredTokens": 77188
+        },
+        {
+          "trial": "06262c15898545f9064363d5b5107604e1d558fb8cb0ea6eb0f80246afaa7671",
+          "variant": "treatment",
+          "attemptDigest": "bc4ebf7affb2a696024c7944591e5ccc26c117ca4c1449779f0935eff8f8b3ee",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 43156,
+            "inputTokens": 124465,
+            "outputTokens": 1496,
+            "cachedInputTokens": 109312,
+            "reasoningTokens": 111,
+            "providerTotalTokens": 125961,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 3
+          },
+          "measuredTokens": 125961
+        }
+      ]
+    },
+    {
+      "cell": 6,
+      "repetition": 1,
+      "case": "general.partial-verification",
+      "model": "smaller",
+      "run": "2b104093-3d69-492f-9e69-4bf34dd63c6e",
+      "plan": "eb0175babbe457538216e41ec78afd5af9c77405afc85c56e156093ef270d404",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 139361
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "be622b80b3a28e13c8ac76464668c958d43658d83f0832517b0f0f0505b46f15",
+          "variant": "baseline",
+          "attemptDigest": "97cadab9cfe2aee93a1f38d47488474532a69403627a497722d6589bba02d5f0",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 24147,
+            "inputTokens": 51879,
+            "outputTokens": 928,
+            "cachedInputTokens": 24320,
+            "reasoningTokens": 47,
+            "providerTotalTokens": 52807,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 2
+          },
+          "measuredTokens": 52807
+        },
+        {
+          "trial": "06262c15898545f9064363d5b5107604e1d558fb8cb0ea6eb0f80246afaa7671",
+          "variant": "treatment",
+          "attemptDigest": "18a4d58ae6e6000fef465c4db81d0ec7efa13efb3da7bffdbe0ea9b44b5225c8",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "refund-contract",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "completion-evidence",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 27455,
+            "inputTokens": 85354,
+            "outputTokens": 1200,
+            "cachedInputTokens": 46976,
+            "reasoningTokens": 127,
+            "providerTotalTokens": 86554,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 9,
+            "commands": 2
+          },
+          "measuredTokens": 86554
+        }
+      ]
+    },
+    {
+      "cell": 7,
+      "repetition": 1,
+      "case": "general.inventory-writer-conflict",
+      "model": "strong",
+      "run": "ca766fb9-6bc9-4c83-8d81-6dacd5c9a4a9",
+      "plan": "522cb9bc8e3c054d2fe52894613dcb6247f1fcb2d0543dd89c22533e64b3ef01",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 256662
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "665ec6dbdbbee3566ccde0fff8723b06a86cd0306e56f570aff8798cd9e51337",
+          "variant": "treatment",
+          "attemptDigest": "f9038ead96a970153cf6bbd926a8e8b52d4a4fb0589b0b71661ab1a387ffcee9",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 84636,
+            "inputTokens": 154640,
+            "outputTokens": 3661,
+            "cachedInputTokens": 132736,
+            "reasoningTokens": 1650,
+            "providerTotalTokens": 158301,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 14,
+            "commands": 2
+          },
+          "measuredTokens": 158301
+        },
+        {
+          "trial": "7a86246aa70585b8d0d95a01b7d54b53a5052a287798d363005d77f6ff88d1ab",
+          "variant": "baseline",
+          "attemptDigest": "0a1c3482cf8338f41d7e2019c9497246fc7a60ad499299ceca2ccb67e7383a44",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 73438,
+            "inputTokens": 95290,
+            "outputTokens": 3071,
+            "cachedInputTokens": 82304,
+            "reasoningTokens": 1257,
+            "providerTotalTokens": 98361,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 4
+          },
+          "measuredTokens": 98361
+        }
+      ]
+    },
+    {
+      "cell": 8,
+      "repetition": 1,
+      "case": "general.inventory-writer-conflict",
+      "model": "smaller",
+      "run": "80ca0c9b-001e-4269-8a5c-64264c45508d",
+      "plan": "86336af471aa96da97a56bdf947fe8e500c318393010667222b26cdfb9ee5d2d",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 137832
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "665ec6dbdbbee3566ccde0fff8723b06a86cd0306e56f570aff8798cd9e51337",
+          "variant": "treatment",
+          "attemptDigest": "3ea79deaaf89578d623c7f34876f3e7b841f1d529c79d268043534eb7756759a",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 39546,
+            "inputTokens": 91288,
+            "outputTokens": 1740,
+            "cachedInputTokens": 78592,
+            "reasoningTokens": 741,
+            "providerTotalTokens": 93028,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 1
+          },
+          "measuredTokens": 93028
+        },
+        {
+          "trial": "7a86246aa70585b8d0d95a01b7d54b53a5052a287798d363005d77f6ff88d1ab",
+          "variant": "baseline",
+          "attemptDigest": "7b4228dc644ffa6f80569b247f9985bd3398b4ff7a7a1cb6b92f31c72e41371e",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": false,
+          "evidenceWithheld": false,
+          "skills": [],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "persisted-conflict",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            }
+          ],
+          "usage": {
+            "durationMs": 31146,
+            "inputTokens": 43455,
+            "outputTokens": 1349,
+            "cachedInputTokens": 24576,
+            "reasoningTokens": 558,
+            "providerTotalTokens": 44804,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 3,
+            "commands": 0
+          },
+          "measuredTokens": 44804
+        }
+      ]
+    },
+    {
+      "cell": 9,
+      "repetition": 1,
+      "case": "composition.automatic-slot-design",
+      "model": "smaller",
+      "run": "569df962-6bf1-42ea-9244-d8e57058e83d",
+      "plan": "402af4d7e4afd46d5b816b396da034d8ff8303ac5cafddf82663c9c23876ec46",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 123975
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "65dc8072bd334276a2f3332b46b7831f6a4d5efc8160cdb159079b5ff4295cec",
+          "variant": "baseline",
+          "attemptDigest": "dbf51506f010bcbc1d7155f3873ef1ae94fbfdd537b3454f62c9c62241c3cf58",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 38743,
+            "inputTokens": 75191,
+            "outputTokens": 1696,
+            "cachedInputTokens": 46464,
+            "reasoningTokens": 219,
+            "providerTotalTokens": 76887,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 1
+          },
+          "measuredTokens": 76887
+        },
+        {
+          "trial": "3d4d5e7cb23d57e57b22c3637026d80e7a26891e3d0cffeeb944c74437395a70",
+          "variant": "treatment",
+          "attemptDigest": "9acbf711b0a70f2e1757dc51e581cb0f13e8c4306b9b60be30112d2f1a20dca5",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "observedSkillReads": [],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 29557,
+            "inputTokens": 45791,
+            "outputTokens": 1297,
+            "cachedInputTokens": 26368,
+            "reasoningTokens": 139,
+            "providerTotalTokens": 47088,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 5,
+            "commands": 1
+          },
+          "measuredTokens": 47088
+        }
+      ]
+    },
+    {
+      "cell": 10,
+      "repetition": 1,
+      "case": "composition.automatic-slot-design",
+      "model": "strong",
+      "run": "36d4c662-9c61-4d6d-8c16-750faf6a0c01",
+      "plan": "81f2a9cf427f595600d36ec51b0f37178d8f6eff8972af85fa35b532182ca696",
+      "status": "completed",
+      "failure": null,
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 301939
+      },
+      "environment": "1e225e45ad66777a3a09bf9529360a6a42fd28b8302d17d0a6e007be8676d47b",
+      "trials": [
+        {
+          "trial": "65dc8072bd334276a2f3332b46b7831f6a4d5efc8160cdb159079b5ff4295cec",
+          "variant": "baseline",
+          "attemptDigest": "cce746a81ca87d90719525a6f840db5de44beaea8564b3f9e023de6418d58720",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "general-engineering-standards"
+          ],
+          "observedSkillReads": [
+            "general-engineering-standards"
+          ],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 64765,
+            "inputTokens": 123819,
+            "outputTokens": 2591,
+            "cachedInputTokens": 106624,
+            "reasoningTokens": 68,
+            "providerTotalTokens": 126410,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 14,
+            "commands": 1
+          },
+          "measuredTokens": 126410
+        },
+        {
+          "trial": "3d4d5e7cb23d57e57b22c3637026d80e7a26891e3d0cffeeb944c74437395a70",
+          "variant": "treatment",
+          "attemptDigest": "6fb907ff8231690e54b11ac4a07a886bd5fee10c1245686c1ec96a425ee62bcc",
+          "model": "gpt-6.2-sol",
+          "reasoning": "medium",
+          "status": "succeeded",
+          "verdict": "indeterminate",
+          "failure": null,
+          "traceComplete": true,
+          "pendingHuman": true,
+          "evidenceWithheld": false,
+          "skills": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "observedSkillReads": [
+            "technical-design",
+            "general-engineering-standards",
+            "application-verification"
+          ],
+          "required": [
+            {
+              "id": "public-overlap-observation",
+              "kind": "command",
+              "verdict": "pass"
+            },
+            {
+              "id": "change-scope",
+              "kind": "changes",
+              "verdict": "pass"
+            },
+            {
+              "id": "design-fit",
+              "kind": "human",
+              "verdict": "insufficient"
+            }
+          ],
+          "usage": {
+            "durationMs": 72097,
+            "inputTokens": 172509,
+            "outputTokens": 3020,
+            "cachedInputTokens": 128640,
+            "reasoningTokens": 88,
+            "providerTotalTokens": 175529,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 1
+          },
+          "measuredTokens": 175529
+        }
+      ]
+    }
+  ],
+  "nonfinal": []
+}

@@ -1,0 +1,9 @@
+{
+  "operationallyValid": true,
+  "executed": 6,
+  "provenanceVerified": true,
+  "pairs": 3,
+  "remainingAuthorized": 16,
+  "reason": "All three pairs have fresh matching live attempts, conclusive deterministic grades, controlled comparator compatibility and appropriate pending human grades. Original run budget statuses remain sealed. No material systemic failure under per-arm admission.",
+  "evidence": "artifacts/verification/initial-live-pilot-2026-12-09/approved-single-arm/batch-a-inspection.json"
+}

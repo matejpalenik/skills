@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "example-usability",
+  "version": 1,
+  "instructions": "Assess the stated criterion from the supplied repository evidence and current task. Pass (1) when A maintainer can run and adapt the example using its stated inputs and dependencies. It invokes the actual public job and illustrates operational behavior at the current stage. Fail (0) when The example is disconnected from the existing job API, incomplete for its intended use, or documents or embeds superseded behavior. Mark insufficient with no score when the available evidence cannot establish the criterion. Cite concrete file evidence and explain any material consequence. Accept different designs with equivalent guarantees. Do not award points for verbosity, patterns, file count or presumed skill use.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "sound",
+      "evidence": "A maintainer can run and adapt the example using its stated inputs and dependencies. It invokes the actual public job and illustrates operational behavior at the current stage.",
+      "verdict": "pass",
+      "rationale": "The repository evidence establishes the anchored quality."
+    },
+    {
+      "label": "material-defect",
+      "evidence": "The example is disconnected from the existing job API, incomplete for its intended use, or documents or embeds superseded behavior.",
+      "verdict": "fail",
+      "rationale": "The repository evidence shows a consequential deficiency."
+    },
+    {
+      "label": "missing-context",
+      "evidence": "Only the completion claim is available. The relevant files or predecessor evidence are absent.",
+      "verdict": "insufficient",
+      "rationale": "A self-reported claim cannot establish the criterion."
+    }
+  ]
+}

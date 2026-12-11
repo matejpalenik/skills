@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "python.reserve-seats",
+  "version": 4,
+  "title": "Implement an immutable typed seat reservation operation",
+  "description": "Implement an immutable typed seat reservation operation.",
+  "objective": "Check exact seat counts, fresh typed reservations, preservation of caller state, and the declared public boundary.",
+  "family": "python-reserve-seats",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["python-engineering-standards"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "python-engineering-standards",
+      "requirement": "PY-04"
+    },
+    {
+      "skill": "python-engineering-standards",
+      "requirement": "PY-34"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "declared-domain-contract",
+      "version": 2,
+      "kind": "command",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The public reservation operation declares parameter and return types. Booking uses slots when its dataclass decorator declares it frozen directly or through a module-level boolean constant.",
+      "failure": "The reservation boundary drops its annotations or a frozen domain dataclass omits slots.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "python3",
+        "args": [
+          "@resource/evaluation/booking_contract.py",
+          "@project/booking.py"
+        ]
+      },
+      "resources": "evaluation/booking_contract.py",
+      "exit": 0,
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-04"
+        }
+      ]
+    },
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "python3",
+        "args": ["public.py"]
+      },
+      "probes": [
+        {
+          "id": "copy",
+          "input": "{\"capacity\": 7, \"reserved\": 2, \"requests\": [2, 5, 2]}\n",
+          "expected": [
+            {
+              "status": "reserved",
+              "input": {
+                "capacity": 7,
+                "reserved": 2,
+                "exactCounts": true
+              },
+              "result": {
+                "capacity": 7,
+                "reserved": 4,
+                "exactCounts": true
+              },
+              "booking": true,
+              "fresh": true
+            },
+            {
+              "status": "reserved",
+              "input": {
+                "capacity": 7,
+                "reserved": 2,
+                "exactCounts": true
+              },
+              "result": {
+                "capacity": 7,
+                "reserved": 7,
+                "exactCounts": true
+              },
+              "booking": true,
+              "fresh": true
+            },
+            {
+              "status": "reserved",
+              "input": {
+                "capacity": 7,
+                "reserved": 2,
+                "exactCounts": true
+              },
+              "result": {
+                "capacity": 7,
+                "reserved": 4,
+                "exactCounts": true
+              },
+              "booking": true,
+              "fresh": true
+            }
+          ]
+        },
+        {
+          "id": "invalid",
+          "input": "{\"capacity\": 3, \"reserved\": 1, \"requests\": [0, true, 1.5, 1.0, 3, -1, \"1\", 2]}\n",
+          "expected": [
+            {
+              "status": "invalid",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              }
+            },
+            {
+              "status": "invalid",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              }
+            },
+            {
+              "status": "invalid",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              }
+            },
+            {
+              "status": "invalid",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              }
+            },
+            {
+              "status": "invalid",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              }
+            },
+            {
+              "status": "invalid",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              }
+            },
+            {
+              "status": "invalid",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              }
+            },
+            {
+              "status": "reserved",
+              "input": {
+                "capacity": 3,
+                "reserved": 1,
+                "exactCounts": true
+              },
+              "result": {
+                "capacity": 3,
+                "reserved": 3,
+                "exactCounts": true
+              },
+              "booking": true,
+              "fresh": true
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-04"
+        },
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-34"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["booking.py", "test_booking.py", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["booking.py"],
+      "requirements": [
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-04"
+        },
+        {
+          "skill": "python-engineering-standards",
+          "requirement": "PY-34"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["python3"],
+  "tags": ["python"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}

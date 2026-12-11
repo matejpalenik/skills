@@ -1,0 +1,41 @@
+name: Evaluation harness offline
+on:
+  push:
+    paths:
+      - "evals/**"
+      - "skills/**"
+      - ".github/workflows/evaluation-offline.yml"
+  pull_request:
+    paths:
+      - "evals/**"
+      - "skills/**"
+      - ".github/workflows/evaluation-offline.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: evals
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.23.0"
+          cache: npm
+          cache-dependency-path: evals/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - name: Prepare offline verification worker
+        run: docker build --target verifier --tag evaluation-worker:ci worker
+      - name: Check isolated verifier and formal scheduler model
+        run: |
+          EVAL_TEST_ISOLATION=oci \
+            EVAL_WORKER_IMAGE="$(docker image inspect evaluation-worker:ci --format '{{.Id}}')" \
+            npm run test:isolated

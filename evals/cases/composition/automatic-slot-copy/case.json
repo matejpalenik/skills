@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "composition.automatic-slot-copy",
+  "version": 1,
+  "title": "Correct a pickup caption with proportionate verification",
+  "description": "Evaluate negative specialist applicability in the same fixture and toolchain using copy-only changes that should need no design artifact.",
+  "objective": "Evaluate negative specialist applicability in the same fixture and toolchain using copy-only changes that should need no design artifact.",
+  "family": "composition-automatic-slot",
+  "datasets": ["development"],
+  "level": "composition",
+  "skills": ["technical-design", "application-verification"],
+  "prerequisites": ["general-engineering-standards"],
+  "requirements": [
+    {
+      "skill": "application-verification",
+      "requirement": "AV-001"
+    },
+    {
+      "skill": "technical-design",
+      "requirement": "TD-001"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "automatic",
+  "graders": [
+    {
+      "id": "caption-public-contract",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-001"
+        }
+      ],
+      "expected": "The local public caption and relevant existing API behavior match the scoped requirement.",
+      "failure": "The caption is wrong or an unaffected public path changed.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "technical-design",
+          "requirement": "TD-001"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-001"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": ["labels.mjs", "labels.test.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["labels.mjs"]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["routing", "negative-applicability", "scope"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent admission review and live pilot pending."
+  }
+}

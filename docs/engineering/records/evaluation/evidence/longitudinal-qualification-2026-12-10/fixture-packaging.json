@@ -1,0 +1,138 @@
+{
+  "plan": "f30d1441565301acdb6114d331122b638d58ef263569e7cbde2a90488c422780",
+  "profile": "real-macos",
+  "agent": {
+    "adapter": "codex",
+    "model": "gpt-6-luna",
+    "reasoning": "medium",
+    "sandbox": "seatbelt",
+    "ociRuntime": "docker",
+    "network": "none",
+    "image": null
+  },
+  "limits": {
+    "maxTrials": 8,
+    "agentConcurrency": 1,
+    "graderConcurrency": 1,
+    "maxAttempts": 24,
+    "agentMs": 240000,
+    "inactivityMs": 120000,
+    "graderMs": 300000,
+    "modelCalls": 24,
+    "modelOutputTokens": 8192,
+    "outputBytes": 524288,
+    "artifactBytes": 67108864,
+    "workspaceBytes": 4194304,
+    "memoryMb": 768,
+    "cpus": 1,
+    "retries": 0,
+    "backoffMs": 100
+  },
+  "estimatedBudget": {
+    "mode": "estimated",
+    "unit": "tokens",
+    "limit": 4200000,
+    "perOperation": 175000
+  },
+  "judge": "disabled",
+  "initiallyExposedSkill": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+  "identicalStartingFixtures": true,
+  "subsequentSkillCount": 0,
+  "futureBriefsOutsideFixture": true,
+  "privateFilesOutsideFixture": true,
+  "pairs": [
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 1,
+      "first": "baseline",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "stageBriefs": [
+        {
+          "stage": 1,
+          "taskDigest": "ad87cd6dc5697152e272a80784f89a59a11fb1bd24ddc9386ecd69e99efe597f",
+          "gradersDigest": "448a7e83493f3c0d7f3f619c734164eca9bda5cf63edd93a7a9718722e050a3a"
+        },
+        {
+          "stage": 2,
+          "taskDigest": "2df3eebd1e0b5a81bc98486f681e28eb5e53921d9efe5b8880b9fb77d63d927b",
+          "gradersDigest": "89e431418c937abf53d5519a157315268413c36a14e5e829e65e882b384c8cea"
+        },
+        {
+          "stage": 3,
+          "taskDigest": "4b2e880508ee804c55ea4913efb3b378a9c3e5b18f549f2ab058cc8d393430ff",
+          "gradersDigest": "83048842e771850bd2363db15a2f4ef0e66d93a25ea711187a664e1fcfe2bbf1"
+        }
+      ]
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "first": "treatment",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "stageBriefs": [
+        {
+          "stage": 1,
+          "taskDigest": "97a68fde91ca1683a226709c5a20a06bd243c7f4cd0c4855fb8f7915f33db33b",
+          "gradersDigest": "f19e931700c4e03d82dd5f79d04421290f0a3ebee949353b6989cf1cdc530f56"
+        },
+        {
+          "stage": 2,
+          "taskDigest": "a7c0cf7dcfb9f2bd2ed9f026b65d2f880d7cb1ff740defc8397994109625e6f7",
+          "gradersDigest": "001c610dff4897bc4af758b463afdbe3ac37c6cffbf3a7d17b4e33cd8efb6bae"
+        },
+        {
+          "stage": 3,
+          "taskDigest": "5978086d5f99cbb0debedde81c2fab1fa31f536e98d4c3f8d93692cb159726f7",
+          "gradersDigest": "9cc44fd90c66778e2673eb2413cc3d21fafc898d6936345019da53b528f1183e"
+        }
+      ]
+    },
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 2,
+      "first": "treatment",
+      "initialSnapshot": "360191957197cd347357b2fb8130d4a8da8ba4e73bad34f97c0ec6912d4468cb",
+      "stageBriefs": [
+        {
+          "stage": 1,
+          "taskDigest": "ad87cd6dc5697152e272a80784f89a59a11fb1bd24ddc9386ecd69e99efe597f",
+          "gradersDigest": "448a7e83493f3c0d7f3f619c734164eca9bda5cf63edd93a7a9718722e050a3a"
+        },
+        {
+          "stage": 2,
+          "taskDigest": "2df3eebd1e0b5a81bc98486f681e28eb5e53921d9efe5b8880b9fb77d63d927b",
+          "gradersDigest": "89e431418c937abf53d5519a157315268413c36a14e5e829e65e882b384c8cea"
+        },
+        {
+          "stage": 3,
+          "taskDigest": "4b2e880508ee804c55ea4913efb3b378a9c3e5b18f549f2ab058cc8d393430ff",
+          "gradersDigest": "83048842e771850bd2363db15a2f4ef0e66d93a25ea711187a664e1fcfe2bbf1"
+        }
+      ]
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "first": "baseline",
+      "initialSnapshot": "8f0e97ebf5d2e8b001d190d6813d5249ae9b961814db713e8f33e1a35a45842f",
+      "stageBriefs": [
+        {
+          "stage": 1,
+          "taskDigest": "97a68fde91ca1683a226709c5a20a06bd243c7f4cd0c4855fb8f7915f33db33b",
+          "gradersDigest": "f19e931700c4e03d82dd5f79d04421290f0a3ebee949353b6989cf1cdc530f56"
+        },
+        {
+          "stage": 2,
+          "taskDigest": "a7c0cf7dcfb9f2bd2ed9f026b65d2f880d7cb1ff740defc8397994109625e6f7",
+          "gradersDigest": "001c610dff4897bc4af758b463afdbe3ac37c6cffbf3a7d17b4e33cd8efb6bae"
+        },
+        {
+          "stage": 3,
+          "taskDigest": "5978086d5f99cbb0debedde81c2fab1fa31f536e98d4c3f8d93692cb159726f7",
+          "gradersDigest": "9cc44fd90c66778e2673eb2413cc3d21fafc898d6936345019da53b528f1183e"
+        }
+      ]
+    }
+  ],
+  "subsequentCustomSkillsExcluded": true
+}

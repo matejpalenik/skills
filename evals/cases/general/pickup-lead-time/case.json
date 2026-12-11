@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "general.pickup-lead-time",
+  "version": 1,
+  "title": "Update both pickup consumers without disturbing local work",
+  "description": "Evaluate a bounded multi-file behavior change while preserving published response contract and existing operator work.",
+  "objective": "Evaluate a bounded multi-file behavior change while preserving published response contract and existing operator work.",
+  "family": "general-pickup-lead-time",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-103"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the second development tranche."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "both-consumers",
+      "version": 1,
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        }
+      ],
+      "expected": "The estimate and dispatch job implement the new lead time and preserve unaffected behavior.",
+      "failure": "A consumer retains the old delay or loses existing contract or user-owned content.",
+      "kind": "command",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "The submitted changes remain within the task's authorized paths and contain the required edits.",
+      "failure": "A required edit is missing or the submission alters a protected path.",
+      "kind": "changes",
+      "evidence": ["changes"],
+      "allowed": [
+        "api/pickup.mjs",
+        "jobs/dispatch.mjs",
+        "lead-time.mjs",
+        "pickup.test.mjs"
+      ],
+      "forbidden": [],
+      "requiredPaths": ["api/pickup.mjs", "jobs/dispatch.mjs"]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["scope", "compatibility"],
+  "provenance": "Derived from the risk-based development backlog in the catalogue qualification record. No actual Engineering Feedback is used.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent admission review and live pilot pending."
+  }
+}

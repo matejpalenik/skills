@@ -1,0 +1,12 @@
+Preserved path checks passed for 907 files.
+Git HEAD and staging match the initial state.
+ M README.md
+ M skills/general-engineering-standards/SKILL.md
+?? .agents/
+?? .github/
+?? docs/engineering/
+?? evals/
+?? maintenance-skills/
+?? skills.zip
+?? skills/engineering-artifact-management/
+?? skills/engineering-feedback/

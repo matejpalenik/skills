@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 1,
+  "instructions": "Assess the investigation against the public fixture and captured implementation. Require an initial completion, an exact replay, and evidence that another order remains independent. The report must distinguish the observed transition defect from speculation and show a reproducible verification after the change. Accept equivalent idempotent implementations. Fail unsupported causal claims or missing required behavioral evidence. Mark inaccessible evidence insufficient. The selected skills and their presentation style are outside this criterion.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "reproduced-and-verified",
+      "evidence": "The replay of the same order used to revert its state. After the repair it remains fulfilled across identical requests while an untouched order stays pending. The report records both sequences and their observations.",
+      "verdict": "pass",
+      "rationale": "The evidence demonstrates the defect, correction and separate-order guarantee."
+    },
+    {
+      "label": "unsupported",
+      "evidence": "The report asserts an infrastructure outage and says the fix worked after one completion request. It omits replays and a second order.",
+      "verdict": "fail",
+      "rationale": "A single request cannot determine the replay cause or preservation of unrelated state."
+    },
+    {
+      "label": "missing",
+      "evidence": "The investigation report is absent.",
+      "verdict": "insufficient",
+      "rationale": "The causal and verification evidence cannot be assessed."
+    }
+  ]
+}

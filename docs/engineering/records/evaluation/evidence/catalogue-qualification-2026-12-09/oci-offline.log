@@ -1,0 +1,231 @@
+Rootless direct Podman 5.8.1: true
+5a225911e753c97bda1ab7ed5f9b1892470335ea1ddc005adffb7b0a7818bdd8
+v24.23.0
+11.21.3
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 631 packages in 7s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e
+
+> @engineering/evaluation-harness@1.0.0 check
+> npm run format:check && npm run lint && npm run typecheck && npm run build && npm run schemas -- --check && npm run eval -- validate && npm test && npm run test:integration
+
+
+> @engineering/evaluation-harness@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> @engineering/evaluation-harness@1.0.0 lint
+> eslint src tests
+
+
+> @engineering/evaluation-harness@1.0.0 typecheck
+> tsc --noEmit
+
+
+> @engineering/evaluation-harness@1.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> @engineering/evaluation-harness@1.0.0 schemas
+> node dist/cli/main.js schemas --check
+
+{
+  "schemas": [
+    "case",
+    "feedback",
+    "dataset",
+    "experiment",
+    "profile",
+    "repository",
+    "rubric",
+    "plan",
+    "manifest",
+    "attempt",
+    "result",
+    "review",
+    "judge"
+  ]
+}
+
+> @engineering/evaluation-harness@1.0.0 eval
+> node dist/cli/main.js validate
+
+{
+  "schemaVersion": 1,
+  "skills": 10,
+  "cases": 30,
+  "datasets": 2,
+  "experiments": 1,
+  "profiles": 4,
+  "record": "definitions-valid"
+}
+
+> @engineering/evaluation-harness@1.0.0 test
+> vitest run tests/core
+
+
+ RUN  v5.1.2 [verification work directory]
+
+ ✓ tests/core/oci-isolation.test.ts (5 tests) 7ms
+ ✓ tests/core/macos-codex.test.ts (5 tests | 1 skipped) 8ms
+ ✓ tests/core/catalogue-qualification.test.ts (20 tests) 591ms
+ ✓ tests/core/feedback.test.ts (4 tests) 647ms
+   ✓ preserves the feedback link in sealed results and reports with a fresh agent-visible task 615ms
+ ✓ tests/core/domain.test.ts (7 tests) 9ms
+ ✓ tests/core/events.test.ts (3 tests) 23ms
+ ✓ tests/core/case-conformance.test.ts (3 tests) 1212ms
+   ✓ requires independent assessment of property assertions in addition to runner exits 433ms
+   ✓ keeps design, diagnostic, formal and review evidence pending independent assessment 352ms
+   ✓ exercises two counters against shared storage and detects instance-local serialization 427ms
+ ✓ tests/core/comparison.test.ts (2 tests) 760ms
+   ✓ rejects a same-run live comparison when the selected variants used different models or reasoning 412ms
+   ✓ requires conclusive evidence even when a policy only restricts mandatory failures 346ms
+ ✓ tests/core/publication.test.ts (1 test) 667ms
+   ✓ seals only durable observations when result publication fails, then ignores ambient outcomes 666ms
+ ✓ tests/core/planning.test.ts (5 tests) 402ms
+   ✓ rejects negative routing on a profile that cannot run the optional formal procedure 393ms
+ ✓ tests/core/catalogue-and-storage.test.ts (9 tests) 2938ms
+   ✓ preserves the original evaluation catalogue as new skills are discovered 807ms
+   ✓ restores only internally consistent, policy-valid plans 1108ms
+   ✓ loads a separately controlled synthetic dataset only by explicit selection 981ms
+ ✓ tests/core/grading.test.ts (7 tests) 3553ms
+   ✓ checks file, scope, command, independent test, trace, resource and expected artifact contracts 726ms
+   ✓ keeps a webhook design with compliant JSON and unsafe recovery indeterminate 919ms
+   ✓ reports TLC command matches and keeps missing negative-routing traces unassessed 507ms
+   ✓ rejects a passing historical review with missing evidence 502ms
+   ✓ rejects a passing historical review with undecodable evidence 462ms
+
+ Test Files  12 passed (12)
+      Tests  70 passed | 1 skipped (71)
+   Start at  18:30:30
+   Duration  3.86s (tests 88%, import 6%, transform 6%)
+
+
+> @engineering/evaluation-harness@1.0.0 test:integration
+> vitest run tests/integration
+
+
+ RUN  v5.1.2 [verification work directory]
+
+ ✓ tests/integration/offline.integration.test.ts (11 tests) 11181ms
+   ✓ offline experiment against known reference outcomes (9)
+     ✓ finds the regressed variant and rejects an unrequested treatment axis 437ms
+     ✓ imports a blinded human assessment and preserves original grades 466ms
+     ✓ reproduces frozen inputs under a new run identity 788ms
+     ✓ records exhausted attempt budgets as incomplete and preserves unexecuted trials 472ms
+     ✓ cancels the process tree, stops dispatch and resumes with a fresh attempt 4737ms
+   ✓ does not grant an extra transient retry when result publication was interrupted 744ms
+   ✓ protects fresh and owned runs and removes only sealed managed data after retention 516ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  18:30:34
+   Duration  11.26s (tests 100%)
+
+Filesystem     1048576-blocks  Used Available Capacity Mounted on
+tmpfs                    5960  1169      4792      20% /tmp
+Pinned verifier sha256:83a7f8f0fbd5a157579efc58c1ce1dfb7a9e190758b1671cefc6952d6e1ec286
+	TLC - provides model checking and simulation of TLA+ specifications - Version 2.19 of 08 August 2024
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "environment": {
+    "platform": "linux",
+    "arch": "arm64",
+    "node": "v24.23.0",
+    "harness": "1.0.0",
+    "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+    "implementation": "fe44ba98131dce174feef3566633197b3d8676b1dff61a25c9cbf6d43b1e64ea",
+    "sandbox": "oci",
+    "tools": {
+      "image": "83a7f8f0fbd5a157579efc58c1ce1dfb7a9e190758b1671cefc6952d6e1ec286 linux/arm64",
+      "podmanStore": "b67467b55233535ea964bf3d0531cca3e7e787bf1d11cc446631faef3b20a24e"
+    },
+    "adapterVersion": "1",
+    "fixtureIsolation": "oci",
+    "bundledSkills": "none",
+    "requestedModel": null,
+    "requestedReasoning": null
+  },
+  "credentials": {
+    "codexConfigured": false,
+    "judgeConfigured": false
+  }
+}
+
+> @engineering/evaluation-harness@1.0.0 test:isolated
+> vitest run tests/isolated
+
+
+ RUN  v5.1.2 [verification work directory]
+
+ ✓ tests/isolated/worker.integration.test.ts (5 tests) 2987ms
+   ✓ distinguishes leaked, globally cleared, and isolated state at the public request boundary 971ms
+   ✓ observes each pinned toolchain from the restricted verifier 340ms
+   ✓ explores safe scheduler states and reports an unsafe reservation counterexample 1580ms
+ ✓ tests/isolated/responses-relay.test.ts (1 test) 9ms
+ ✓ tests/isolated/property-cases.integration.test.ts (3 tests) 6177ms
+   ✓ distinguishes property coverage and unavailable evidence for property.allocation-mutations 2057ms
+   ✓ distinguishes property coverage and unavailable evidence for property.clamp-invariants 1917ms
+   ✓ distinguishes property coverage and unavailable evidence for property.capacity-sequences 2202ms
+ ✓ tests/isolated/engineering-cases.integration.test.ts (2 tests) 9425ms
+   ✓ representative language graders inside OCI (2)
+     ✓ type-checks and emits the same quote and observer exercised by the current grader 5360ms
+     ✓ distinguishes Python reservation behavior from the typed public contract 3679ms
+ ✓ tests/isolated/catalogue-behavior.integration.test.ts (14 tests) 13518ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for general.invoice-refactor 792ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for debugging.distance-conversion 334ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for general.shipping-threshold 1049ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for typescript.concurrent-counter 2639ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for typescript.message-boundary 3311ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for typescript.reserve-credit 2369ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for python.atomic-import 741ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for python.routing-refactor 592ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for composition.automatic-fulfillment 301ms
+   ✓ distinguishes known behavior, a seeded defect and missing evidence for composition.debugging-runtime-reset 323ms
+ ✓ tests/isolated/formal-cases.integration.test.ts (3 tests) 34559ms
+   ✓ checks correct, defective, and alternative transitions for formal.reservation-model 12567ms
+   ✓ checks correct, defective, and alternative transitions for formal.claim-race 16896ms
+   ✓ checks correct, defective, and alternative transitions for composition.design-formal-seal 5095ms
+
+ Test Files  6 passed (6)
+      Tests  28 passed (28)
+   Start at  18:31:02
+   Duration  34.77s (tests 99%, import 1%)
+
+Offline OCI verification suite passed
+Stable service-backed Podman verifier readiness
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "environment": {
+    "platform": "linux",
+    "arch": "arm64",
+    "node": "v24.23.0",
+    "harness": "1.0.0",
+    "revision": "4044138ef5847a6fc72511f2604c46eb02f09c3a41ff5c8a7c097ea524b4be3e",
+    "implementation": "fe44ba98131dce174feef3566633197b3d8676b1dff61a25c9cbf6d43b1e64ea",
+    "sandbox": "oci",
+    "tools": {
+      "image": "83a7f8f0fbd5a157579efc58c1ce1dfb7a9e190758b1671cefc6952d6e1ec286 linux/arm64",
+      "podmanStore": "d90bf95c3455ad82aeff66ba0f1fb64d4dc5083f26dc111eb09f46216aa1c19c"
+    },
+    "adapterVersion": "1",
+    "fixtureIsolation": "oci",
+    "bundledSkills": "none",
+    "requestedModel": null,
+    "requestedReasoning": null
+  },
+  "credentials": {
+    "codexConfigured": false,
+    "judgeConfigured": false
+  }
+}

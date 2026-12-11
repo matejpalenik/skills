@@ -1,0 +1,5 @@
+# Local import archive. The unpacked skills are versioned in skills/.
+/skills.zip
+
+# These logs are reviewed evidence for the published evaluation records.
+!/docs/engineering/records/evaluation/evidence/**/*.log

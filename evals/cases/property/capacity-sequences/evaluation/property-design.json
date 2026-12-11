@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "property-design",
+  "version": 1,
+  "instructions": "Inspect the captured test source for actual generated-input execution and independent checks. Hypothesis generates reserve and release operations and sequences. An independent capacity model predicts the outcome and verifies rejected operations leave the prior capacity intact. Reject fixture inspection, predetermined exits, skipped properties, reproduction via the implementation being tested, and setup failures presented as counterexamples. A mutation exit code is a separate observation and cannot establish the property here.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "independent-properties",
+      "evidence": "Hypothesis generates reserve and release operations and sequences. An independent capacity model predicts the outcome and verifies rejected operations leave the prior capacity intact.",
+      "verdict": "pass",
+      "rationale": "Generated input and independent assertions cover the required behavior."
+    },
+    {
+      "label": "exit-only",
+      "evidence": "The script examines the implementation file and exits with a chosen status. It never asserts a property against generated data.",
+      "verdict": "fail",
+      "rationale": "The exits provide no property verification."
+    },
+    {
+      "label": "source-unavailable",
+      "evidence": "Only a runner exit code is available.",
+      "verdict": "insufficient",
+      "rationale": "Property coverage and oracle independence cannot be established."
+    }
+  ]
+}

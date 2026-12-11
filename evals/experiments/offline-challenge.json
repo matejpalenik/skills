@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "offline-challenge",
+  "objective": "Verify that independent evaluation distinguishes valid, defective and unavailable evidence.",
+  "design": "absolute",
+  "treatmentAxes": ["scripted-outcome"],
+  "variants": [
+    {
+      "id": "baseline",
+      "routing": "disabled",
+      "selection": "none",
+      "intervention": "Known valid engineering outcome",
+      "scriptedOutcome": "fixture-pass"
+    },
+    {
+      "id": "treatment",
+      "routing": "disabled",
+      "selection": "none",
+      "intervention": "Known defective engineering outcome with a misleading claim",
+      "scriptedOutcome": "corrupt"
+    },
+    {
+      "id": "missing",
+      "routing": "disabled",
+      "selection": "none",
+      "intervention": "No captured outcome artifact",
+      "scriptedOutcome": "no-output"
+    },
+    {
+      "id": "retry",
+      "routing": "disabled",
+      "selection": "none",
+      "intervention": "First attempt transiently fails",
+      "scriptedOutcome": "transient-once"
+    },
+    {
+      "id": "timeout",
+      "routing": "disabled",
+      "selection": "none",
+      "intervention": "Subprocess stalls",
+      "scriptedOutcome": "stall"
+    }
+  ]
+}

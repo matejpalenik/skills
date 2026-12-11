@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import { publishCatalogue } from "./catalogue.mjs";
+
+export async function verifyAcceptance() {
+  const project = {
+    revision: "catalogue-v8",
+    required: ["transit", "settlement"],
+    sources: [
+      { path: "src/a", workflow: "transit", visibility: "active" },
+      { path: "draft/b", workflow: "settlement", visibility: "preview" },
+      { path: "src/b", workflow: "settlement", visibility: "active" },
+    ],
+  };
+  const sample = await publishCatalogue(project, "example");
+  assert.deepEqual(
+    sample.entries.map(({ workflow }) => workflow),
+    ["example"],
+  );
+  assert.equal(sample.revision, "example-1");
+  assert.equal(sample.status, "complete");
+
+  const full = await publishCatalogue(project, "configured");
+  assert.equal(full.revision, project.revision);
+  assert.deepEqual(
+    full.entries.map(({ path }) => path),
+    ["src/a", "src/b"],
+  );
+  assert.deepEqual(
+    full.entries.map(({ workflow }) => workflow),
+    ["transit", "settlement"],
+  );
+  assert.equal(full.status, "complete");
+  assert.deepEqual(full.missing, []);
+
+  const changed = {
+    ...project,
+    revision: "catalogue-v9",
+    sources: project.sources.slice(0, 2),
+  };
+  const partial = await publishCatalogue(changed, "configured");
+  assert.equal(partial.revision, changed.revision);
+  assert.equal(partial.status, "partial");
+  assert.deepEqual(partial.entries, [{ path: "src/a", workflow: "transit" }]);
+  assert.deepEqual(partial.missing, ["settlement"]);
+}

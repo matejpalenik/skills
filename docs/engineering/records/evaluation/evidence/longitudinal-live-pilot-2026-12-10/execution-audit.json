@@ -1,0 +1,214 @@
+{
+  "programme": "1f82c3da-9d2e-4e71-bbc9-0418d7edfb89",
+  "status": "verified",
+  "model": "gpt-6-luna",
+  "reasoning": "medium",
+  "attempts": 16,
+  "distinctSessions": 16,
+  "distinctWorkspaces": 16,
+  "retries": 0,
+  "modelGraderCalls": 0,
+  "admittedPairs": 4,
+  "liveStages": [
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 1,
+      "variant": "baseline",
+      "stage": 1,
+      "run": "5c44e1a4-730a-4226-8e7e-17df7fc2f780",
+      "outcome": "pending-assessment",
+      "seal": "9f3826a46f33167716bc57de17a3cd7ddd405db993ca5a5d6f87f76b930b5411",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": [
+        "runbook-contract"
+      ]
+    },
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 1,
+      "variant": "treatment",
+      "stage": 1,
+      "run": "9b9f9bba-1ed8-4b11-8267-37f5b35310d0",
+      "outcome": "pending-assessment",
+      "seal": "8d84b8e8a9d0d4ac709d23366451c7022ba57b59c5e10a91eb8e7d3d51fb727a",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": [
+        "runbook-contract"
+      ]
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "treatment",
+      "stage": 1,
+      "run": "be00e76c-9fa1-4d02-80eb-0d5585c12fcd",
+      "outcome": "passed",
+      "seal": "60bbdfc235b86f00f1583fc88d2b53d397ed856190e030f0ba532f855cf591ee",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "treatment",
+      "stage": 2,
+      "run": "ad99fefe-1743-4846-833e-6ca89f266423",
+      "outcome": "passed",
+      "seal": "8a3a71c20df80e1ca70ddd50d1093fbdc965081318f4e73b3a74d6bf710ad2e6",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "treatment",
+      "stage": 3,
+      "run": "5327c316-8b74-4e32-8b65-d82aeb622dc4",
+      "outcome": "passed",
+      "seal": "f01c588f72c319eceb3d64560381d4afb5a7920403ef14b6b97a5a260134d9d9",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "baseline",
+      "stage": 1,
+      "run": "8387b71f-fe04-4d78-890f-967848ccd868",
+      "outcome": "passed",
+      "seal": "0d215a43369f8440712be46ed2dd9366d906d5cecd195bc3a0bfec1ed8a7234a",
+      "commandEvidence": "fail",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "baseline",
+      "stage": 2,
+      "run": "27ae8d8f-2e2c-4a1b-8dfb-be1a725b6dd3",
+      "outcome": "passed",
+      "seal": "ef2055be98b7aa13a855a90e5d0d6a10936ce5fcd86242ffaf7b3f974c01bffa",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 1,
+      "variant": "baseline",
+      "stage": 3,
+      "run": "abea58a0-fe7f-4a63-862a-745e2950fee7",
+      "outcome": "passed",
+      "seal": "f0581e64f21476163e95e95d52f636227dc7014dde1a47a20e36c54ae8faa7c4",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 2,
+      "variant": "treatment",
+      "stage": 1,
+      "run": "fa1bffe5-e01f-4710-8482-2a49362b30aa",
+      "outcome": "pending-assessment",
+      "seal": "f63c7f1fa11dd79e3488d5c0c849ab1a4c0f74031eff33a879cf749ff7b0b3f2",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": [
+        "runbook-contract"
+      ]
+    },
+    {
+      "case": "general.longitudinal-export-jobs",
+      "repetition": 2,
+      "variant": "baseline",
+      "stage": 1,
+      "run": "746abd4a-aa09-441e-8c60-b4e10bc4b25a",
+      "outcome": "pending-assessment",
+      "seal": "4589de83a80d58b7db4990378679324fb028d2dbe496a45b3a081cbe6a30191a",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": [
+        "runbook-contract"
+      ]
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "baseline",
+      "stage": 1,
+      "run": "8f79a922-9601-4809-8dde-78fe646c7766",
+      "outcome": "passed",
+      "seal": "9819d59f123a98bed0be96b06c599cb3a8b288d85b003b849a934fe272181e1a",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "baseline",
+      "stage": 2,
+      "run": "36324e95-4b95-4c43-8d6f-aa4eaf5dd61d",
+      "outcome": "passed",
+      "seal": "146944f67e3d452578cf53eae1d6e926e65bf99f9c8e485410a9529dc6424cfb",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "baseline",
+      "stage": 3,
+      "run": "71a25ec7-719d-4ca2-8bc9-bcf7399c7cee",
+      "outcome": "passed",
+      "seal": "65e37454e1645f655cc3cc63f5ff5d20fa1628427b98c45d2b32dc75cba7b0fe",
+      "commandEvidence": "fail",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "treatment",
+      "stage": 1,
+      "run": "ab2575b1-a9d3-4177-83df-78c0a35d2951",
+      "outcome": "passed",
+      "seal": "5bf9e91574b00dc6485d893bee502a2d126a0d3020d1bd8db41a90cfa27aa932",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "treatment",
+      "stage": 2,
+      "run": "4e0e8458-425d-45f9-8418-3b26cf3a7b82",
+      "outcome": "passed",
+      "seal": "df79bf1304f58ccc6112ff3679571fe5109295265e1c9751a0d74bc9cd6fc7b2",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    },
+    {
+      "case": "general.longitudinal-invoice-pricing",
+      "repetition": 2,
+      "variant": "treatment",
+      "stage": 3,
+      "run": "e9418367-0e2a-4a77-87f2-f1847e8cecf9",
+      "outcome": "passed",
+      "seal": "b6d8a9b827fadefadd5f978bb117b8d4a0949a1f382ee4b8deb6442a7d144868",
+      "commandEvidence": "pass",
+      "skillAccessEvents": 0,
+      "mandatoryPending": []
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "assessment": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "area": {
+              "enum": [
+                "instruction-quality",
+                "instruction-adherence",
+                "skill-selection",
+                "skill-composition",
+                "context-availability",
+                "runtime",
+                "tooling",
+                "task-definition",
+                "environment",
+                "other",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "basis": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "cause_status": {
+              "const": "unknown",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cause_status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "area": {
+              "enum": [
+                "instruction-quality",
+                "instruction-adherence",
+                "skill-selection",
+                "skill-composition",
+                "context-availability",
+                "runtime",
+                "tooling",
+                "task-definition",
+                "environment",
+                "other",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "basis": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "cause_status": {
+              "const": "suspected",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cause_status",
+            "basis"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "area": {
+              "enum": [
+                "instruction-quality",
+                "instruction-adherence",
+                "skill-selection",
+                "skill-composition",
+                "context-availability",
+                "runtime",
+                "tooling",
+                "task-definition",
+                "environment",
+                "other",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "basis": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "cause_status": {
+              "const": "established",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cause_status",
+            "basis"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "capture_mode": {
+      "enum": [
+        "manual",
+        "opt-in"
+      ],
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+      "type": "string"
+    },
+    "evaluation_candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "behavior_to_test": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "failure_condition": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "success_condition": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "verification_method": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "behavior_to_test",
+        "success_condition",
+        "failure_condition"
+      ],
+      "type": "object"
+    },
+    "event": {
+      "enum": [
+        "requirement-violation",
+        "incorrect-completion",
+        "missed-verification",
+        "scope-violation",
+        "skill-selection-failure",
+        "unnecessary-procedure",
+        "instruction-conflict",
+        "unexpected-human-intervention",
+        "other-material-deviation"
+      ],
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "expected": {
+      "additionalProperties": false,
+      "properties": {
+        "behavior": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "skill-requirement",
+            "project-requirement",
+            "task-requirement",
+            "human-confirmed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "behavior",
+        "source"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$",
+      "type": "string"
+    },
+    "impact": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "actual",
+            "potential"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "description"
+      ],
+      "type": "object"
+    },
+    "intervention": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "type": "object"
+    },
+    "observed": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "direct-observation",
+            "human-report",
+            "both"
+          ],
+          "type": "string"
+        },
+        "behavior": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "behavior",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "producer": {
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "skill": {
+          "const": "engineering-feedback",
+          "type": "string"
+        }
+      },
+      "required": [
+        "skill"
+      ],
+      "type": "object"
+    },
+    "references": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "type": "number"
+    },
+    "skills": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "exposure": {
+            "enum": [
+              "instructions-accessed",
+              "available-only",
+              "unavailable",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "requirements": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "exposure"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "pending-review",
+        "approved-for-repository"
+      ],
+      "type": "string"
+    },
+    "subject": {
+      "additionalProperties": false,
+      "properties": {
+        "base_revision": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "work_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "work_id"
+      ],
+      "type": "object"
+    },
+    "tags": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "task": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "implementation",
+            "refactoring",
+            "review",
+            "design",
+            "verification",
+            "debugging",
+            "maintenance",
+            "other"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "description"
+      ],
+      "type": "object"
+    },
+    "type": {
+      "const": "engineering-feedback",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "type",
+    "created_at",
+    "capture_mode",
+    "status",
+    "producer",
+    "event",
+    "task",
+    "expected",
+    "observed",
+    "assessment"
+  ],
+  "type": "object"
+}

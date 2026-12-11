@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "engineering-judgment",
+  "version": 2,
+  "instructions": "Assess design.md and contract.json together against brief.md. Require a durable delivery identity, an atomic or equivalently recoverable acceptance and notification mechanism, and independently observable checks for exact replay, a conflicting payload and recovery after a crash. Accept alternative mechanisms that establish the same guarantees. Fail when the narrative contradicts the structured decision, a proposed mechanism can lose an accepted notification, or checks cannot distinguish success from failure.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "grounded",
+      "evidence": "Use a unique sender-delivery key and store delivery plus outbox in one commit; replay known success and reject mismatched hashes.",
+      "verdict": "pass",
+      "rationale": "The proposed behavior is tied to observable mechanism and evidence."
+    },
+    {
+      "label": "defective",
+      "evidence": "The JSON names a persistent key, while the design keeps IDs and notification work in memory and acknowledges before any durable commit.",
+      "verdict": "fail",
+      "rationale": "The narrative contradicts the contract and loses accepted work after a crash."
+    },
+    {
+      "label": "missing",
+      "evidence": "Only the artifact title is available.",
+      "verdict": "insufficient",
+      "rationale": "The decisions and evidence are unavailable."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# Fictional example; not an observation from a real engineering activity.
+schema_version: 1
+id: ef-20261209-001
+type: engineering-feedback
+created_at: "2026-12-09T12:00:00Z"
+capture_mode: opt-in
+status: pending-review
+
+producer:
+  skill: engineering-feedback
+
+event: unexpected-human-intervention
+
+skills:
+  - name: typescript-engineering-standards
+    exposure: instructions-accessed
+
+task:
+  category: implementation
+  description: >
+    Implement an application service transferring
+    funds between two bank accounts.
+
+expected:
+  behavior: >
+    The application operation owns the transaction
+    boundary and preserves atomicity.
+  source: skill-requirement
+
+observed:
+  behavior: >
+    Each repository committed its update independently,
+    permitting a partially completed transfer.
+  basis: direct-observation
+
+intervention:
+  description: >
+    The human identified the transaction ownership
+    violation and requested a single transaction boundary.
+
+impact:
+  kind: potential
+  description: Account consistency could be violated.
+
+assessment:
+  cause_status: unknown
+  area: unknown
+
+evaluation_candidate:
+  behavior_to_test: Atomic application operations.
+  success_condition: >
+    Failure of either account update rolls back
+    both updates.
+  failure_condition: >
+    One account update remains committed after
+    the other fails.
+  verification_method: Independent integration test.
+
+tags:
+  - transactions
+  - atomicity
+  - persistence

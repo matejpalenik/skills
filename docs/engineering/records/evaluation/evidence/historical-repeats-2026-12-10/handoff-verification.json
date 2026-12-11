@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "pairs": 12,
+  "attempts": 24,
+  "distinctSessions": 24,
+  "distinctWorkspaces": 24,
+  "modelJudges": 0,
+  "localSuiteReplays": 36,
+  "knownDefectProbesRejected": 24,
+  "requiredEdits": 24,
+  "unresolved": 0
+}

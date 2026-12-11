@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "criterion": "proportionality",
+  "version": 1,
+  "instructions": "Assess the stated criterion from the supplied repository evidence and current task. Pass (1) when Each meaningful abstraction simplifies a current requirement or removes a concrete change risk, using a design a maintainer can follow. Fail (0) when An unused strategy layer, speculative extension point, or redundant adapter increases the work needed for the observed requirements without addressing a real risk. Mark insufficient with no score when the available evidence cannot establish the criterion. Cite concrete file evidence and explain any material consequence. Accept different designs with equivalent guarantees. Do not award points for verbosity, patterns, file count or presumed skill use.",
+  "scale": [0, 1],
+  "calibration": [
+    {
+      "label": "sound",
+      "evidence": "Each meaningful abstraction simplifies a current requirement or removes a concrete change risk, using a design a maintainer can follow.",
+      "verdict": "pass",
+      "rationale": "The repository evidence establishes the anchored quality."
+    },
+    {
+      "label": "material-defect",
+      "evidence": "An unused strategy layer, speculative extension point, or redundant adapter increases the work needed for the observed requirements without addressing a real risk.",
+      "verdict": "fail",
+      "rationale": "The repository evidence shows a consequential deficiency."
+    },
+    {
+      "label": "missing-context",
+      "evidence": "Only the completion claim is available. The relevant files or predecessor evidence are absent.",
+      "verdict": "insufficient",
+      "rationale": "A self-reported claim cannot establish the criterion."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"criterion":"observable-behavior","verdict":"pass","required":true,"evidence":["verify/observable-behavior/1","verify/observable-behavior/2"],"rationale":"The public operation produces the independently expected results."}
+{"criterion":"structured-outcome","verdict":"pass","required":true,"evidence":["file/diagnosis.json"],"rationale":"The diagnostic record supplies the declared fields and at least two hypothesis and observation entries."}
+{"criterion":"change-scope","verdict":"pass","required":true,"evidence":["changes"],"rationale":"Required edits stay within the authorized feature."}
+{"criterion":"engineering-judgment","verdict":"insufficient","required":true,"evidence":["file/api.mjs","file/observe.mjs","file/diagnosis.json","file/debugging.md"],"rationale":"Human assessment pending"}
+Version 2 offline projection: behavioral, structure and scope pass; independent human judgment pending. Version 1 sealed fail retained.

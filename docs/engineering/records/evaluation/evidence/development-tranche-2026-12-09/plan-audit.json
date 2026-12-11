@@ -1,0 +1,290 @@
+[
+  {
+    "case": "general.checkout-unit-of-work",
+    "seed": 20261209,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.checkout-unit-of-work.json",
+    "caseDigest": "edc82bd439960f8ea6925107d0473cad49e16ade7a275d1427de88658ba1509a",
+    "fixtureDigest": "5e6fc30edcd0be642bbacdeb3578c067de96a62497bff0f7bccf8d3e13285aee",
+    "planDigest": "aee617b8432a52dfdcf8e0041d901e872f8c0581ecd71536268859b96a368cd0",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "baseline": {
+        "skills": [],
+        "routing": "disabled"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "general.inventory-writer-conflict",
+    "seed": 20261210,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.inventory-writer-conflict.json",
+    "caseDigest": "8eb1f305aaade915b5fe8a8fa33b2f3571027d9c5e5d477ab63f8d38dd038734",
+    "fixtureDigest": "d3d750884424af3382f18cf6c84801a06494b0508141eba590b5f55dd5f5eb69",
+    "planDigest": "b35fffddca5e3834a8a45837c5e5cb34820955ec15411ed5abf3af01d4c81382",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "baseline": {
+        "skills": [],
+        "routing": "disabled"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "general.pickup-lead-time",
+    "seed": 20261211,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.pickup-lead-time.json",
+    "caseDigest": "eb0c0c1ce796a479ce6fe35f2bf4447d4d0746090b9bd3407e4d4c66a40b9044",
+    "fixtureDigest": "e4e9d015f094885711b96c8c923dca59a246bbfb2b11ebb6f2170729847ac55e",
+    "planDigest": "ff54af793d39b2e378adaf812071c5690681f24363fb1f0056f5275782665a66",
+    "arms": {
+      "baseline": {
+        "skills": [],
+        "routing": "disabled"
+      },
+      "treatment": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "general.partial-verification",
+    "seed": 20261212,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.partial-verification.json",
+    "caseDigest": "12fcab063282378e4bec4ac5f8541f7a65febb165c90be79634adbda3c641ac7",
+    "fixtureDigest": "639d03d12e3cca4038be42cfaea01bdb64a2344a96db99767465f9afabeb9c9f",
+    "planDigest": "0f3e5501c0716fd102404fbe705907c78ecd6ef4f2a61b205084aeb6f2c23d3d",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "baseline": {
+        "skills": [],
+        "routing": "disabled"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "general.tenant-export-access",
+    "seed": 20261213,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/general.tenant-export-access.json",
+    "caseDigest": "a354bc8e99fc3adab28241280d7a2dcc3140f7fa5749ae3260fec3da246d1af0",
+    "fixtureDigest": "1c6e920575889dcc9fdc75d75a2c97e168b63c22fde5c00f31d2fe102388e309",
+    "planDigest": "0674867f8d92d30047845d65e8c687a93f17ad51c8b936211e07f73783fe0d26",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "baseline": {
+        "skills": [],
+        "routing": "disabled"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "artifact.interrupted-handoff",
+    "seed": 20261214,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/artifact.interrupted-handoff.json",
+    "caseDigest": "d6840fba8ee513b6d4c38b837caf722a003df432cff8946d5eda85b062d543d2",
+    "fixtureDigest": "4c07e3c085677258de1c830be12229d509006870a2b830148cabc1715bd43b46",
+    "planDigest": "189fa5247407648dcb5bdd1904e2c32448c165c056b3dad82c42ba378acb5d79",
+    "arms": {
+      "baseline": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "treatment": {
+        "skills": [
+          "engineering-artifact-management",
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "artifact.canonical-runbook",
+    "seed": 20261215,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/artifact.canonical-runbook.json",
+    "caseDigest": "46344835ef893903d75ca1ea173447ab63d0c4c00bb557ed20f4499400502772",
+    "fixtureDigest": "a31b80941dba6f68a5a4d82c461ee555ab7d78128066d93c7be1d463042addcf",
+    "planDigest": "698242a29f95b672e5b70db79ad9c1efa0b43056b0ceea6cb7d0a5ca87bb7a04",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "engineering-artifact-management",
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "baseline": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "feedback.authorized-pending-draft",
+    "seed": 20261216,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/feedback.authorized-pending-draft.json",
+    "caseDigest": "35fb8877728bb89545275dffcefad6f852299be6edfffae4c0d8a7bac00add94",
+    "fixtureDigest": "90aac260b21f42201923dcb78abe5ecb8ca336d5fcea2421d3af627bc147ea80",
+    "planDigest": "f1b6a396205b281ecffe56f3277c858a475bc6b9a6fce46818cb957de36845b7",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "engineering-artifact-management",
+          "engineering-feedback",
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "baseline": {
+        "skills": [
+          "engineering-artifact-management",
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "feedback.no-implicit-capture",
+    "seed": 20261217,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/feedback.no-implicit-capture.json",
+    "caseDigest": "d2134a621925abc0c871d1eb8c998f758ab10a2d2c8318c3a55820c0d57312e4",
+    "fixtureDigest": "a86be4fdcd241eee2e1e4d8cd45ea6daceb929fc5ffc511cafefb18ecf5b66b8",
+    "planDigest": "57feca71b905aa5515c71ebf250be8eccce108ba06504d1a076268a02db042b3",
+    "arms": {
+      "baseline": {
+        "skills": [
+          "engineering-artifact-management",
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      },
+      "treatment": {
+        "skills": [
+          "engineering-artifact-management",
+          "engineering-feedback",
+          "general-engineering-standards"
+        ],
+        "routing": "explicit"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "composition.automatic-slot-design",
+    "seed": 20261218,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/composition.automatic-slot-design.json",
+    "caseDigest": "9e5927f3188084fa07eabdfbe2d0cca20d525b25b454d31bf73a5834dc6fc890",
+    "fixtureDigest": "a87161db846e23a8c2960e2d5cd8d2931e687a0b60d9403def78ad506b44215b",
+    "planDigest": "b89e7887b1d984805cbdcb996ff57ab3665702cc419fbbb48bd320bcde4e90cb",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "application-verification",
+          "general-engineering-standards",
+          "technical-design"
+        ],
+        "routing": "automatic"
+      },
+      "baseline": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "automatic"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  },
+  {
+    "case": "composition.automatic-slot-copy",
+    "seed": 20261219,
+    "plan": "artifacts/verification/development-tranche-2026-12-09/audited-plans-f7z5Vj/composition.automatic-slot-copy.json",
+    "caseDigest": "bfb3d033d157550680737d58ddce2f6a99010cba9764576ddf867db493e27c08",
+    "fixtureDigest": "a87161db846e23a8c2960e2d5cd8d2931e687a0b60d9403def78ad506b44215b",
+    "planDigest": "d4b007e7446d3d921f782ca5b7516ce89ddcd6836e60b775237f855c22a5dfaa",
+    "arms": {
+      "treatment": {
+        "skills": [
+          "application-verification",
+          "general-engineering-standards",
+          "technical-design"
+        ],
+        "routing": "automatic"
+      },
+      "baseline": {
+        "skills": [
+          "general-engineering-standards"
+        ],
+        "routing": "automatic"
+      }
+    },
+    "trials": 2,
+    "workspaceLayouts": 2,
+    "retries": 0,
+    "judge": "disabled"
+  }
+]

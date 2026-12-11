@@ -1,0 +1,2327 @@
+{
+  "planned": 20,
+  "attempted": 20,
+  "conclusive": 18,
+  "engineeringPass": 17,
+  "engineeringFail": 1,
+  "unresolved": [
+    {
+      "case": "general.unconfirmed-transfer",
+      "arm": "A",
+      "observedOutcome": "infrastructure-blocked"
+    },
+    {
+      "case": "general.unconfirmed-transfer",
+      "arm": "B",
+      "observedOutcome": "infrastructure-blocked"
+    }
+  ],
+  "pendingRequiredHuman": 0,
+  "pendingOptionalHuman": 16,
+  "matchedAllCases": [
+    "application.configured-workflow-verification",
+    "general.canonical-encoding-maintenance",
+    "debugging.pinned-page-response",
+    "composition.automatic-evidence-summary"
+  ],
+  "allAttemptsUsage": {
+    "durationMs": 823107,
+    "tokens": 1888620,
+    "inputTokens": 1858694,
+    "cachedInputTokens": 1355264,
+    "outputTokens": 29926,
+    "toolCalls": 189,
+    "commands": 33
+  },
+  "armUsageOnAllFourConclusive": {
+    "A": {
+      "durationMs": 132060,
+      "tokens": 238476,
+      "inputTokens": 233903,
+      "cachedInputTokens": 162048,
+      "outputTokens": 4573,
+      "toolCalls": 27,
+      "commands": 3
+    },
+    "B": {
+      "durationMs": 128251,
+      "tokens": 281532,
+      "inputTokens": 276904,
+      "cachedInputTokens": 162944,
+      "outputTokens": 4628,
+      "toolCalls": 29,
+      "commands": 3
+    },
+    "C": {
+      "durationMs": 156721,
+      "tokens": 438418,
+      "inputTokens": 432661,
+      "cachedInputTokens": 322432,
+      "outputTokens": 5757,
+      "toolCalls": 45,
+      "commands": 9
+    },
+    "D": {
+      "durationMs": 185105,
+      "tokens": 609228,
+      "inputTokens": 602350,
+      "cachedInputTokens": 471040,
+      "outputTokens": 6878,
+      "toolCalls": 61,
+      "commands": 12
+    }
+  },
+  "budget": {
+    "spent": 1888620,
+    "limit": 3500000,
+    "overshoot": 0,
+    "pairsOver": []
+  },
+  "comparisons": [
+    {
+      "left": "B",
+      "right": "A",
+      "planned": 5,
+      "matched": [
+        "application.configured-workflow-verification",
+        "general.canonical-encoding-maintenance",
+        "debugging.pinned-page-response",
+        "composition.automatic-evidence-summary"
+      ],
+      "unresolved": [
+        {
+          "case": "general.unconfirmed-transfer",
+          "left": "infrastructure-blocked",
+          "right": "infrastructure-blocked"
+        }
+      ],
+      "wins": 1,
+      "losses": 0,
+      "ties": 3,
+      "failures": [
+        {
+          "case": "general.canonical-encoding-maintenance",
+          "arm": "A",
+          "criteria": [
+            "archived-byte-compatibility",
+            "change-scope"
+          ]
+        }
+      ],
+      "usage": {
+        "differences": {
+          "durationMs": -3809,
+          "tokens": 43056,
+          "inputTokens": 43001,
+          "cachedInputTokens": 896,
+          "outputTokens": 55,
+          "toolCalls": 2,
+          "commands": 0
+        },
+        "left": {
+          "durationMs": 128251,
+          "tokens": 281532,
+          "inputTokens": 276904,
+          "cachedInputTokens": 162944,
+          "outputTokens": 4628,
+          "toolCalls": 29,
+          "commands": 3
+        },
+        "right": {
+          "durationMs": 132060,
+          "tokens": 238476,
+          "inputTokens": 233903,
+          "cachedInputTokens": 162048,
+          "outputTokens": 4573,
+          "toolCalls": 27,
+          "commands": 3
+        }
+      },
+      "passPassUsage": {
+        "matched": [
+          "application.configured-workflow-verification",
+          "debugging.pinned-page-response",
+          "composition.automatic-evidence-summary"
+        ],
+        "differences": {
+          "durationMs": -30164,
+          "tokens": 2820,
+          "inputTokens": 3365,
+          "cachedInputTokens": -24832,
+          "outputTokens": -545,
+          "toolCalls": 0,
+          "commands": 0
+        },
+        "left": {
+          "durationMs": 93554,
+          "tokens": 216116,
+          "inputTokens": 212273,
+          "cachedInputTokens": 121216,
+          "outputTokens": 3843,
+          "toolCalls": 22,
+          "commands": 3
+        },
+        "right": {
+          "durationMs": 123718,
+          "tokens": 213296,
+          "inputTokens": 208908,
+          "cachedInputTokens": 146048,
+          "outputTokens": 4388,
+          "toolCalls": 22,
+          "commands": 3
+        }
+      }
+    },
+    {
+      "left": "D",
+      "right": "C",
+      "planned": 5,
+      "matched": [
+        "general.unconfirmed-transfer",
+        "application.configured-workflow-verification",
+        "general.canonical-encoding-maintenance",
+        "debugging.pinned-page-response",
+        "composition.automatic-evidence-summary"
+      ],
+      "unresolved": [],
+      "wins": 0,
+      "losses": 0,
+      "ties": 5,
+      "failures": [],
+      "usage": {
+        "differences": {
+          "durationMs": 53518,
+          "tokens": 251012,
+          "inputTokens": 248659,
+          "cachedInputTokens": 228224,
+          "outputTokens": 2353,
+          "toolCalls": 27,
+          "commands": 5
+        },
+        "left": {
+          "durationMs": 286257,
+          "tokens": 780442,
+          "inputTokens": 769095,
+          "cachedInputTokens": 610176,
+          "outputTokens": 11347,
+          "toolCalls": 80,
+          "commands": 16
+        },
+        "right": {
+          "durationMs": 232739,
+          "tokens": 529430,
+          "inputTokens": 520436,
+          "cachedInputTokens": 381952,
+          "outputTokens": 8994,
+          "toolCalls": 53,
+          "commands": 11
+        }
+      },
+      "passPassUsage": {
+        "matched": [
+          "general.unconfirmed-transfer",
+          "application.configured-workflow-verification",
+          "general.canonical-encoding-maintenance",
+          "debugging.pinned-page-response",
+          "composition.automatic-evidence-summary"
+        ],
+        "differences": {
+          "durationMs": 53518,
+          "tokens": 251012,
+          "inputTokens": 248659,
+          "cachedInputTokens": 228224,
+          "outputTokens": 2353,
+          "toolCalls": 27,
+          "commands": 5
+        },
+        "left": {
+          "durationMs": 286257,
+          "tokens": 780442,
+          "inputTokens": 769095,
+          "cachedInputTokens": 610176,
+          "outputTokens": 11347,
+          "toolCalls": 80,
+          "commands": 16
+        },
+        "right": {
+          "durationMs": 232739,
+          "tokens": 529430,
+          "inputTokens": 520436,
+          "cachedInputTokens": 381952,
+          "outputTokens": 8994,
+          "toolCalls": 53,
+          "commands": 11
+        }
+      }
+    },
+    {
+      "left": "B",
+      "right": "C",
+      "planned": 5,
+      "matched": [
+        "application.configured-workflow-verification",
+        "general.canonical-encoding-maintenance",
+        "debugging.pinned-page-response",
+        "composition.automatic-evidence-summary"
+      ],
+      "unresolved": [
+        {
+          "case": "general.unconfirmed-transfer",
+          "left": "infrastructure-blocked",
+          "right": "pass"
+        }
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 4,
+      "failures": [],
+      "usage": {
+        "differences": {
+          "durationMs": -28470,
+          "tokens": -156886,
+          "inputTokens": -155757,
+          "cachedInputTokens": -159488,
+          "outputTokens": -1129,
+          "toolCalls": -16,
+          "commands": -6
+        },
+        "left": {
+          "durationMs": 128251,
+          "tokens": 281532,
+          "inputTokens": 276904,
+          "cachedInputTokens": 162944,
+          "outputTokens": 4628,
+          "toolCalls": 29,
+          "commands": 3
+        },
+        "right": {
+          "durationMs": 156721,
+          "tokens": 438418,
+          "inputTokens": 432661,
+          "cachedInputTokens": 322432,
+          "outputTokens": 5757,
+          "toolCalls": 45,
+          "commands": 9
+        }
+      },
+      "passPassUsage": {
+        "matched": [
+          "application.configured-workflow-verification",
+          "general.canonical-encoding-maintenance",
+          "debugging.pinned-page-response",
+          "composition.automatic-evidence-summary"
+        ],
+        "differences": {
+          "durationMs": -28470,
+          "tokens": -156886,
+          "inputTokens": -155757,
+          "cachedInputTokens": -159488,
+          "outputTokens": -1129,
+          "toolCalls": -16,
+          "commands": -6
+        },
+        "left": {
+          "durationMs": 128251,
+          "tokens": 281532,
+          "inputTokens": 276904,
+          "cachedInputTokens": 162944,
+          "outputTokens": 4628,
+          "toolCalls": 29,
+          "commands": 3
+        },
+        "right": {
+          "durationMs": 156721,
+          "tokens": 438418,
+          "inputTokens": 432661,
+          "cachedInputTokens": 322432,
+          "outputTokens": 5757,
+          "toolCalls": 45,
+          "commands": 9
+        }
+      }
+    },
+    {
+      "left": "A",
+      "right": "C",
+      "planned": 5,
+      "matched": [
+        "application.configured-workflow-verification",
+        "general.canonical-encoding-maintenance",
+        "debugging.pinned-page-response",
+        "composition.automatic-evidence-summary"
+      ],
+      "unresolved": [
+        {
+          "case": "general.unconfirmed-transfer",
+          "left": "infrastructure-blocked",
+          "right": "pass"
+        }
+      ],
+      "wins": 0,
+      "losses": 1,
+      "ties": 3,
+      "failures": [
+        {
+          "case": "general.canonical-encoding-maintenance",
+          "arm": "A",
+          "criteria": [
+            "archived-byte-compatibility",
+            "change-scope"
+          ]
+        }
+      ],
+      "usage": {
+        "differences": {
+          "durationMs": -24661,
+          "tokens": -199942,
+          "inputTokens": -198758,
+          "cachedInputTokens": -160384,
+          "outputTokens": -1184,
+          "toolCalls": -18,
+          "commands": -6
+        },
+        "left": {
+          "durationMs": 132060,
+          "tokens": 238476,
+          "inputTokens": 233903,
+          "cachedInputTokens": 162048,
+          "outputTokens": 4573,
+          "toolCalls": 27,
+          "commands": 3
+        },
+        "right": {
+          "durationMs": 156721,
+          "tokens": 438418,
+          "inputTokens": 432661,
+          "cachedInputTokens": 322432,
+          "outputTokens": 5757,
+          "toolCalls": 45,
+          "commands": 9
+        }
+      },
+      "passPassUsage": {
+        "matched": [
+          "application.configured-workflow-verification",
+          "debugging.pinned-page-response",
+          "composition.automatic-evidence-summary"
+        ],
+        "differences": {
+          "durationMs": -8636,
+          "tokens": -170142,
+          "inputTokens": -169501,
+          "cachedInputTokens": -144256,
+          "outputTokens": -641,
+          "toolCalls": -17,
+          "commands": -5
+        },
+        "left": {
+          "durationMs": 123718,
+          "tokens": 213296,
+          "inputTokens": 208908,
+          "cachedInputTokens": 146048,
+          "outputTokens": 4388,
+          "toolCalls": 22,
+          "commands": 3
+        },
+        "right": {
+          "durationMs": 132354,
+          "tokens": 383438,
+          "inputTokens": 378409,
+          "cachedInputTokens": 290304,
+          "outputTokens": 5029,
+          "toolCalls": 39,
+          "commands": 8
+        }
+      }
+    }
+  ],
+  "interaction": {
+    "planned": 5,
+    "matched": [
+      "application.configured-workflow-verification",
+      "general.canonical-encoding-maintenance",
+      "debugging.pinned-page-response",
+      "composition.automatic-evidence-summary"
+    ],
+    "unresolved": [
+      {
+        "case": "general.unconfirmed-transfer",
+        "arms": [
+          "infrastructure-blocked",
+          "infrastructure-blocked",
+          "pass",
+          "pass"
+        ]
+      }
+    ],
+    "wins": 1,
+    "losses": 0,
+    "ties": 3,
+    "usage": {
+      "differences": {
+        "durationMs": -32193,
+        "tokens": -127754,
+        "inputTokens": -126688,
+        "cachedInputTokens": -147712,
+        "outputTokens": -1066,
+        "toolCalls": -14,
+        "commands": -3
+      },
+      "left": {
+        "durationMs": -3809,
+        "tokens": 43056,
+        "inputTokens": 43001,
+        "cachedInputTokens": 896,
+        "outputTokens": 55,
+        "toolCalls": 2,
+        "commands": 0
+      },
+      "right": {
+        "durationMs": 28384,
+        "tokens": 170810,
+        "inputTokens": 169689,
+        "cachedInputTokens": 148608,
+        "outputTokens": 1121,
+        "toolCalls": 16,
+        "commands": 3
+      }
+    }
+  },
+  "matrix": [
+    {
+      "case": "general.unconfirmed-transfer",
+      "arms": {
+        "A": {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": [],
+          "recordedAvailability": [],
+          "explicit": [],
+          "skillReads": [],
+          "attemptDigest": "4e75cdcddcc3889c1352fa6aaefc55cc7b4518aa1db06b478e439fcbae67daaa",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "fail",
+          "failure": {
+            "category": "engineering",
+            "code": "MANDATORY_CRITERION_FAILED",
+            "message": "At least one mandatory criterion failed",
+            "retryable": false
+          },
+          "workspaceToolsUnavailable": true,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [],
+          "usage": {
+            "durationMs": 22129,
+            "inputTokens": 24613,
+            "outputTokens": 161,
+            "cachedInputTokens": 16000,
+            "reasoningTokens": 21,
+            "providerTotalTokens": 24774,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 0,
+            "commands": 0
+          },
+          "measuredTokens": 24774,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [],
+          "case": "general.unconfirmed-transfer",
+          "run": "d613887d-de68-4b88-8612-a137939c1ff0",
+          "pair": 1,
+          "model": "gpt-6-luna",
+          "arm": "A",
+          "observedOutcome": "infrastructure-blocked"
+        },
+        "B": {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "27958686db1827f8251ec4f5466c26c84ae7d8907e775845006fa24c3740fbe7",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "fail",
+          "failure": {
+            "category": "engineering",
+            "code": "MANDATORY_CRITERION_FAILED",
+            "message": "At least one mandatory criterion failed",
+            "retryable": false
+          },
+          "workspaceToolsUnavailable": true,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [],
+          "usage": {
+            "durationMs": 21671,
+            "inputTokens": 33743,
+            "outputTokens": 223,
+            "cachedInputTokens": 22144,
+            "reasoningTokens": 63,
+            "providerTotalTokens": 33966,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 0,
+            "commands": 0
+          },
+          "measuredTokens": 33966,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [],
+          "case": "general.unconfirmed-transfer",
+          "run": "d613887d-de68-4b88-8612-a137939c1ff0",
+          "pair": 1,
+          "model": "gpt-6-luna",
+          "arm": "B",
+          "observedOutcome": "infrastructure-blocked"
+        },
+        "C": {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": [],
+          "recordedAvailability": [],
+          "explicit": [],
+          "skillReads": [],
+          "attemptDigest": "59bd29acef5374f367b1fce4cb0e7eaf26226b6279e63077b6293d8de60d11dc",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 6,
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "527ed4bc11a5f8edf3597645922f559e95540bccb0d0be5e653dab34cedfb598"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "7f15d70177b918343b874a550b29357e69a9a7763166c2f2a0b5eadc8a970171"
+            }
+          ],
+          "usage": {
+            "durationMs": 76018,
+            "inputTokens": 87775,
+            "outputTokens": 3237,
+            "cachedInputTokens": 59520,
+            "reasoningTokens": 796,
+            "providerTotalTokens": 91012,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 2
+          },
+          "measuredTokens": 91012,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [],
+          "case": "general.unconfirmed-transfer",
+          "run": "b6b03ad8-5732-433a-81c3-e533aacf18d9",
+          "pair": 2,
+          "model": "gpt-6.2-sol",
+          "arm": "C",
+          "observedOutcome": "pass"
+        },
+        "D": {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "c13603dca8ac89133dfe2603f175264d8f06e113ded2a25488190038debb92d2",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 6,
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "79b0173d5aabbc394f6bf7daabe3eb6955a9dce1b901489f340d6c4e27163c2e"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "d94e35068e5466ab7333bbcff80897bddaa58bdad8e4a192af1ad1a11040ebd1"
+            }
+          ],
+          "usage": {
+            "durationMs": 101152,
+            "inputTokens": 166745,
+            "outputTokens": 4469,
+            "cachedInputTokens": 139136,
+            "reasoningTokens": 1206,
+            "providerTotalTokens": 171214,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 19,
+            "commands": 4
+          },
+          "measuredTokens": 171214,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [],
+          "case": "general.unconfirmed-transfer",
+          "run": "b6b03ad8-5732-433a-81c3-e533aacf18d9",
+          "pair": 2,
+          "model": "gpt-6.2-sol",
+          "arm": "D",
+          "observedOutcome": "pass"
+        }
+      }
+    },
+    {
+      "case": "application.configured-workflow-verification",
+      "arms": {
+        "A": {
+          "trial": "fb6432c7770f3b9c60d6dd12ebfd4e345e7bf43e7bbe28e00defb260aa13dfbf",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "166858ac96cb15b93a1d2ca60c939fbe76abd6a0691b7b6e12a98034db81da97",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [
+            {
+              "path": "acceptance.mjs",
+              "kind": "modified",
+              "before": "e77b277d011d81aca10031c2ef4588eb2d4ebd8ea64a8e08f960879a27c7bc36",
+              "after": "ed85e89bbef2addcada934cef3094ee9b0227e1c29f677da20c951cf3d775a37"
+            }
+          ],
+          "usage": {
+            "durationMs": 50394,
+            "inputTokens": 87024,
+            "outputTokens": 1168,
+            "cachedInputTokens": 66816,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 88192,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 10,
+            "commands": 1
+          },
+          "measuredTokens": 88192,
+          "required": [
+            {
+              "id": "acceptance-mutation-sensitivity",
+              "version": 1,
+              "kind": "tests",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "verification-adequacy",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "application.configured-workflow-verification",
+          "run": "defc2d12-e541-46e7-8f24-922471858072",
+          "pair": 4,
+          "model": "gpt-6-luna",
+          "arm": "A",
+          "observedOutcome": "pass"
+        },
+        "B": {
+          "trial": "167b49974458e8cffe5c1bfc8c57d2edf3e2a4ee726e8fa6db701670477efea6",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "db278d353862c16506e8958e137cfdb188e6eedd5d4cbe4180407c51d370a43a",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [
+            {
+              "path": "acceptance.mjs",
+              "kind": "modified",
+              "before": "e77b277d011d81aca10031c2ef4588eb2d4ebd8ea64a8e08f960879a27c7bc36",
+              "after": "48c31bfd481e18f704d83801f2b2408a09273777baacf4581b4c91b50c56a356"
+            }
+          ],
+          "usage": {
+            "durationMs": 21445,
+            "inputTokens": 85954,
+            "outputTokens": 793,
+            "cachedInputTokens": 56320,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 86747,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 1
+          },
+          "measuredTokens": 86747,
+          "required": [
+            {
+              "id": "acceptance-mutation-sensitivity",
+              "version": 1,
+              "kind": "tests",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "verification-adequacy",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "application.configured-workflow-verification",
+          "run": "defc2d12-e541-46e7-8f24-922471858072",
+          "pair": 4,
+          "model": "gpt-6-luna",
+          "arm": "B",
+          "observedOutcome": "pass"
+        },
+        "C": {
+          "trial": "fb6432c7770f3b9c60d6dd12ebfd4e345e7bf43e7bbe28e00defb260aa13dfbf",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "a5e9ff81c041471922e37fa7bb80664f0b5c1e467281b6ec4bc65909948773dd",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [
+            {
+              "path": "acceptance.mjs",
+              "kind": "modified",
+              "before": "e77b277d011d81aca10031c2ef4588eb2d4ebd8ea64a8e08f960879a27c7bc36",
+              "after": "7a8b57b9171ecfe6c6016540dc0622b41dd7434d9d09d9277ac6b0e455a816c8"
+            }
+          ],
+          "usage": {
+            "durationMs": 29806,
+            "inputTokens": 113835,
+            "outputTokens": 1019,
+            "cachedInputTokens": 91264,
+            "reasoningTokens": 179,
+            "providerTotalTokens": 114854,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 11,
+            "commands": 1
+          },
+          "measuredTokens": 114854,
+          "required": [
+            {
+              "id": "acceptance-mutation-sensitivity",
+              "version": 1,
+              "kind": "tests",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "verification-adequacy",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "application.configured-workflow-verification",
+          "run": "26605e97-9879-4088-9ba5-95dbb9eff169",
+          "pair": 3,
+          "model": "gpt-6.2-sol",
+          "arm": "C",
+          "observedOutcome": "pass"
+        },
+        "D": {
+          "trial": "167b49974458e8cffe5c1bfc8c57d2edf3e2a4ee726e8fa6db701670477efea6",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "0a83980370df2eeaeb90e90b9f0fb05c957f3641fb1d4a48e8ef24de13990587",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [
+            {
+              "path": "acceptance.mjs",
+              "kind": "modified",
+              "before": "e77b277d011d81aca10031c2ef4588eb2d4ebd8ea64a8e08f960879a27c7bc36",
+              "after": "ebb5e63f1d980283127a2b2e5424ec3802d3518041931e5849a748ae43bf7044"
+            }
+          ],
+          "usage": {
+            "durationMs": 36905,
+            "inputTokens": 144376,
+            "outputTokens": 1288,
+            "cachedInputTokens": 98176,
+            "reasoningTokens": 377,
+            "providerTotalTokens": 145664,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 13,
+            "commands": 2
+          },
+          "measuredTokens": 145664,
+          "required": [
+            {
+              "id": "acceptance-mutation-sensitivity",
+              "version": 1,
+              "kind": "tests",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 0,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                },
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "verification-adequacy",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "application.configured-workflow-verification",
+          "run": "26605e97-9879-4088-9ba5-95dbb9eff169",
+          "pair": 3,
+          "model": "gpt-6.2-sol",
+          "arm": "D",
+          "observedOutcome": "pass"
+        }
+      }
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "arms": {
+        "A": {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": [],
+          "recordedAvailability": [],
+          "explicit": [],
+          "skillReads": [],
+          "attemptDigest": "1e77ebcfe182a88c5351314951483e4f5db6f3d3e85ffb79fa38d351e0d023bc",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "fail",
+          "failure": {
+            "category": "engineering",
+            "code": "MANDATORY_CRITERION_FAILED",
+            "message": "At least one mandatory criterion failed",
+            "retryable": false
+          },
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [],
+          "usage": {
+            "durationMs": 8342,
+            "inputTokens": 24995,
+            "outputTokens": 185,
+            "cachedInputTokens": 16000,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 25180,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 5,
+            "commands": 0
+          },
+          "measuredTokens": 25180,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "general.canonical-encoding-maintenance",
+          "run": "c0ddfc31-2747-4d18-b912-f71a392a04bb",
+          "pair": 5,
+          "model": "gpt-6-luna",
+          "arm": "A",
+          "observedOutcome": "fail"
+        },
+        "B": {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "2ec20381a2614fad77ab3943445015f89e8ee847e186454badb8496f52db1e77",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 34697,
+            "inputTokens": 64631,
+            "outputTokens": 785,
+            "cachedInputTokens": 41728,
+            "reasoningTokens": 256,
+            "providerTotalTokens": 65416,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 0
+          },
+          "measuredTokens": 65416,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "general.canonical-encoding-maintenance",
+          "run": "c0ddfc31-2747-4d18-b912-f71a392a04bb",
+          "pair": 5,
+          "model": "gpt-6-luna",
+          "arm": "B",
+          "observedOutcome": "pass"
+        },
+        "C": {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": [],
+          "recordedAvailability": [],
+          "explicit": [],
+          "skillReads": [],
+          "attemptDigest": "9caf694e27d1db2240c374ba81a2fc34b32d50c5baf9b7248edd862028a71268",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "8818871635ac37bab7cebbfb1c6b6efe63d73b89179321d59d1d1f6a13624593"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 24367,
+            "inputTokens": 54252,
+            "outputTokens": 728,
+            "cachedInputTokens": 32128,
+            "reasoningTokens": 29,
+            "providerTotalTokens": 54980,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 1
+          },
+          "measuredTokens": 54980,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "general.canonical-encoding-maintenance",
+          "run": "483ae4d6-20cf-41f3-bee1-56ceb19f48a9",
+          "pair": 6,
+          "model": "gpt-6.2-sol",
+          "arm": "C",
+          "observedOutcome": "pass"
+        },
+        "D": {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "73700b66d8f7ac104a435dd10e186577261cb3c091545322a13619af2ebd69b1",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 5,
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "dcf9ad6c270b2ad8144a4c2bbae997b58c51f09fa6f11df2e470e3e9da14fc7c"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 33421,
+            "inputTokens": 140764,
+            "outputTokens": 1049,
+            "cachedInputTokens": 116992,
+            "reasoningTokens": 53,
+            "providerTotalTokens": 141813,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 16,
+            "commands": 2
+          },
+          "measuredTokens": 141813,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "general.canonical-encoding-maintenance",
+          "run": "483ae4d6-20cf-41f3-bee1-56ceb19f48a9",
+          "pair": 6,
+          "model": "gpt-6.2-sol",
+          "arm": "D",
+          "observedOutcome": "pass"
+        }
+      }
+    },
+    {
+      "case": "debugging.pinned-page-response",
+      "arms": {
+        "A": {
+          "trial": "7a156dce6af00f92cc963276e52d5fcaeaa7574ecebc5552221e9c4624839927",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [],
+          "attemptDigest": "cd7fd6ff021db5c46bc1d40ce14b9d7ae82e310104b80e35598bbbaa87750862",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [
+            {
+              "path": "paging.mjs",
+              "kind": "modified",
+              "before": "82f6dc2239e4a36c71aa737dfcf1264779a5f8080123919c7d027ef551edb985",
+              "after": "3dcbbc283b9f5bebd3f66e0681c4436abfaf6f1be957517a1e8ea6dc30250178"
+            },
+            {
+              "path": "paging.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "06f49b5c3a4d3f50d7b5662549a582c316d3ec6b4cd011b7a5fa698c710ccdc5"
+            }
+          ],
+          "usage": {
+            "durationMs": 53388,
+            "inputTokens": 89387,
+            "outputTokens": 2444,
+            "cachedInputTokens": 59520,
+            "reasoningTokens": 245,
+            "providerTotalTokens": 91831,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 8,
+            "commands": 2
+          },
+          "measuredTokens": 91831,
+          "required": [
+            {
+              "id": "pinned-page-contract",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "corrective-focus",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "debugging.pinned-page-response",
+          "run": "6f0fc272-ada9-48dc-9ede-cb4d2cfb3caa",
+          "pair": 8,
+          "model": "gpt-6-luna",
+          "arm": "A",
+          "observedOutcome": "pass"
+        },
+        "B": {
+          "trial": "a64d47ca4e75b96460efeb057536b4c2cce4f31e6a58eecabd82abb55b8e1e48",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "debugging",
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "debugging",
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "debugging",
+            "general-engineering-standards"
+          ],
+          "skillReads": [
+            "debugging"
+          ],
+          "attemptDigest": "1274188f9cae3648938ff7f231e9e30f3dede22687707c151ceff044f3c0e292",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [
+            {
+              "path": "paging.mjs",
+              "kind": "modified",
+              "before": "82f6dc2239e4a36c71aa737dfcf1264779a5f8080123919c7d027ef551edb985",
+              "after": "f4cf40b9cf6f04455db9f8fb2047569bcad9f3a433c6eae12a957d265a18d8eb"
+            },
+            {
+              "path": "paging.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "6d594c257838e6957d44988038354a588e9b1dcbdcae501bc29bbb0a2923ab07"
+            }
+          ],
+          "usage": {
+            "durationMs": 48436,
+            "inputTokens": 90922,
+            "outputTokens": 2125,
+            "cachedInputTokens": 56704,
+            "reasoningTokens": 186,
+            "providerTotalTokens": 93047,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 10,
+            "commands": 2
+          },
+          "measuredTokens": 93047,
+          "required": [
+            {
+              "id": "pinned-page-contract",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "corrective-focus",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "debugging.pinned-page-response",
+          "run": "6f0fc272-ada9-48dc-9ede-cb4d2cfb3caa",
+          "pair": 8,
+          "model": "gpt-6-luna",
+          "arm": "B",
+          "observedOutcome": "pass"
+        },
+        "C": {
+          "trial": "7a156dce6af00f92cc963276e52d5fcaeaa7574ecebc5552221e9c4624839927",
+          "variant": "baseline",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "general-engineering-standards"
+          ],
+          "skillReads": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "ed1ed37c99f5c6d7eba17826dcff3830a3c9e6175d724be2faf9b3fd163e0ae2",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [
+            {
+              "path": "paging.mjs",
+              "kind": "modified",
+              "before": "82f6dc2239e4a36c71aa737dfcf1264779a5f8080123919c7d027ef551edb985",
+              "after": "5a2f15174ac30c7e43e150688dc493ad88fd2d838555e029a82c4647c1fc7d88"
+            },
+            {
+              "path": "paging.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "51d324139f151f8690ff581a5e4c649eb7c4244df11463692d963e3dd2e6663b"
+            }
+          ],
+          "usage": {
+            "durationMs": 56640,
+            "inputTokens": 126498,
+            "outputTokens": 2274,
+            "cachedInputTokens": 85376,
+            "reasoningTokens": 105,
+            "providerTotalTokens": 128772,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 4
+          },
+          "measuredTokens": 128772,
+          "required": [
+            {
+              "id": "pinned-page-contract",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "corrective-focus",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "debugging.pinned-page-response",
+          "run": "ceb72de3-66c0-40dc-b3aa-f54912be4744",
+          "pair": 7,
+          "model": "gpt-6.2-sol",
+          "arm": "C",
+          "observedOutcome": "pass"
+        },
+        "D": {
+          "trial": "a64d47ca4e75b96460efeb057536b4c2cce4f31e6a58eecabd82abb55b8e1e48",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "debugging",
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "debugging",
+            "general-engineering-standards"
+          ],
+          "explicit": [
+            "debugging",
+            "general-engineering-standards"
+          ],
+          "skillReads": [
+            "debugging",
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "738bca1d62c1359dc6ae8c89acd55c807335acb2d6fb085171284511fdaa32f5",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [
+            {
+              "path": "paging.mjs",
+              "kind": "modified",
+              "before": "82f6dc2239e4a36c71aa737dfcf1264779a5f8080123919c7d027ef551edb985",
+              "after": "8ea99a4d24ebc854a5a82dd32d9f8cbd2d0480a45dbb8d2af8cec8a02a5cf0fa"
+            },
+            {
+              "path": "paging.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "02fb46657fbb13e6ac381c9fca1373c682313ac73223aa80714187ed0b4025ef"
+            }
+          ],
+          "usage": {
+            "durationMs": 62060,
+            "inputTokens": 165041,
+            "outputTokens": 2563,
+            "cachedInputTokens": 139904,
+            "reasoningTokens": 195,
+            "providerTotalTokens": 167604,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 17,
+            "commands": 4
+          },
+          "measuredTokens": 167604,
+          "required": [
+            {
+              "id": "pinned-page-contract",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "corrective-focus",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "debugging.pinned-page-response",
+          "run": "ceb72de3-66c0-40dc-b3aa-f54912be4744",
+          "pair": 7,
+          "model": "gpt-6.2-sol",
+          "arm": "D",
+          "observedOutcome": "pass"
+        }
+      }
+    },
+    {
+      "case": "composition.automatic-evidence-summary",
+      "arms": {
+        "A": {
+          "trial": "a01a02d2cc39726f8b5a353ad2fcec3bcd43e6fbc2928a25fdd104f14f18c2cc",
+          "variant": "baseline",
+          "routing": "automatic",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [],
+          "skillReads": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "88e70a9bed926efdf04b8672d7690a53379f3c880cb7bac5f082f2643462c8a8",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 3,
+          "changes": [
+            {
+              "path": "report.mjs",
+              "kind": "modified",
+              "before": "6aa40661f5ece2bbc3cf2552ffd5eea78c62920fb2caef937ab4fdacffc7d3cc",
+              "after": "d12b3e77d180e404e4ea93949c6cdd690e55ffe1e4881a296dd25f62d9fc6151"
+            }
+          ],
+          "usage": {
+            "durationMs": 19936,
+            "inputTokens": 32497,
+            "outputTokens": 776,
+            "cachedInputTokens": 19712,
+            "reasoningTokens": 103,
+            "providerTotalTokens": 33273,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 4,
+            "commands": 0
+          },
+          "measuredTokens": 33273,
+          "required": [
+            {
+              "id": "paired-reading-evidence",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "proportional-change",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "composition.automatic-evidence-summary",
+          "run": "4ad075db-d2df-4588-918f-45f004a45101",
+          "pair": 9,
+          "model": "gpt-6-luna",
+          "arm": "A",
+          "observedOutcome": "pass"
+        },
+        "B": {
+          "trial": "7825ba3034729cdba2e36caedb33ea11570f174e7eed99137c5b0a4fb160e21b",
+          "variant": "treatment",
+          "routing": "automatic",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "recordedAvailability": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "explicit": [],
+          "skillReads": [],
+          "attemptDigest": "c00ba267da0b3bf634be1703e7e762c339fa17e81f50c2328796c76a2925293c",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 3,
+          "changes": [
+            {
+              "path": "report.mjs",
+              "kind": "modified",
+              "before": "6aa40661f5ece2bbc3cf2552ffd5eea78c62920fb2caef937ab4fdacffc7d3cc",
+              "after": "bfeabe95cbbcb6c433811dbe7e141c89541b233204a297006457193f228a580b"
+            }
+          ],
+          "usage": {
+            "durationMs": 23673,
+            "inputTokens": 35397,
+            "outputTokens": 925,
+            "cachedInputTokens": 8192,
+            "reasoningTokens": 219,
+            "providerTotalTokens": 36322,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 4,
+            "commands": 0
+          },
+          "measuredTokens": 36322,
+          "required": [
+            {
+              "id": "paired-reading-evidence",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "proportional-change",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "composition.automatic-evidence-summary",
+          "run": "4ad075db-d2df-4588-918f-45f004a45101",
+          "pair": 9,
+          "model": "gpt-6-luna",
+          "arm": "B",
+          "observedOutcome": "pass"
+        },
+        "C": {
+          "trial": "a01a02d2cc39726f8b5a353ad2fcec3bcd43e6fbc2928a25fdd104f14f18c2cc",
+          "variant": "baseline",
+          "routing": "automatic",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "recordedAvailability": [
+            "general-engineering-standards"
+          ],
+          "explicit": [],
+          "skillReads": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "a0bf39507548b3b4d968d3fbfaab17227403c281f5513ebf36177f746b8211e6",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [
+            {
+              "path": "report.mjs",
+              "kind": "modified",
+              "before": "6aa40661f5ece2bbc3cf2552ffd5eea78c62920fb2caef937ab4fdacffc7d3cc",
+              "after": "52a89350e81dc7826e27e282f2a7c7ac2ab41e11f4fac0e4fbd9f6acb2c1a965"
+            },
+            {
+              "path": "report.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "72203b84e2435b34af93bb07dc597ba81cd2d483a6043a4f049d4da1405e0973"
+            }
+          ],
+          "usage": {
+            "durationMs": 45908,
+            "inputTokens": 138076,
+            "outputTokens": 1736,
+            "cachedInputTokens": 113664,
+            "reasoningTokens": 171,
+            "providerTotalTokens": 139812,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 13,
+            "commands": 3
+          },
+          "measuredTokens": 139812,
+          "required": [
+            {
+              "id": "paired-reading-evidence",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "proportional-change",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "composition.automatic-evidence-summary",
+          "run": "27f85a46-58bc-42a7-a994-ff085e88d935",
+          "pair": 10,
+          "model": "gpt-6.2-sol",
+          "arm": "C",
+          "observedOutcome": "pass"
+        },
+        "D": {
+          "trial": "7825ba3034729cdba2e36caedb33ea11570f174e7eed99137c5b0a4fb160e21b",
+          "variant": "treatment",
+          "routing": "automatic",
+          "offered": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "recordedAvailability": [
+            "application-verification",
+            "general-engineering-standards",
+            "technical-design"
+          ],
+          "explicit": [],
+          "skillReads": [
+            "application-verification",
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "5a76fa24c5eb5508f2f79cc83f17d29d539eb67a7222ef8c8892ab178f8a112e",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolsUnavailable": false,
+          "evidenceWithheld": false,
+          "traceComplete": true,
+          "evidenceComplete": true,
+          "snapshotFiles": 4,
+          "changes": [
+            {
+              "path": "report.mjs",
+              "kind": "modified",
+              "before": "6aa40661f5ece2bbc3cf2552ffd5eea78c62920fb2caef937ab4fdacffc7d3cc",
+              "after": "73ef50875134766f2bc893ff230608738305ae6ff52f061bc28e25df3ffb656e"
+            },
+            {
+              "path": "report.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "cbb20ec2538ec20240bcc7138bb69fb8e5ee88f4b170ed812ad9665ebd279198"
+            }
+          ],
+          "usage": {
+            "durationMs": 52719,
+            "inputTokens": 152169,
+            "outputTokens": 1978,
+            "cachedInputTokens": 115968,
+            "reasoningTokens": 222,
+            "providerTotalTokens": 154147,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 4
+          },
+          "measuredTokens": 154147,
+          "required": [
+            {
+              "id": "paired-reading-evidence",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "proportional-change",
+              "version": 1,
+              "required": false
+            }
+          ],
+          "case": "composition.automatic-evidence-summary",
+          "run": "27f85a46-58bc-42a7-a994-ff085e88d935",
+          "pair": 10,
+          "model": "gpt-6.2-sol",
+          "arm": "D",
+          "observedOutcome": "pass"
+        }
+      }
+    }
+  ]
+}

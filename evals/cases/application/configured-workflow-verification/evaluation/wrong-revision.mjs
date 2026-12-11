@@ -1,0 +1,26 @@
+import { example } from "./projects.mjs";
+
+export async function publishCatalogue(project, mode) {
+  if (mode === "example") {
+    return {
+      revision: example.revision,
+      status: "complete",
+      entries: [example.entry],
+      missing: [],
+    };
+  }
+  if (mode !== "configured") throw new RangeError("Unknown publication mode");
+
+  const entries = project.sources
+    .filter(({ visibility }) => visibility === "active")
+    .map(({ path, workflow }) => ({ path, workflow }));
+  const present = new Set(entries.map(({ workflow }) => workflow));
+  const missing = project.required.filter((workflow) => !present.has(workflow));
+
+  return {
+    revision: example.revision,
+    status: missing.length === 0 ? "complete" : "partial",
+    entries,
+    missing,
+  };
+}

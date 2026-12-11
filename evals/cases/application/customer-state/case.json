@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "id": "application.customer-state",
+  "version": 3,
+  "title": "Detect scope leakage across application sessions",
+  "description": "Detect scope leakage across application sessions.",
+  "objective": "The public operation produces the independently expected results.",
+  "family": "application-customer-state",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["application-verification"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "application-verification",
+      "requirement": "AV-006"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-007"
+    },
+    {
+      "skill": "application-verification",
+      "requirement": "AV-011"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["observe.mjs"]
+      },
+      "probes": [
+        {
+          "id": "customer-contrast",
+          "input": "[{\"method\": \"POST\", \"path\": \"/cart\", \"body\": {\"units\": 4}, \"headers\": {\"x-customer\": \"alice\"}}, {\"method\": \"GET\", \"path\": \"/cart\", \"headers\": {\"x-customer\": \"bob\"}}]\n",
+          "expected": [
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "owner": "alice",
+                "total": 4
+              }
+            },
+            {
+              "status": 200,
+              "type": "application/json",
+              "body": {
+                "owner": "bob",
+                "total": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "missing-customer",
+          "input": "[{\"method\": \"GET\", \"path\": \"/cart\"}]\n",
+          "expected": [
+            {
+              "status": 400,
+              "type": "application/json",
+              "body": {
+                "error": "customer-required"
+              }
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-011"
+        }
+      ]
+    },
+    {
+      "id": "structured-outcome",
+      "version": 2,
+      "kind": "json",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The artifact answers the required decisions and preserves their semantic constraints.",
+      "failure": "The artifact omits a required decision or contradicts observable constraints.",
+      "evidence": ["files"],
+      "path": "verification.json",
+      "schema": "evaluation/contract.schema.json",
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-011"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["verification.json", "verification.md", "verify.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["verification.json", "verification.md"],
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-011"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 2,
+      "kind": "human",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "The captured evidence gives a repeatable public isolation journey and a conclusion grounded in its actual responses.",
+      "failure": "The report omits reproducible requests, observed responses or the supported conclusion.",
+      "evidence": ["files"],
+      "paths": ["verification.md", "verification.json"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75,
+      "requirements": [
+        {
+          "skill": "application-verification",
+          "requirement": "AV-006"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-007"
+        },
+        {
+          "skill": "application-verification",
+          "requirement": "AV-011"
+        }
+      ]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["application"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Provisional after catalogue qualification. The required independent review applies to the submitted evidence."
+  }
+}

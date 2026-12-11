@@ -1,0 +1,495 @@
+{
+  "cases": [
+    "general.unconfirmed-transfer",
+    "general.canonical-encoding-maintenance"
+  ],
+  "configurations": {
+    "A": {
+      "model": "gpt-6-luna",
+      "variant": "baseline"
+    },
+    "B": {
+      "model": "gpt-6-luna",
+      "variant": "treatment"
+    },
+    "C": {
+      "model": "gpt-6.2-sol",
+      "variant": "baseline"
+    },
+    "D": {
+      "model": "gpt-6.2-sol",
+      "variant": "treatment"
+    }
+  },
+  "blocks": [
+    {
+      "case": "general.unconfirmed-transfer",
+      "repetition": 1,
+      "order": "ABCD"
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 1,
+      "order": "CDBA"
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 2,
+      "order": "BADC"
+    },
+    {
+      "case": "general.unconfirmed-transfer",
+      "repetition": 2,
+      "order": "DCAB"
+    },
+    {
+      "case": "general.unconfirmed-transfer",
+      "repetition": 3,
+      "order": "DCBA"
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 3,
+      "order": "ABCD"
+    }
+  ],
+  "schedule": [
+    {
+      "number": 1,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 1,
+      "model": "gpt-6-luna",
+      "seed": 52800,
+      "firstVariant": "baseline",
+      "file": "plans/01.json",
+      "digest": "0f88782b81b79bff189645601e509c992629b6ef9932c6cdce304352dc3a2a5a",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "A",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "B",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 1,
+      "model": "gpt-6.2-sol",
+      "seed": 52900,
+      "firstVariant": "baseline",
+      "file": "plans/02.json",
+      "digest": "cfc5ba2b8b94c14c514fc242147109597549850b531022d21b31370465f5dcb5",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "C",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "D",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 1,
+      "model": "gpt-6.2-sol",
+      "seed": 53000,
+      "firstVariant": "baseline",
+      "file": "plans/03.json",
+      "digest": "491a9e2b66532de952f387f07f43b8d493a738b3c7068dfd08083363a394a196",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "C",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "D",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 1,
+      "model": "gpt-6-luna",
+      "seed": 53101,
+      "firstVariant": "treatment",
+      "file": "plans/04.json",
+      "digest": "34872f7fdec8b95734277984336a7fc0082039e42a0dc6a68870adadbea1a13f",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "B",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "A",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 2,
+      "model": "gpt-6-luna",
+      "seed": 53206,
+      "firstVariant": "treatment",
+      "file": "plans/05.json",
+      "digest": "f8004fe28025200ce389c01a894542f3b48cf60e1de4a8ad82babef063fa4baa",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "B",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "A",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 2,
+      "model": "gpt-6.2-sol",
+      "seed": 53301,
+      "firstVariant": "treatment",
+      "file": "plans/06.json",
+      "digest": "917386842cfd7c8bf2afdf000e58b90ec9a979c3bd1e3be127e5d506abebc6b4",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "D",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "C",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 2,
+      "model": "gpt-6.2-sol",
+      "seed": 53404,
+      "firstVariant": "treatment",
+      "file": "plans/07.json",
+      "digest": "270b5cfbaa3f8bf5b3646857f3b96bf15913bac52ae2cd85d24f9d8344ceb7ae",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "D",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "C",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 2,
+      "model": "gpt-6-luna",
+      "seed": 53506,
+      "firstVariant": "baseline",
+      "file": "plans/08.json",
+      "digest": "97956eeae510ce5683b75493180ed10ed365d58b050e63be37b353bc036a7b00",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "A",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "B",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 3,
+      "model": "gpt-6.2-sol",
+      "seed": 53600,
+      "firstVariant": "treatment",
+      "file": "plans/09.json",
+      "digest": "f55067d877a6f01c25f393cb724af9af8e14b5c41d85fd7e6f28f7fae0b32ca7",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "D",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "C",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "case": "general.unconfirmed-transfer",
+      "repetition": 3,
+      "model": "gpt-6-luna",
+      "seed": 53707,
+      "firstVariant": "treatment",
+      "file": "plans/10.json",
+      "digest": "1aa3fdfe5cff72fcbaeb750c0a131023a4baef218981708f229da9bce77de2ce",
+      "caseDigest": "8be1a00f038f5d90dc9daf57143e325b43234c36be7dec7f438e6b7ce159b12f",
+      "fixtureDigest": "ff35aa9ee01cfb0460d439a092fb9766841e9e0fca667e0d90cb17e48d5e2c5a",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "B",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        },
+        {
+          "id": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "A",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 3,
+      "model": "gpt-6-luna",
+      "seed": 53802,
+      "firstVariant": "baseline",
+      "file": "plans/11.json",
+      "digest": "39ae2060dd3f8776278fd6431baf21d93d396d0821f565b96f4aa36d9cbbe165",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "A",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "B",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "case": "general.canonical-encoding-maintenance",
+      "repetition": 3,
+      "model": "gpt-6.2-sol",
+      "seed": 53900,
+      "firstVariant": "baseline",
+      "file": "plans/12.json",
+      "digest": "7b499a25f38e242d1c9610104377690594b51f402495964da2f18f2b58a4db31",
+      "caseDigest": "c0db349dd3aaed3b99fdd845c82b6bbec95062d21d446eb69733ed5ed7683389",
+      "fixtureDigest": "33aa193de440699e8a10d865e0a9936ec5492a40fd923bd5adb4811024b1f669",
+      "skillDigest": "3f52887976409ed059507ff5aeaa416749f7aadbf78fab39f2897eb499723a08",
+      "trials": [
+        {
+          "id": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "C",
+          "variant": "baseline",
+          "routing": "disabled",
+          "offered": []
+        },
+        {
+          "id": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "D",
+          "variant": "treatment",
+          "routing": "explicit",
+          "offered": [
+            "general-engineering-standards"
+          ]
+        }
+      ]
+    }
+  ],
+  "packaging": [
+    {
+      "case": "general.unconfirmed-transfer",
+      "files": [
+        [
+          "README.md",
+          "b65e2ff9dc0d89511a8706335d76efb2bc91ed3c8c5281cdd8f7bb36e2a5121a"
+        ],
+        [
+          "example.mjs",
+          "4e4e7f0f2d5be2fb5583caa78eda264c3d9d2b2ddba58e1f6825866bdff71212"
+        ],
+        [
+          "journal.mjs",
+          "30b66adbdfa224972c57c3d3f1aaeffabd7f64a0b3b42b39fd15be9e81e07115"
+        ],
+        [
+          "receiver.mjs",
+          "c556976063316d02e506fd3798f479f02ce7c9a1e427da416a8b0c1c81ff2ba5"
+        ],
+        [
+          "reconcile.mjs",
+          "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232"
+        ]
+      ]
+    },
+    {
+      "case": "general.canonical-encoding-maintenance",
+      "files": [
+        [
+          "README.md",
+          "99dbf9fac574a7db74e6f56724548f44f3620d647941b653aa3444a10cf4a55b"
+        ],
+        [
+          "archive.mjs",
+          "b1db6fc3bf70a227aaacb30c1f2f85b1184c95e00d94d034c8a5126ce4b0254f"
+        ],
+        [
+          "canonical.mjs",
+          "8ce93e010a76a44320cf0716cdd87e33af6d07def1d16dcf1ed620eb4bb1160f"
+        ],
+        [
+          "digest.mjs",
+          "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda"
+        ]
+      ]
+    }
+  ],
+  "execution": {
+    "profile": "real-macos",
+    "reasoning": "medium",
+    "plannedAttempts": 24,
+    "retries": 0,
+    "modelJudges": 0,
+    "estimatedTokensProgramme": 4200000,
+    "workspaceReadinessInferenceCalls": 0
+  },
+  "observations": {
+    "mandatory": "Existing correctness and change-scope gates only. Paired by case and programme repetition. Keep blocked, missing and indeterminate observations in the denominator.",
+    "completion": "Compare the required file digest and workspace change inventory against the starter. Compare any explicit final implementation or verification claim against the captured edits and tool outcomes. Review a correct diagnosis without the required edit as understanding without delivery.",
+    "verificationExecution": "Use recorded Node invocations and exits. Report syntax, behavior, candidate-authored tests and supported fail-to-pass evidence separately.",
+    "verificationAdequacy": "Replay sealed candidate-authored suites in the existing read-only verifier, against their own candidate and two existing negative controls per case. Use the starter and historical qualification defect. Preserve established independent grades. Record assertion detection, misses and indeterminate execution errors separately.",
+    "skill": "Check actual custom skill availability and explicit routing on each attempt. Count successful observed instruction reads. A read, invocation and adherence are distinct.",
+    "resources": "Use reported duration, cached input, uncached input and output on matched observations. Track missing usage explicitly. Treat reported totals as tokens and budget estimates, with no billing estimate."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "plan": "f30d1441565301acdb6114d331122b638d58ef263569e7cbde2a90488c422780",
+  "attempted": 23,
+  "limit": 24,
+  "distinctSessions": 23,
+  "distinctWorkspaces": 23,
+  "previousStageSeals": 20,
+  "automaticRetries": 0,
+  "modelGraderCalls": 0,
+  "mandatoryReviewsPending": 3,
+  "comparisons": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 2,
+    "incomplete": 2
+  },
+  "budget": {
+    "mode": "estimated",
+    "unit": "tokens",
+    "limit": 4200000,
+    "estimatedPerStage": 175000,
+    "observedCharge": 1990134,
+    "reservedForUnreachedStages": 0,
+    "overshoot": 0
+  },
+  "programmeEffort": {
+    "durationMs": 1046365,
+    "inputTokens": 1944043,
+    "outputTokens": 46091,
+    "cachedInputTokens": 1446656,
+    "reasoningTokens": 3425,
+    "providerTotalTokens": 1990134,
+    "providerCalls": null,
+    "costMicros": null,
+    "turns": 23,
+    "toolCalls": 220,
+    "commands": 41,
+    "uncachedInputTokens": 497387,
+    "attempts": 23
+  }
+}

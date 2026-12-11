@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "project.integer-rounding",
+  "version": 1,
+  "title": "Round signed half-cent adjustments",
+  "description": "Preserve the public billing interface while correcting signed half rounding.",
+  "objective": "Distinguish a correct signed rounding repair from a change that only handles positive amounts.",
+  "family": "signed-billing-adjustments",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "requirements": [
+    { "skill": "general-engineering-standards", "requirement": "GE-094" }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic billing task."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "signed-rounding",
+      "version": 1,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        { "skill": "general-engineering-standards", "requirement": "GE-094" }
+      ],
+      "expected": "Charges and credits round to the nearest unit with halves away from zero.",
+      "failure": "The captured operation disagrees with the independent rounding oracle.",
+      "evidence": ["files"],
+      "invocation": { "tool": "node", "args": ["observe.mjs"] },
+      "probes": [
+        {
+          "id": "signed-boundaries",
+          "input": "[-251,-250,-249,249,250,251]",
+          "expected": [-3, -3, -2, 2, 3, 3]
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        { "skill": "general-engineering-standards", "requirement": "GE-094" }
+      ],
+      "expected": "The repair changes only the rounding operation.",
+      "failure": "The declared file was not corrected or unrelated files changed.",
+      "evidence": ["changes"],
+      "allowed": ["rounding.mjs"],
+      "forbidden": [],
+      "requiredPaths": ["rounding.mjs"]
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["rounding"],
+  "provenance": "Reusable authoring example with a signed arithmetic oracle.",
+  "review": {
+    "status": "draft",
+    "note": "Check performance against known valid and invalid outcomes."
+  }
+}

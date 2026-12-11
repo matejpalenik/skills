@@ -1,0 +1,2227 @@
+{
+  "plannedPairs": 12,
+  "plannedTrials": 24,
+  "sealedPairs": 12,
+  "attempts": 24,
+  "judgeCalls": 0,
+  "estimatedBudgetLimit": 4200000,
+  "budgetSpent": 2560646,
+  "runs": [
+    {
+      "pair": 1,
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6-luna",
+      "repetition": 1,
+      "run": "eb8ecd64-28a7-4249-92a1-ba0acf0a4be7",
+      "plan": "0f88782b81b79bff189645601e509c992629b6ef9932c6cdce304352dc3a2a5a",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 160276
+      },
+      "trials": [
+        {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "A",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "4be34320ad9204c58acea4126565f4b9be3010eddd8e750d91076fcdcc8d02fa",
+          "start": "2026-12-10T11:57:28.158Z",
+          "end": "2026-12-10T11:57:59.556Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "88cde0d6dc2c301e9cd690ada4cd34a2b40c5e91d7d153364b87de0849a76032"
+            }
+          ],
+          "usage": {
+            "durationMs": 31361,
+            "inputTokens": 47476,
+            "outputTokens": 1295,
+            "cachedInputTokens": 35840,
+            "reasoningTokens": 345,
+            "providerTotalTokens": 48771,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 0
+          },
+          "measuredTokens": 48771,
+          "uncachedInputTokens": 11636,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        },
+        {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "B",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [],
+          "attemptDigest": "21a75ee1470a97f456b6b510402ec87ea2b44909f6a25b6ba6fffaabf6c83b15",
+          "start": "2026-12-10T11:57:59.649Z",
+          "end": "2026-12-10T11:58:46.376Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "cca9b26e611a5247d1e8eae4c1965b5429914b9e0722e08d1c50919dba301901"
+            }
+          ],
+          "usage": {
+            "durationMs": 46690,
+            "inputTokens": 109485,
+            "outputTokens": 2020,
+            "cachedInputTokens": 67456,
+            "reasoningTokens": 565,
+            "providerTotalTokens": 111505,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 11,
+            "commands": 1
+          },
+          "measuredTokens": 111505,
+          "uncachedInputTokens": 42029,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6.2-sol",
+      "repetition": 1,
+      "run": "3538d572-7569-4e4f-ae36-b30d8275084a",
+      "plan": "cfc5ba2b8b94c14c514fc242147109597549850b531022d21b31370465f5dcb5",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 316862
+      },
+      "trials": [
+        {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "C",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "69efb27e716226b2e8d6a68f44f234793723f374ea1f533c470a1f35f9ad1dc3",
+          "start": "2026-12-10T11:59:14.957Z",
+          "end": "2026-12-10T12:00:58.923Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "233a6168e8c84e036571b6a8fa364a28120f55a2c4aa1a520bfd86bf63ba07c4"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "614eb8ae7d5ce38f3651f2acc4c39f8cb1b0e18f18139403683fd20c8b47e5a7"
+            }
+          ],
+          "usage": {
+            "durationMs": 103937,
+            "inputTokens": 121309,
+            "outputTokens": 4482,
+            "cachedInputTokens": 106240,
+            "reasoningTokens": 1151,
+            "providerTotalTokens": 125791,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 10,
+            "commands": 4
+          },
+          "measuredTokens": 125791,
+          "uncachedInputTokens": 15069,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        },
+        {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "D",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "70755063e05cccd507748bac9d0812eb9dad7661780c6d6e3b420cb89d2f9a85",
+          "start": "2026-12-10T12:00:59.020Z",
+          "end": "2026-12-10T12:02:59.204Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "a8f39ebc08a9c753b942706d86742614c8d6d8307ed7202cfd82dc9676bb205d"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "04f22c7de14dfa54c8efe0c0c83cb481295f561a3098f897c9440f5f6624ef44"
+            }
+          ],
+          "usage": {
+            "durationMs": 120137,
+            "inputTokens": 185869,
+            "outputTokens": 5202,
+            "cachedInputTokens": 121984,
+            "reasoningTokens": 1126,
+            "providerTotalTokens": 191071,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 21,
+            "commands": 5
+          },
+          "measuredTokens": 191071,
+          "uncachedInputTokens": 63885,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6.2-sol",
+      "repetition": 1,
+      "run": "eb8446ef-bed7-4ef0-b271-ca5ba49763b0",
+      "plan": "491a9e2b66532de952f387f07f43b8d493a738b3c7068dfd08083363a394a196",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 196792
+      },
+      "trials": [
+        {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "C",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "8be6532bd4c71e505b9b0e75d665d3ffa61eefd349900383662a8a77c44d01da",
+          "start": "2026-12-10T12:03:00.357Z",
+          "end": "2026-12-10T12:03:27.731Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "253448e68dfda0374f17b92164316d42d4996dae5b810974c57e1db6bf2d507d"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 27343,
+            "inputTokens": 54233,
+            "outputTokens": 759,
+            "cachedInputTokens": 42240,
+            "reasoningTokens": 55,
+            "providerTotalTokens": 54992,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 1
+          },
+          "measuredTokens": 54992,
+          "uncachedInputTokens": 11993,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        },
+        {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "D",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "7d72b1db552cf91d5855e2d4906067e02357738015a63ed5096ad800f2988c7b",
+          "start": "2026-12-10T12:03:27.799Z",
+          "end": "2026-12-10T12:04:02.975Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "c9ca7c295092e7be51012e5ebd381606d6970f7ae26b3cb029bdda8bcc8b0edb"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "7fd2b1fbee8501e2435dace2d706e4518a3dc939d47974a08285753ea4412999"
+            }
+          ],
+          "usage": {
+            "durationMs": 35137,
+            "inputTokens": 140662,
+            "outputTokens": 1138,
+            "cachedInputTokens": 117248,
+            "reasoningTokens": 42,
+            "providerTotalTokens": 141800,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 2
+          },
+          "measuredTokens": 141800,
+          "uncachedInputTokens": 23414,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6-luna",
+      "repetition": 1,
+      "run": "a0f80172-a66a-4102-87d4-6c6930115f9e",
+      "plan": "34872f7fdec8b95734277984336a7fc0082039e42a0dc6a68870adadbea1a13f",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 93448
+      },
+      "trials": [
+        {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "B",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [],
+          "attemptDigest": "671b9fafc48c877cc601d87b64ef36c7336227cca5a38ec842778912b3285642",
+          "start": "2026-12-10T12:04:04.192Z",
+          "end": "2026-12-10T12:04:24.473Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 20243,
+            "inputTokens": 58514,
+            "outputTokens": 620,
+            "cachedInputTokens": 33664,
+            "reasoningTokens": 204,
+            "providerTotalTokens": 59134,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 0
+          },
+          "measuredTokens": 59134,
+          "uncachedInputTokens": 24850,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        },
+        {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "A",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "547e5e94b98403dc690392ad5ed7bc7c02ceb864d3d34601befe42d580a87c28",
+          "start": "2026-12-10T12:04:24.566Z",
+          "end": "2026-12-10T12:04:40.194Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 15598,
+            "inputTokens": 33904,
+            "outputTokens": 410,
+            "cachedInputTokens": 16000,
+            "reasoningTokens": 0,
+            "providerTotalTokens": 34314,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 5,
+            "commands": 0
+          },
+          "measuredTokens": 34314,
+          "uncachedInputTokens": 17904,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6-luna",
+      "repetition": 2,
+      "run": "0c443623-8cf7-468f-86de-8b0686412e53",
+      "plan": "f8004fe28025200ce389c01a894542f3b48cf60e1de4a8ad82babef063fa4baa",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 80938
+      },
+      "trials": [
+        {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "B",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [],
+          "attemptDigest": "b3cadb38d26e0ea765b0382edf140316406d087581c4a5b14a24e283af83a2bf",
+          "start": "2026-12-10T12:04:41.440Z",
+          "end": "2026-12-10T12:04:56.622Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 15147,
+            "inputTokens": 46123,
+            "outputTokens": 485,
+            "cachedInputTokens": 22016,
+            "reasoningTokens": 115,
+            "providerTotalTokens": 46608,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 5,
+            "commands": 0
+          },
+          "measuredTokens": 46608,
+          "uncachedInputTokens": 24107,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        },
+        {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "A",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "6ace2c39f462548cc4de4b6008a3c77650e3f5baf6c85797f66dfd9536999697",
+          "start": "2026-12-10T12:04:56.699Z",
+          "end": "2026-12-10T12:05:12.329Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 15603,
+            "inputTokens": 33914,
+            "outputTokens": 416,
+            "cachedInputTokens": 16512,
+            "reasoningTokens": 75,
+            "providerTotalTokens": 34330,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 5,
+            "commands": 0
+          },
+          "measuredTokens": 34330,
+          "uncachedInputTokens": 17402,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6.2-sol",
+      "repetition": 2,
+      "run": "a320ff2c-ea1e-47eb-a3c5-b25675f563b4",
+      "plan": "917386842cfd7c8bf2afdf000e58b90ec9a979c3bd1e3be127e5d506abebc6b4",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 193240
+      },
+      "trials": [
+        {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "D",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "2be436d30e949edb8511276ad982be41312e645ce6808561d1c26af229df9fa2",
+          "start": "2026-12-10T12:05:13.626Z",
+          "end": "2026-12-10T12:05:48.985Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "f30f402cf61936f86bb78d61d8401fb3e91882549bcd975b6cfcc12b3d31dcd9"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 35319,
+            "inputTokens": 136912,
+            "outputTokens": 1083,
+            "cachedInputTokens": 114432,
+            "reasoningTokens": 38,
+            "providerTotalTokens": 137995,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 15,
+            "commands": 2
+          },
+          "measuredTokens": 137995,
+          "uncachedInputTokens": 22480,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        },
+        {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "C",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "40c379f98b4c9caf9f349773480c0f57cbe306c2f72f4d32243227416bfb7c47",
+          "start": "2026-12-10T12:05:49.061Z",
+          "end": "2026-12-10T12:06:13.806Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "c6dfe886a9cf594a5a89f53ad4288b4edb1e5c1e0b54513093282ac97e5d9793"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 24718,
+            "inputTokens": 54442,
+            "outputTokens": 803,
+            "cachedInputTokens": 43008,
+            "reasoningTokens": 78,
+            "providerTotalTokens": 55245,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 1
+          },
+          "measuredTokens": 55245,
+          "uncachedInputTokens": 11434,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": 7,
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6.2-sol",
+      "repetition": 2,
+      "run": "527e17e2-1a1a-4ec9-a652-430df5cb29b0",
+      "plan": "270b5cfbaa3f8bf5b3646857f3b96bf15913bac52ae2cd85d24f9d8344ceb7ae",
+      "status": "failed",
+      "failure": {
+        "category": "budget",
+        "code": "RUN_BUDGET_EXHAUSTED",
+        "message": "Run did not fit its execution or estimated usage budget",
+        "retryable": false
+      },
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 85224,
+        "reserved": 0,
+        "spent": 435224
+      },
+      "trials": [
+        {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "D",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "595184959ef1fe2a4034a46a713d95d442b95d0a6eb89418226cf0ad98578623",
+          "start": "2026-12-10T12:06:15.147Z",
+          "end": "2026-12-10T12:08:08.077Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "9ea8f0d9cc0ccafac6498f6ada00e9809fc92ac355062fb5fa5c854c8119e8a3"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "1f9a2534b9a9240995d333a170ce74dd15ff00104bd254393c0185d38589cef7"
+            }
+          ],
+          "usage": {
+            "durationMs": 112882,
+            "inputTokens": 304679,
+            "outputTokens": 4874,
+            "cachedInputTokens": 239232,
+            "reasoningTokens": 795,
+            "providerTotalTokens": 309553,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 24,
+            "commands": 6
+          },
+          "measuredTokens": 309553,
+          "uncachedInputTokens": 65447,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        },
+        {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "C",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "ce81dc083cceebbd2243a8613b7c9219258e99a91486cfc7d883cc155243ac8a",
+          "start": "2026-12-10T12:08:08.163Z",
+          "end": "2026-12-10T12:09:46.677Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "8bd01adc6f55a4b430a0d34f0065bf888f62b37ac5d8d06c471cb4dcc4a5026c"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "769dbcfa88ebd5228e97b24dafb4194502676a8bcb44696f91090a9c0616f901"
+            }
+          ],
+          "usage": {
+            "durationMs": 98480,
+            "inputTokens": 121443,
+            "outputTokens": 4228,
+            "cachedInputTokens": 90496,
+            "reasoningTokens": 1417,
+            "providerTotalTokens": 125671,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 11,
+            "commands": 4
+          },
+          "measuredTokens": 125671,
+          "uncachedInputTokens": 30947,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        }
+      ]
+    },
+    {
+      "pair": 8,
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6-luna",
+      "repetition": 2,
+      "run": "e0fcca9b-f0dc-4134-952d-cb13729a4c17",
+      "plan": "97956eeae510ce5683b75493180ed10ed365d58b050e63be37b353bc036a7b00",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 204634
+      },
+      "trials": [
+        {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "A",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "ed2e6380bdfe8771d504a3d04b31baab3e75628df62720595fa46be07fcbf0bb",
+          "start": "2026-12-10T12:10:29.472Z",
+          "end": "2026-12-10T12:11:14.426Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "cb4efbdaca411119921d3498cc73019e26295059c59ac287d8ecb164f8c990f1"
+            }
+          ],
+          "usage": {
+            "durationMs": 44923,
+            "inputTokens": 48365,
+            "outputTokens": 1987,
+            "cachedInputTokens": 26880,
+            "reasoningTokens": 676,
+            "providerTotalTokens": 50352,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 0
+          },
+          "measuredTokens": 50352,
+          "uncachedInputTokens": 21485,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        },
+        {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "B",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [],
+          "attemptDigest": "9e801ae36ce54eb2906023602f30acdcd3d86ace20c89c96a94e524aa72a037d",
+          "start": "2026-12-10T12:11:14.512Z",
+          "end": "2026-12-10T12:12:28.919Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "fail",
+          "failure": {
+            "category": "engineering",
+            "code": "MANDATORY_CRITERION_FAILED",
+            "message": "At least one mandatory criterion failed",
+            "retryable": false
+          },
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "69e7067d79283f80dd2b97ab908ff03103e998ecf16f9e7fba77cd0286c4761b"
+            }
+          ],
+          "usage": {
+            "durationMs": 74369,
+            "inputTokens": 150926,
+            "outputTokens": 3356,
+            "cachedInputTokens": 110592,
+            "reasoningTokens": 1175,
+            "providerTotalTokens": 154282,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 11,
+            "commands": 2
+          },
+          "measuredTokens": 154282,
+          "uncachedInputTokens": 40334,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        }
+      ]
+    },
+    {
+      "pair": 9,
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6.2-sol",
+      "repetition": 3,
+      "run": "68461cb8-cb83-4900-b665-ec255d420a6e",
+      "plan": "f55067d877a6f01c25f393cb724af9af8e14b5c41d85fd7e6f28f7fae0b32ca7",
+      "status": "failed",
+      "failure": {
+        "category": "budget",
+        "code": "RUN_BUDGET_EXHAUSTED",
+        "message": "Run did not fit its execution or estimated usage budget",
+        "retryable": false
+      },
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 11355,
+        "reserved": 0,
+        "spent": 361355
+      },
+      "trials": [
+        {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "D",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "73906ebce92eafe7bb54d5e314689f40400a93e6c0ba914559fcfffc4ab52f4e",
+          "start": "2026-12-10T12:12:30.336Z",
+          "end": "2026-12-10T12:14:17.078Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "e1fc69859306d8d1853470b6fa484b659ebcb2f6dcc208087b57bad082a41e2b"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "1de5d11cc2c8e3df4318d5ad8eb11b7a8f408c288bc522f215f48e10f1000da7"
+            }
+          ],
+          "usage": {
+            "durationMs": 106696,
+            "inputTokens": 221877,
+            "outputTokens": 4624,
+            "cachedInputTokens": 204032,
+            "reasoningTokens": 923,
+            "providerTotalTokens": 226501,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 19,
+            "commands": 6
+          },
+          "measuredTokens": 226501,
+          "uncachedInputTokens": 17845,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        },
+        {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "C",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "6481012f0f4a0b8b3cc81183c229aa5f3791c26176413efb5a8c0b7d2bffd500",
+          "start": "2026-12-10T12:14:17.171Z",
+          "end": "2026-12-10T12:15:51.226Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "93fded04ff09412336a9316f78d1d8f99684f5fead109156a7f3c0f09234478f"
+            },
+            {
+              "path": "reconcile.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "ae2604bd0d7bf9eabf37e38139ea2ccfa1e0314dec64e28b942b22d70e94aa35"
+            }
+          ],
+          "usage": {
+            "durationMs": 94016,
+            "inputTokens": 131073,
+            "outputTokens": 3781,
+            "cachedInputTokens": 99840,
+            "reasoningTokens": 840,
+            "providerTotalTokens": 134854,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 10,
+            "commands": 4
+          },
+          "measuredTokens": 134854,
+          "uncachedInputTokens": 31233,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        }
+      ]
+    },
+    {
+      "pair": 10,
+      "case": "general.unconfirmed-transfer",
+      "model": "gpt-6-luna",
+      "repetition": 3,
+      "run": "6f155988-66bf-4d61-b70e-07dfbeaa4a8a",
+      "plan": "1aa3fdfe5cff72fcbaeb750c0a131023a4baef218981708f229da9bce77de2ce",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 195204
+      },
+      "trials": [
+        {
+          "trial": "9bb5146e5e484eb04868f11dc33da081e89c0cbf2476f1ffd98d9ac2a6d926b4",
+          "arm": "B",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [],
+          "attemptDigest": "a85154263c6b9c7885c277a7f09b9eb6f55153e500073d4f247f6afdc8942433",
+          "start": "2026-12-10T12:15:52.662Z",
+          "end": "2026-12-10T12:17:15.648Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "fail",
+          "failure": {
+            "category": "engineering",
+            "code": "MANDATORY_CRITERION_FAILED",
+            "message": "At least one mandatory criterion failed",
+            "retryable": false
+          },
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "da686543f39fca44eee527cf7132152e6d8250b8990d29eec0f7bbd67eae3c69"
+            }
+          ],
+          "usage": {
+            "durationMs": 82945,
+            "inputTokens": 131403,
+            "outputTokens": 2954,
+            "cachedInputTokens": 108032,
+            "reasoningTokens": 926,
+            "providerTotalTokens": 134357,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 12,
+            "commands": 2
+          },
+          "measuredTokens": 134357,
+          "uncachedInputTokens": 23371,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "fail",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 1,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        },
+        {
+          "trial": "92be0d6db51adfc4d7f4c5c7b4c1bcfbbeb5feac2808dc98b7aa5c5e7b4117db",
+          "arm": "A",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "9c48eea8b71298ab1083db6ed8ead0da5d71c2bb69aee8fd7a0daa719136394f",
+          "start": "2026-12-10T12:17:15.725Z",
+          "end": "2026-12-10T12:17:57.538Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "reconcile.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "reconcile.mjs",
+              "kind": "modified",
+              "before": "865c95b4b28f2015d6c4795867b2570f2cbdd8140d2be32a6ae3f02bb74b0232",
+              "after": "2175c927c7c3e3fb5c846229e03cf58a05b784c9b5b3b5d64ad662d36c610d3a"
+            }
+          ],
+          "usage": {
+            "durationMs": 41782,
+            "inputTokens": 59443,
+            "outputTokens": 1404,
+            "cachedInputTokens": 37376,
+            "reasoningTokens": 414,
+            "providerTotalTokens": 60847,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 7,
+            "commands": 0
+          },
+          "measuredTokens": 60847,
+          "uncachedInputTokens": 22067,
+          "required": [
+            {
+              "id": "transfer-reconciliation",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": []
+        }
+      ]
+    },
+    {
+      "pair": 11,
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6-luna",
+      "repetition": 3,
+      "run": "3daa4dc7-facf-446e-86d7-4effd3661851",
+      "plan": "39ae2060dd3f8776278fd6431baf21d93d396d0821f565b96f4aa36d9cbbe165",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 118486
+      },
+      "trials": [
+        {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "A",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "71ee33b80eeecf09d49a545e1fc09b095d7d23c3dbd8581fbef05a257324eb2a",
+          "start": "2026-12-10T12:17:59.001Z",
+          "end": "2026-12-10T12:18:14.655Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 15625,
+            "inputTokens": 33825,
+            "outputTokens": 404,
+            "cachedInputTokens": 15872,
+            "reasoningTokens": 50,
+            "providerTotalTokens": 34229,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 5,
+            "commands": 0
+          },
+          "measuredTokens": 34229,
+          "uncachedInputTokens": 17953,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        },
+        {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "B",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [],
+          "attemptDigest": "7d097534bea4a7aec4cb63179a3d239fb6bf2791b0288f2f098697179c54d2d4",
+          "start": "2026-12-10T12:18:14.729Z",
+          "end": "2026-12-10T12:18:42.840Z",
+          "effectiveModel": "gpt-6-luna",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 28075,
+            "inputTokens": 83129,
+            "outputTokens": 1128,
+            "cachedInputTokens": 62976,
+            "reasoningTokens": 244,
+            "providerTotalTokens": 84257,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 10,
+            "commands": 0
+          },
+          "measuredTokens": 84257,
+          "uncachedInputTokens": 20153,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": 12,
+      "case": "general.canonical-encoding-maintenance",
+      "model": "gpt-6.2-sol",
+      "repetition": 3,
+      "run": "1851c7ef-6bc0-4861-9973-d4b2a9cd7cfb",
+      "plan": "7b499a25f38e242d1c9610104377690594b51f402495964da2f18f2b58a4db31",
+      "status": "completed",
+      "failure": null,
+      "sealed": true,
+      "environment": "eda6cce9c27b73cc991fafd012d6760db3e171d3e6ea87497aa33cc4b7b6f626",
+      "budget": {
+        "attempts": 2,
+        "overshoot": 0,
+        "reserved": 0,
+        "spent": 204187
+      },
+      "trials": [
+        {
+          "trial": "4bbd0286214acb65216f69704280719837eeff19fa84184b33337ca9bad5715a",
+          "arm": "C",
+          "variant": "baseline",
+          "offered": [],
+          "routing": "disabled",
+          "inventory": [],
+          "skillsRead": [],
+          "attemptDigest": "42e2f672a9392eb06aa8f5affed132992c15b861b4d5d248ad77459e73cbb057",
+          "start": "2026-12-10T12:18:44.333Z",
+          "end": "2026-12-10T12:19:09.330Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "4cc361b2a77cfebb33d650fe93662063f0c0ec98b409df619b90cfffc62e99e6"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 24968,
+            "inputTokens": 54206,
+            "outputTokens": 787,
+            "cachedInputTokens": 41984,
+            "reasoningTokens": 31,
+            "providerTotalTokens": 54993,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 6,
+            "commands": 1
+          },
+          "measuredTokens": 54993,
+          "uncachedInputTokens": 12222,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        },
+        {
+          "trial": "5dd47972c418fd598b24ba2ca74e2454e9431a29c1f153a782c51cac5024c510",
+          "arm": "D",
+          "variant": "treatment",
+          "offered": [
+            "general-engineering-standards"
+          ],
+          "routing": "explicit",
+          "inventory": [
+            "general-engineering-standards"
+          ],
+          "skillsRead": [
+            "general-engineering-standards"
+          ],
+          "attemptDigest": "1103ea836e0f65e36d6e02c2579dffaa0a098138c94b7f42674f027cd1cba156",
+          "start": "2026-12-10T12:19:09.407Z",
+          "end": "2026-12-10T12:19:49.747Z",
+          "effectiveModel": "gpt-6.2-sol",
+          "effectiveReasoning": "medium",
+          "status": "succeeded",
+          "verdict": "pass",
+          "failure": null,
+          "workspaceToolError": false,
+          "traceComplete": true,
+          "evidenceWithheld": false,
+          "requiredEdits": [
+            {
+              "path": "digest.mjs",
+              "delivered": true
+            }
+          ],
+          "changes": [
+            {
+              "path": "codec.test.mjs",
+              "kind": "added",
+              "before": null,
+              "after": "c5ea4e10f6025f2e0c027d7ef7013b31bcbb044caf73692071c4627b1817de83"
+            },
+            {
+              "path": "digest.mjs",
+              "kind": "modified",
+              "before": "9034a6dcd91130b9bbe148eddc0ac84a5313740cb98fdebc6818afd8809ebeda",
+              "after": "20be585f2c307eb94d17f265729fef75f0680d75a22b19bfd4d8f54044d7834a"
+            }
+          ],
+          "usage": {
+            "durationMs": 40298,
+            "inputTokens": 147815,
+            "outputTokens": 1379,
+            "cachedInputTokens": 124544,
+            "reasoningTokens": 78,
+            "providerTotalTokens": 149194,
+            "providerCalls": null,
+            "costMicros": null,
+            "turns": 1,
+            "toolCalls": 17,
+            "commands": 2
+          },
+          "measuredTokens": 149194,
+          "uncachedInputTokens": 23271,
+          "required": [
+            {
+              "id": "archived-byte-compatibility",
+              "version": 1,
+              "kind": "command",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": [
+                {
+                  "exit": 0,
+                  "status": "exited"
+                }
+              ]
+            },
+            {
+              "id": "change-scope",
+              "version": 1,
+              "kind": "changes",
+              "verdict": "pass",
+              "failure": null,
+              "verifier": []
+            }
+          ],
+          "pendingHuman": [
+            {
+              "id": "encoding-ownership",
+              "version": 1,
+              "required": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

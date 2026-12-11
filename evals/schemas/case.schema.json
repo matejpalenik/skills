@@ -1,0 +1,4328 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "items": {
+            "$ref": "#/definitions/__schema0"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/definitions/__schema0"
+          },
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "properties": {
+    "datasets": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "description": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "family": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "fixture": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "local",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 350,
+          "minLength": 1,
+          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path",
+        "source"
+      ],
+      "type": "object"
+    },
+    "followUps": {
+      "additionalItems": false,
+      "items": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "graders": {
+              "items": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "absent": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "files",
+                        "type": "string"
+                      },
+                      "present": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "present",
+                      "absent"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "allowed": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "forbidden": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "changes",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requiredPaths": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "allowed",
+                      "forbidden",
+                      "requiredPaths"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "json",
+                        "type": "string"
+                      },
+                      "path": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "schema": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "path",
+                      "schema"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "exit": {
+                        "maximum": 255,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "input": {
+                        "type": "string"
+                      },
+                      "invocation": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "args": {
+                            "items": {
+                              "maxLength": 512,
+                              "type": "string"
+                            },
+                            "maxItems": 32,
+                            "type": "array"
+                          },
+                          "tool": {
+                            "enum": [
+                              "node",
+                              "python3",
+                              "tsc",
+                              "tla"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "tool",
+                          "args"
+                        ],
+                        "type": "object"
+                      },
+                      "kind": {
+                        "const": "command",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "resources": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "stdout": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "invocation",
+                      "exit"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "invocation": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "args": {
+                            "items": {
+                              "maxLength": 512,
+                              "type": "string"
+                            },
+                            "maxItems": 32,
+                            "type": "array"
+                          },
+                          "tool": {
+                            "enum": [
+                              "node",
+                              "python3",
+                              "tsc",
+                              "tla"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "tool",
+                          "args"
+                        ],
+                        "type": "object"
+                      },
+                      "kind": {
+                        "const": "tests",
+                        "type": "string"
+                      },
+                      "probes": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "args": {
+                              "default": [],
+                              "items": {
+                                "type": "string"
+                              },
+                              "maxItems": 12,
+                              "type": "array"
+                            },
+                            "exit": {
+                              "default": 0,
+                              "maximum": 255,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "expected": {
+                              "allOf": [
+                                {
+                                  "$ref": "#/definitions/__schema0"
+                                }
+                              ]
+                            },
+                            "id": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            },
+                            "input": {
+                              "default": "",
+                              "type": "string"
+                            },
+                            "replacements": {
+                              "default": [],
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "resource": {
+                                    "maxLength": 350,
+                                    "minLength": 1,
+                                    "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                                    "type": "string"
+                                  },
+                                  "target": {
+                                    "maxLength": 350,
+                                    "minLength": 1,
+                                    "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "target",
+                                  "resource"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "tap": {
+                              "enum": [
+                                "nonempty-pass",
+                                "assertion-failure"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "invocation",
+                      "probes"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "command": {
+                        "anyOf": [
+                          {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "items": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          }
+                        ]
+                      },
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "event": {
+                        "enum": [
+                          "session-start",
+                          "session-complete",
+                          "message",
+                          "tool-request",
+                          "tool-result",
+                          "command",
+                          "file",
+                          "skill-access",
+                          "usage",
+                          "error",
+                          "cancelled",
+                          "timeout",
+                          "extension"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "trace",
+                        "type": "string"
+                      },
+                      "maximum": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "minimum": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "onUnobservable": {
+                        "default": "insufficient",
+                        "enum": [
+                          "fail",
+                          "insufficient"
+                        ],
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "skill": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "tool": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "event",
+                      "minimum"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "resource",
+                        "type": "string"
+                      },
+                      "maximum": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "metric": {
+                        "enum": [
+                          "durationMs",
+                          "inputTokens",
+                          "outputTokens",
+                          "cachedInputTokens",
+                          "costMicros",
+                          "turns",
+                          "toolCalls",
+                          "commands"
+                        ],
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "metric",
+                      "maximum"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "artifact",
+                        "type": "string"
+                      },
+                      "minimumBytes": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "path": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "sha256": {
+                        "pattern": "^[a-f0-9]{64}$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "path",
+                      "minimumBytes"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "rubric",
+                        "type": "string"
+                      },
+                      "paths": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "rubric": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "threshold": {
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "rubric",
+                      "paths",
+                      "threshold"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "human",
+                        "type": "string"
+                      },
+                      "paths": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "rubric": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "threshold": {
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "rubric",
+                      "paths",
+                      "threshold"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "task": {
+              "maxLength": 350,
+              "minLength": 1,
+              "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "task",
+            "graders"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "graders": {
+              "items": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "absent": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "files",
+                        "type": "string"
+                      },
+                      "present": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "present",
+                      "absent"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "allowed": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "forbidden": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "changes",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requiredPaths": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "allowed",
+                      "forbidden",
+                      "requiredPaths"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "json",
+                        "type": "string"
+                      },
+                      "path": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "schema": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "path",
+                      "schema"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "exit": {
+                        "maximum": 255,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "input": {
+                        "type": "string"
+                      },
+                      "invocation": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "args": {
+                            "items": {
+                              "maxLength": 512,
+                              "type": "string"
+                            },
+                            "maxItems": 32,
+                            "type": "array"
+                          },
+                          "tool": {
+                            "enum": [
+                              "node",
+                              "python3",
+                              "tsc",
+                              "tla"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "tool",
+                          "args"
+                        ],
+                        "type": "object"
+                      },
+                      "kind": {
+                        "const": "command",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "resources": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "stdout": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "invocation",
+                      "exit"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "invocation": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "args": {
+                            "items": {
+                              "maxLength": 512,
+                              "type": "string"
+                            },
+                            "maxItems": 32,
+                            "type": "array"
+                          },
+                          "tool": {
+                            "enum": [
+                              "node",
+                              "python3",
+                              "tsc",
+                              "tla"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "tool",
+                          "args"
+                        ],
+                        "type": "object"
+                      },
+                      "kind": {
+                        "const": "tests",
+                        "type": "string"
+                      },
+                      "probes": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "args": {
+                              "default": [],
+                              "items": {
+                                "type": "string"
+                              },
+                              "maxItems": 12,
+                              "type": "array"
+                            },
+                            "exit": {
+                              "default": 0,
+                              "maximum": 255,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "expected": {
+                              "allOf": [
+                                {
+                                  "$ref": "#/definitions/__schema0"
+                                }
+                              ]
+                            },
+                            "id": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            },
+                            "input": {
+                              "default": "",
+                              "type": "string"
+                            },
+                            "replacements": {
+                              "default": [],
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "resource": {
+                                    "maxLength": 350,
+                                    "minLength": 1,
+                                    "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                                    "type": "string"
+                                  },
+                                  "target": {
+                                    "maxLength": 350,
+                                    "minLength": 1,
+                                    "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "target",
+                                  "resource"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "tap": {
+                              "enum": [
+                                "nonempty-pass",
+                                "assertion-failure"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "invocation",
+                      "probes"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "command": {
+                        "anyOf": [
+                          {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          {
+                            "items": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          }
+                        ]
+                      },
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "event": {
+                        "enum": [
+                          "session-start",
+                          "session-complete",
+                          "message",
+                          "tool-request",
+                          "tool-result",
+                          "command",
+                          "file",
+                          "skill-access",
+                          "usage",
+                          "error",
+                          "cancelled",
+                          "timeout",
+                          "extension"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "trace",
+                        "type": "string"
+                      },
+                      "maximum": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "minimum": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "onUnobservable": {
+                        "default": "insufficient",
+                        "enum": [
+                          "fail",
+                          "insufficient"
+                        ],
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "skill": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "tool": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "event",
+                      "minimum"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "resource",
+                        "type": "string"
+                      },
+                      "maximum": {
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "metric": {
+                        "enum": [
+                          "durationMs",
+                          "inputTokens",
+                          "outputTokens",
+                          "cachedInputTokens",
+                          "costMicros",
+                          "turns",
+                          "toolCalls",
+                          "commands"
+                        ],
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "metric",
+                      "maximum"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "artifact",
+                        "type": "string"
+                      },
+                      "minimumBytes": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "path": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "sha256": {
+                        "pattern": "^[a-f0-9]{64}$",
+                        "type": "string"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "path",
+                      "minimumBytes"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "rubric",
+                        "type": "string"
+                      },
+                      "paths": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "rubric": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "threshold": {
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "rubric",
+                      "paths",
+                      "threshold"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dimension": {
+                        "enum": [
+                          "outcome",
+                          "process",
+                          "style",
+                          "efficiency"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "enum": [
+                            "files",
+                            "changes",
+                            "trace",
+                            "usage"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "expected": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "failure": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "id": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "human",
+                        "type": "string"
+                      },
+                      "paths": {
+                        "items": {
+                          "maxLength": 350,
+                          "minLength": 1,
+                          "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "requirements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "requirement": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "skill": {
+                              "maxLength": 100,
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "requirement"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "rubric": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
+                      "threshold": {
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "version": {
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "weight": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "version",
+                      "dimension",
+                      "required",
+                      "weight",
+                      "requirements",
+                      "expected",
+                      "failure",
+                      "evidence",
+                      "kind",
+                      "rubric",
+                      "paths",
+                      "threshold"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "task": {
+              "maxLength": 350,
+              "minLength": 1,
+              "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "task",
+            "graders"
+          ],
+          "type": "object"
+        }
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "graders": {
+      "items": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "absent": {
+                "items": {
+                  "maxLength": 350,
+                  "minLength": 1,
+                  "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "files",
+                "type": "string"
+              },
+              "present": {
+                "items": {
+                  "maxLength": 350,
+                  "minLength": 1,
+                  "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "present",
+              "absent"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "allowed": {
+                "items": {
+                  "maxLength": 350,
+                  "minLength": 1,
+                  "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "forbidden": {
+                "items": {
+                  "maxLength": 350,
+                  "minLength": 1,
+                  "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "changes",
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requiredPaths": {
+                "items": {
+                  "maxLength": 350,
+                  "minLength": 1,
+                  "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "allowed",
+              "forbidden",
+              "requiredPaths"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "json",
+                "type": "string"
+              },
+              "path": {
+                "maxLength": 350,
+                "minLength": 1,
+                "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "schema": {
+                "maxLength": 350,
+                "minLength": 1,
+                "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                "type": "string"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "path",
+              "schema"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "exit": {
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "input": {
+                "type": "string"
+              },
+              "invocation": {
+                "additionalProperties": false,
+                "properties": {
+                  "args": {
+                    "items": {
+                      "maxLength": 512,
+                      "type": "string"
+                    },
+                    "maxItems": 32,
+                    "type": "array"
+                  },
+                  "tool": {
+                    "enum": [
+                      "node",
+                      "python3",
+                      "tsc",
+                      "tla"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "args"
+                ],
+                "type": "object"
+              },
+              "kind": {
+                "const": "command",
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "resources": {
+                "maxLength": 350,
+                "minLength": 1,
+                "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                "type": "string"
+              },
+              "stdout": {
+                "type": "string"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "invocation",
+              "exit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "invocation": {
+                "additionalProperties": false,
+                "properties": {
+                  "args": {
+                    "items": {
+                      "maxLength": 512,
+                      "type": "string"
+                    },
+                    "maxItems": 32,
+                    "type": "array"
+                  },
+                  "tool": {
+                    "enum": [
+                      "node",
+                      "python3",
+                      "tsc",
+                      "tla"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "args"
+                ],
+                "type": "object"
+              },
+              "kind": {
+                "const": "tests",
+                "type": "string"
+              },
+              "probes": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "args": {
+                      "default": [],
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 12,
+                      "type": "array"
+                    },
+                    "exit": {
+                      "default": 0,
+                      "maximum": 255,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "expected": {
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/__schema0"
+                        }
+                      ]
+                    },
+                    "id": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    },
+                    "input": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "replacements": {
+                      "default": [],
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "resource": {
+                            "maxLength": 350,
+                            "minLength": 1,
+                            "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                            "type": "string"
+                          },
+                          "target": {
+                            "maxLength": 350,
+                            "minLength": 1,
+                            "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "target",
+                          "resource"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "tap": {
+                      "enum": [
+                        "nonempty-pass",
+                        "assertion-failure"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "invocation",
+              "probes"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "command": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                ]
+              },
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "event": {
+                "enum": [
+                  "session-start",
+                  "session-complete",
+                  "message",
+                  "tool-request",
+                  "tool-result",
+                  "command",
+                  "file",
+                  "skill-access",
+                  "usage",
+                  "error",
+                  "cancelled",
+                  "timeout",
+                  "extension"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "trace",
+                "type": "string"
+              },
+              "maximum": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minimum": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "onUnobservable": {
+                "default": "insufficient",
+                "enum": [
+                  "fail",
+                  "insufficient"
+                ],
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "skill": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "tool": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "event",
+              "minimum"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "resource",
+                "type": "string"
+              },
+              "maximum": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "metric": {
+                "enum": [
+                  "durationMs",
+                  "inputTokens",
+                  "outputTokens",
+                  "cachedInputTokens",
+                  "costMicros",
+                  "turns",
+                  "toolCalls",
+                  "commands"
+                ],
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "metric",
+              "maximum"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "artifact",
+                "type": "string"
+              },
+              "minimumBytes": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "path": {
+                "maxLength": 350,
+                "minLength": 1,
+                "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "path",
+              "minimumBytes"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "rubric",
+                "type": "string"
+              },
+              "paths": {
+                "items": {
+                  "maxLength": 350,
+                  "minLength": 1,
+                  "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "rubric": {
+                "maxLength": 350,
+                "minLength": 1,
+                "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                "type": "string"
+              },
+              "threshold": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "rubric",
+              "paths",
+              "threshold"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "outcome",
+                  "process",
+                  "style",
+                  "efficiency"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "enum": [
+                    "files",
+                    "changes",
+                    "trace",
+                    "usage"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "expected": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "kind": {
+                "const": "human",
+                "type": "string"
+              },
+              "paths": {
+                "items": {
+                  "maxLength": 350,
+                  "minLength": 1,
+                  "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "requirements": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "requirement": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "skill": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "skill",
+                    "requirement"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "rubric": {
+                "maxLength": 350,
+                "minLength": 1,
+                "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                "type": "string"
+              },
+              "threshold": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "version": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "dimension",
+              "required",
+              "weight",
+              "requirements",
+              "expected",
+              "failure",
+              "evidence",
+              "kind",
+              "rubric",
+              "paths",
+              "threshold"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "individual-skill",
+        "composition",
+        "end-to-end"
+      ],
+      "type": "string"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "agentMs": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "workspaceBytes": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "objective": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "prerequisites": {
+      "default": [],
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "observations": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "contentDigest": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$",
+                    "type": "string"
+                  },
+                  "requirements": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "requirement": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "skill": {
+                          "maxLength": 100,
+                          "minLength": 1,
+                          "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "skill",
+                        "requirement"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "schemaVersion": {
+                    "const": 1,
+                    "type": "number"
+                  },
+                  "skills": {
+                    "items": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "id",
+                  "schemaVersion",
+                  "contentDigest"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "origin": {
+              "const": "engineering-feedback",
+              "type": "string"
+            }
+          },
+          "required": [
+            "origin",
+            "observations"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "requirements": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "requirement": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "skill": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill",
+          "requirement"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "review": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reviewer": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "provisional",
+            "reviewed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "note"
+      ],
+      "type": "object"
+    },
+    "routing": {
+      "enum": [
+        "explicit",
+        "automatic"
+      ],
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "type": "number"
+    },
+    "skills": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "task": {
+      "maxLength": 350,
+      "minLength": 1,
+      "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "toolchain": {
+      "default": [],
+      "items": {
+        "enum": [
+          "node",
+          "python3",
+          "tsc",
+          "tla",
+          "fast-check",
+          "hypothesis"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "version": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task",
+    "graders",
+    "schemaVersion",
+    "id",
+    "version",
+    "title",
+    "description",
+    "objective",
+    "family",
+    "datasets",
+    "level",
+    "skills",
+    "requirements",
+    "fixture",
+    "routing",
+    "tags",
+    "provenance",
+    "review"
+  ],
+  "type": "object"
+}

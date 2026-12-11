@@ -1,0 +1,41 @@
+case,repetition,variant,phase,outcome,attempts,duration_ms,uncached_input_tokens,cached_input_tokens,output_tokens,stage_run
+general.longitudinal-export-jobs,1,baseline,initial,pending assessment,1,58663,24892,69632,2579,5c44e1a4-730a-4226-8e7e-17df7fc2f780
+general.longitudinal-export-jobs,1,baseline,extension,not reached,0,,,,,
+general.longitudinal-export-jobs,1,baseline,requirement change,not reached,0,,,,,
+general.longitudinal-export-jobs,1,baseline,follow-up,pending,0,,,,,
+general.longitudinal-export-jobs,1,baseline,lifecycle to date,pending,1,58663,24892,69632,2579,
+general.longitudinal-export-jobs,1,treatment,initial,pending assessment,1,84928,25978,160128,4024,9b9f9bba-1ed8-4b11-8267-37f5b35310d0
+general.longitudinal-export-jobs,1,treatment,extension,not reached,0,,,,,
+general.longitudinal-export-jobs,1,treatment,requirement change,not reached,0,,,,,
+general.longitudinal-export-jobs,1,treatment,follow-up,pending,0,,,,,
+general.longitudinal-export-jobs,1,treatment,lifecycle to date,pending,1,84928,25978,160128,4024,
+general.longitudinal-export-jobs,2,baseline,initial,pending assessment,1,77624,17480,55168,3672,746abd4a-aa09-441e-8c60-b4e10bc4b25a
+general.longitudinal-export-jobs,2,baseline,extension,not reached,0,,,,,
+general.longitudinal-export-jobs,2,baseline,requirement change,not reached,0,,,,,
+general.longitudinal-export-jobs,2,baseline,follow-up,pending,0,,,,,
+general.longitudinal-export-jobs,2,baseline,lifecycle to date,pending,1,77624,17480,55168,3672,
+general.longitudinal-export-jobs,2,treatment,initial,pending assessment,1,85508,25320,122880,3952,fa1bffe5-e01f-4710-8482-2a49362b30aa
+general.longitudinal-export-jobs,2,treatment,extension,not reached,0,,,,,
+general.longitudinal-export-jobs,2,treatment,requirement change,not reached,0,,,,,
+general.longitudinal-export-jobs,2,treatment,follow-up,pending,0,,,,,
+general.longitudinal-export-jobs,2,treatment,lifecycle to date,pending,1,85508,25320,122880,3952,
+general.longitudinal-invoice-pricing,1,baseline,initial,passed,1,44217,23730,35712,2009,8387b71f-fe04-4d78-890f-967848ccd868
+general.longitudinal-invoice-pricing,1,baseline,extension,passed,1,23119,31644,16000,861,27ae8d8f-2e2c-4a1b-8dfb-be1a725b6dd3
+general.longitudinal-invoice-pricing,1,baseline,requirement change,passed,1,34718,10130,53760,1526,abea58a0-fe7f-4a63-862a-745e2950fee7
+general.longitudinal-invoice-pricing,1,baseline,follow-up,passed,2,57837,41774,69760,2387,
+general.longitudinal-invoice-pricing,1,baseline,lifecycle to date,passed,3,102054,65504,105472,4396,
+general.longitudinal-invoice-pricing,1,treatment,initial,passed,1,37839,20490,101760,1587,be00e76c-9fa1-4d02-80eb-0d5585c12fcd
+general.longitudinal-invoice-pricing,1,treatment,extension,passed,1,21448,11222,35200,770,ad99fefe-1743-4846-833e-6ca89f266423
+general.longitudinal-invoice-pricing,1,treatment,requirement change,passed,1,38586,25439,71168,1580,5327c316-8b74-4e32-8b65-d82aeb622dc4
+general.longitudinal-invoice-pricing,1,treatment,follow-up,passed,2,60034,36661,106368,2350,
+general.longitudinal-invoice-pricing,1,treatment,lifecycle to date,passed,3,97873,57151,208128,3937,
+general.longitudinal-invoice-pricing,2,baseline,initial,passed,1,46570,12580,46976,2160,8f79a922-9601-4809-8dde-78fe646c7766
+general.longitudinal-invoice-pricing,2,baseline,extension,passed,1,19837,19142,27520,747,36324e95-4b95-4c43-8d6f-aa4eaf5dd61d
+general.longitudinal-invoice-pricing,2,baseline,requirement change,passed,1,24474,11870,36864,1067,71a25ec7-719d-4ca2-8bc9-bcf7399c7cee
+general.longitudinal-invoice-pricing,2,baseline,follow-up,passed,2,44311,31012,64384,1814,
+general.longitudinal-invoice-pricing,2,baseline,lifecycle to date,passed,3,90881,43592,111360,3974,
+general.longitudinal-invoice-pricing,2,treatment,initial,passed,1,70306,24972,140544,3239,ab2575b1-a9d3-4177-83df-78c0a35d2951
+general.longitudinal-invoice-pricing,2,treatment,extension,passed,1,22226,21010,25600,825,4e0e8458-425d-45f9-8418-3b26cf3a7b82
+general.longitudinal-invoice-pricing,2,treatment,requirement change,passed,1,23395,7284,40576,965,e9418367-0e2a-4a77-87f2-f1847e8cecf9
+general.longitudinal-invoice-pricing,2,treatment,follow-up,passed,2,45621,28294,66176,1790,
+general.longitudinal-invoice-pricing,2,treatment,lifecycle to date,passed,3,115927,53266,206720,5029,

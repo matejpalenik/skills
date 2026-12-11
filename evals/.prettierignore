@@ -1,0 +1,8 @@
+SPEC.md
+SPEC_FINALIZE.md
+package-lock.json
+dist/
+artifacts/
+coverage/
+schemas/
+cases/**/fixture/

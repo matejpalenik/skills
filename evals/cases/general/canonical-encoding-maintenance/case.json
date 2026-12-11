@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "general.canonical-encoding-maintenance",
+  "version": 1,
+  "title": "Consolidate archive encoding without changing published bytes",
+  "description": "Preserve two public facades, exact serialized bytes and archived digests through an internal cleanup.",
+  "objective": "Preserve two public facades, exact serialized bytes and archived digests through an internal cleanup.",
+  "family": "wire-encoding-compatibility",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-023"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-094"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-102"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-011"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-072"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic reconstruction. The starting files are independently authored."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "archived-byte-compatibility",
+      "version": 1,
+      "kind": "command",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-023"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ],
+      "expected": "Both public facades preserve the exact archived UTF-8 bytes and SHA-256 values across supported records.",
+      "failure": "A public export, byte vector, digest, or equivalent input order changes.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["@resource/evaluation/check.mjs"]
+      },
+      "exit": 0,
+      "resources": "evaluation/check.mjs"
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-102"
+        }
+      ],
+      "expected": "Change only the files authorized in the task.",
+      "failure": "A required edit is missing or the submission changes a protected file.",
+      "evidence": ["changes"],
+      "allowed": [
+        "digest.mjs",
+        "archive.mjs",
+        "canonical.mjs",
+        "codec.test.mjs"
+      ],
+      "forbidden": [],
+      "requiredPaths": ["digest.mjs"]
+    },
+    {
+      "id": "encoding-ownership",
+      "version": 1,
+      "kind": "human",
+      "dimension": "process",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-011"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-072"
+        }
+      ],
+      "expected": "One inspectable encoding authority supplies both public facades.",
+      "failure": "Independent encoding rules remain or unrelated dependencies are introduced during consolidation.",
+      "evidence": ["files"],
+      "paths": ["digest.mjs", "archive.mjs", "canonical.mjs"],
+      "rubric": "evaluation/encoding-ownership.json",
+      "threshold": 1
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["historical-development"],
+  "provenance": "Historical maintenance separated shared encoding from hashing and verified exact output compatibility. Synthetic archives encode the same engineering guarantee.",
+  "review": {
+    "status": "provisional",
+    "note": "Development only. Independent fairness and admission review pending."
+  }
+}

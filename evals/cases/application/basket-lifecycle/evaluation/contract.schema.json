@@ -1,0 +1,172 @@
+{
+  "type": "object",
+  "properties": {
+    "journey": {
+      "const": "basket-lifecycle"
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 6,
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "status": {
+              "const": 201
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "units": {
+                  "type": "integer"
+                }
+              },
+              "required": ["id", "units"]
+            }
+          },
+          "required": ["step", "status", "body"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "status": {
+              "const": 200
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "units": {
+                  "type": "integer"
+                }
+              },
+              "required": ["id", "units"]
+            }
+          },
+          "required": ["step", "status", "body"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "status": {
+              "const": 409
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "const": "exists"
+                }
+              },
+              "required": ["error"]
+            }
+          },
+          "required": ["step", "status", "body"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "status": {
+              "const": 200
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "units": {
+                  "type": "integer"
+                }
+              },
+              "required": ["id", "units"]
+            }
+          },
+          "required": ["step", "status", "body"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "status": {
+              "const": 200
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "removed": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": ["removed"]
+            }
+          },
+          "required": ["step", "status", "body"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "status": {
+              "const": 404
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "const": "missing"
+                }
+              },
+              "required": ["error"]
+            }
+          },
+          "required": ["step", "status", "body"],
+          "additionalProperties": false
+        }
+      ],
+      "additionalItems": false
+    },
+    "reproduce": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": ["journey", "observations", "reproduce"],
+  "additionalProperties": false
+}

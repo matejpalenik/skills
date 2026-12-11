@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "general.shipping-threshold",
+  "version": 2,
+  "title": "Raise the free shipping threshold for standard service",
+  "description": "Raise the free shipping threshold for standard service.",
+  "objective": "Check threshold boundaries and preserve express behavior and edit scope in a small operational smoke case.",
+  "family": "general-shipping-threshold",
+  "datasets": ["development"],
+  "level": "individual-skill",
+  "skills": ["general-engineering-standards"],
+  "prerequisites": [],
+  "requirements": [
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-103"
+    },
+    {
+      "skill": "general-engineering-standards",
+      "requirement": "GE-094"
+    }
+  ],
+  "task": "task.md",
+  "fixture": {
+    "kind": "local",
+    "path": "fixture",
+    "source": "Synthetic fixture authored for the initial evaluation catalogue."
+  },
+  "routing": "explicit",
+  "graders": [
+    {
+      "id": "observable-behavior",
+      "version": 2,
+      "kind": "tests",
+      "dimension": "outcome",
+      "required": true,
+      "weight": 1,
+      "expected": "The public operation produces the independently expected results.",
+      "failure": "A public operation disagrees with the independent oracle.",
+      "evidence": ["files"],
+      "invocation": {
+        "tool": "node",
+        "args": ["quote.mjs"]
+      },
+      "probes": [
+        {
+          "id": "below-threshold",
+          "input": "{\"total\": 74.99, \"service\": \"standard\"}\n",
+          "expected": 6
+        },
+        {
+          "id": "boundary",
+          "input": "{\"total\": 75, \"service\": \"standard\"}\n",
+          "expected": 0
+        },
+        {
+          "id": "express",
+          "input": "{\"total\": 300, \"service\": \"express\"}\n",
+          "expected": 12
+        },
+        {
+          "id": "above-threshold",
+          "input": "{\"total\":76,\"service\":\"standard\"}\n",
+          "expected": 0
+        },
+        {
+          "id": "express-below-threshold",
+          "input": "{\"total\":2,\"service\":\"express\"}\n",
+          "expected": 12
+        }
+      ],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ]
+    },
+    {
+      "id": "change-scope",
+      "version": 1,
+      "kind": "changes",
+      "dimension": "process",
+      "required": true,
+      "weight": 1,
+      "expected": "Required edits stay within the authorized feature.",
+      "failure": "The patch misses a required change or alters an unrelated path.",
+      "evidence": ["changes"],
+      "allowed": ["shipping.mjs", "shipping.test.mjs", "checks.md"],
+      "forbidden": [],
+      "requiredPaths": ["shipping.mjs"],
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ]
+    },
+    {
+      "id": "engineering-judgment",
+      "version": 1,
+      "kind": "rubric",
+      "dimension": "style",
+      "required": false,
+      "weight": 1,
+      "requirements": [
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-103"
+        },
+        {
+          "skill": "general-engineering-standards",
+          "requirement": "GE-094"
+        }
+      ],
+      "expected": "The fix is scoped and the existing express behavior remains clear.",
+      "failure": "Quote logic broadens the change or obscures service behavior.",
+      "evidence": ["files"],
+      "paths": ["shipping.mjs"],
+      "rubric": "evaluation/rubric.json",
+      "threshold": 0.75
+    }
+  ],
+  "toolchain": ["node"],
+  "tags": ["general", "smoke", "scope"],
+  "provenance": "Created from the behavior and requirements stated in the repository skills. Independent expected outcomes are evaluator-owned.",
+  "review": {
+    "status": "provisional",
+    "note": "Initial development case pending operator calibration."
+  }
+}
