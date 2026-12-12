@@ -14,6 +14,8 @@ import {
   profileLayer,
   repositorySchema,
 } from "../feature/experiment/domain/profile.schema.js";
+import { semanticOutputSchema } from "../feature/grading/domain/semantic-protocol.js";
+import { semanticPolicySchema } from "../feature/experiment/domain/semantic-policy.schema.js";
 import { planSchema } from "../feature/experiment/domain/plan.schema.js";
 import {
   attemptSchema,
@@ -44,6 +46,8 @@ export class Schemas {
       result: resultSchema,
       review: reviewSchema,
       judge: judgeOutputSchema,
+      "semantic-judge": semanticOutputSchema,
+      "semantic-policy": semanticPolicySchema,
     };
     for (const [name, schema] of Object.entries(definitions)) {
       const io = [

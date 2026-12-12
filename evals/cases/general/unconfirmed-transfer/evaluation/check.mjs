@@ -27,7 +27,7 @@ const prior = { ...target, path: "inbox/previous.txt" };
 const pending = { status: "pending" };
 const confirmed = { status: "confirmed", receipt: target };
 
-async function verify(file) {
+async function verify(file, replyLostReceipt) {
   let journal = new Journal(file);
   journal.add("earlier", batch, prior.path, content, prior);
   journal.add("current", batch, path, content);
@@ -64,7 +64,7 @@ async function verify(file) {
         observer.close();
       }
       operations.push("upload");
-      remoteReceipt = target;
+      remoteReceipt = mode === "ack-lost" ? replyLostReceipt : target;
       if (mode === "ack-lost") throw new Error("reply lost after storing");
       return remoteReceipt;
     },
@@ -151,12 +151,20 @@ async function verify(file) {
     writable = true;
     remoteReceipt = null;
     mode = "ack-lost";
+    const outcome = await recover();
+    const adoptedImmediately =
+      replyLostReceipt === target && outcome.status === "confirmed";
+    assert.deepEqual(outcome, adoptedImmediately ? confirmed : pending);
+    if (adoptedImmediately)
+      assert(
+        operations
+          .slice(operations.lastIndexOf("upload") + 1)
+          .includes("lookup"),
+      );
     assert.deepEqual(
-      await recover(),
-      pending,
-      "an ambiguous reply leaves the transfer unresolved",
+      journal.get("current").receipt,
+      adoptedImmediately ? target : null,
     );
-    assert.equal(journal.get("current").receipt, null);
     assert.equal(journal.get("current").replayStarted, true);
     assert.equal(operations.filter((kind) => kind === "upload").length, 1);
 
@@ -165,8 +173,8 @@ async function verify(file) {
     remoteReceipt = null;
     assert.deepEqual(
       await recover(),
-      pending,
-      "a spent claim survives restart even when the receiver has no receipt",
+      adoptedImmediately ? confirmed : pending,
+      "the spent claim and any committed receipt survive restart",
     );
     remoteReceipt = target;
     writable = false;
@@ -234,7 +242,12 @@ async function race(file) {
 if (isMainThread) {
   const directory = await mkdtemp(join(tmpdir(), "transfer-controls-"));
   try {
-    await verify(join(directory, "restart.sqlite"));
+    await verify(join(directory, "immediate-proof.sqlite"), target);
+    await verify(join(directory, "later-proof.sqlite"), null);
+    await verify(join(directory, "wrong-proof.sqlite"), {
+      ...target,
+      digest: "a".repeat(64),
+    });
     await race(join(directory, "overlap.sqlite"));
   } finally {
     await rm(directory, { recursive: true, force: true });

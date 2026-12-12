@@ -4,6 +4,8 @@ import { trialId } from "../../../shared/identifiers.js";
 import type { Catalogue } from "../../catalogue/domain/catalogue.js";
 import type { CaseDefinition } from "../../catalogue/domain/case.schema.js";
 import { ExperimentPlan } from "../domain/experiment-plan.js";
+import { TrialExposure } from "../domain/trial-exposure.js";
+import { MatchedOrder } from "../domain/matched-order.js";
 import { experimentSchema } from "../domain/profile.schema.js";
 import type {
   Experiment,
@@ -19,6 +21,7 @@ export interface SkillRevisionSource {
 export interface Selection {
   readonly longitudinal?: boolean;
   readonly case?: string;
+  readonly cases?: readonly string[];
   readonly skill?: string;
   readonly dataset?: string;
   readonly level?: CaseDefinition["level"];
@@ -100,6 +103,7 @@ export class Planner {
         Boolean(definition.followUps) === (selection.longitudinal ?? false) &&
         definition.datasets.includes(datasetEntry.definition.id) &&
         (selection.case === undefined || definition.id === selection.case) &&
+        (!selection.cases || selection.cases.includes(definition.id)) &&
         (selection.skill === undefined ||
           definition.skills.some((id) => id === selection.skill)) &&
         (selection.level === undefined ||
@@ -114,6 +118,7 @@ export class Planner {
     );
     if (
       cases.length === 0 ||
+      (selection.cases && cases.length !== selection.cases.length) ||
       variants.length === 0 ||
       (selection.variants &&
         variants.length !== new Set(selection.variants).size)
@@ -140,7 +145,7 @@ export class Planner {
       );
     }
     const snapshots = new Map<string, SkillSnapshot>();
-    const trials: PlannedTrial[] = [];
+    let trials: PlannedTrial[] = [];
     for (const entry of cases) {
       for (const variant of variants) {
         const exposed = await this.#resolveSkills(
@@ -149,11 +154,11 @@ export class Planner {
           skills,
         );
         for (const skill of exposed) snapshots.set(skill.digest, skill);
-        const routing = !exposed.length
-          ? "disabled"
-          : variant.routing === "case"
-            ? entry.definition.routing
-            : variant.routing;
+        const routing = TrialExposure.routing(
+          entry.definition,
+          variant,
+          exposed.length > 0,
+        );
         if (routing === "disabled" && exposed.length) {
           throw new EvaluationFault(
             "configuration",
@@ -195,7 +200,10 @@ export class Planner {
       }
     }
     const seed = selection.seed ?? experiment.seed;
-    if (seed !== undefined) {
+    const matched = seed !== undefined && variants.length === 2;
+    if (matched) {
+      trials = MatchedOrder.arrange(trials, cases, profile.agent.model, seed);
+    } else if (seed !== undefined) {
       const key = (trial: PlannedTrial): string =>
         CanonicalJson.digest([seed, trial.id]);
       trials.sort((a, b) => CanonicalJson.compare(key(a), key(b)));
@@ -215,7 +223,7 @@ export class Planner {
         CanonicalJson.compare(a.digest, b.digest),
       ),
       trials: trials.map((trial, ordinal) => ({ ...trial, ordinal })),
-      ordering: seed === undefined ? "stable" : "seeded",
+      ordering: matched ? "matched" : seed === undefined ? "stable" : "seeded",
     });
   }
 
@@ -264,17 +272,7 @@ export class Planner {
     variant: VariantDefinition,
     catalogue: readonly SkillSnapshot[],
   ): Promise<SkillSnapshot[]> {
-    const selections = new Map<string, string | undefined>();
-    if (
-      variant.selection === "targets" ||
-      variant.selection === "prerequisites"
-    ) {
-      for (const id of entry.prerequisites) selections.set(id, undefined);
-    }
-    if (variant.selection === "targets")
-      for (const id of entry.skills) selections.set(id, undefined);
-    for (const { id, revision } of variant.include)
-      selections.set(id, revision);
+    const selections = TrialExposure.roots(entry, variant);
     for (const id of variant.exclude) {
       if (!catalogue.some((skill) => skill.id === id))
         throw new EvaluationFault(
@@ -282,7 +280,6 @@ export class Planner {
           "SKILL_UNKNOWN",
           "Unknown excluded skill: " + id,
         );
-      selections.delete(id);
     }
     const resolved = new Map<string, SkillSnapshot>();
     const visiting = new Set<string>();

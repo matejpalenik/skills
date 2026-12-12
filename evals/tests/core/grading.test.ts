@@ -1,5 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { SafeFiles } from "../../src/shared/safe-files.js";
+import { CanonicalJson } from "../../src/shared/canonical.js";
 import { Configuration } from "../../src/feature/experiment/application/configuration.js";
 import { GradingEngine } from "../../src/feature/grading/application/grading-engine.js";
 import { HistoricalAssessments } from "../../src/feature/grading/application/historical-assessments.js";
@@ -364,7 +365,10 @@ it.each([
       result: vi.fn().mockResolvedValue(null),
       claim: vi.fn().mockResolvedValue(vi.fn()),
       optional: vi.fn().mockResolvedValue(undefined),
-      read: vi.fn().mockResolvedValue({ value: review }),
+      read: vi.fn().mockResolvedValue({
+        value: review,
+        sha256: CanonicalJson.digest(review),
+      }),
       write,
     } as unknown as RunRecords;
     const historical = new HistoricalAssessments(engine(true));
@@ -381,7 +385,7 @@ it.each([
     await expect(
       historical.regrade(artifacts, trial.id, signal, {
         criterion: review.criterion,
-        reviews: ["a".repeat(64)],
+        reviews: [CanonicalJson.digest(review)],
         live: false,
       }),
     ).rejects.toMatchObject({ code: "REVIEW_EVIDENCE_INCOMPLETE" });
@@ -444,6 +448,49 @@ it("checks Promptfoo rubric blinding and strict, evidence-backed verdicts", asyn
       expect.objectContaining({ code: "JUDGE_INVALID_OUTPUT" }),
     );
   }
+});
+
+it("keeps a legacy rubric pending when its decision is mandatory", async () => {
+  const { entry, attempt } = await fixture(true);
+  const review = entry.definition.graders.find(
+    ({ id }) => id === "human-review",
+  );
+  if (!review) throw new Error("Missing rubric fixture");
+  const assess = vi.fn<ModelJudge["assess"]>().mockResolvedValue({
+    configuration: {
+      requested: "fixture-judge",
+      effective: "fixture-judge",
+      usage: ResourceUsage.empty(),
+    },
+    output: {
+      criterion: "human-review",
+      verdict: "pass",
+      score: 1,
+      evidence: ["file/answer.json"],
+      rationale: "One judge accepted the fixture answer",
+      insufficientEvidence: false,
+    },
+    failure: null,
+  });
+  const grading = new GradingEngine(
+    { invoke: () => Promise.reject(new Error("No command grader expected")) },
+    { assess },
+  );
+  const criterion = graderSchema.parse({
+    ...review,
+    kind: "rubric",
+    required: true,
+  });
+  const context = { entry, attempt, profile, signal };
+  expect((await grading.assess(criterion, context, true)).verdict).toBe(
+    "insufficient",
+  );
+  expect(assess).not.toHaveBeenCalled();
+  expect(
+    (await grading.assess({ ...criterion, required: false }, context, true))
+      .verdict,
+  ).toBe("pass");
+  expect(assess).toHaveBeenCalledTimes(1);
 });
 
 it("keeps observed provider usage when the returned rubric judgment is invalid", async () => {

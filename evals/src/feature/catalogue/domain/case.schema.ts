@@ -3,6 +3,7 @@ import { feedbackIdentitySchema } from "./feedback.schema.js";
 import {
   caseId,
   datasetId,
+  digest,
   fraction,
   identifier,
   natural,
@@ -129,6 +130,7 @@ export const graderSchema = z.discriminatedUnion("kind", [
   criterion.extend({
     kind: z.literal("tests"),
     invocation,
+    resources: relativePath.optional(),
     probes: z
       .array(
         z.strictObject({
@@ -153,6 +155,7 @@ export const graderSchema = z.discriminatedUnion("kind", [
     tool: identifier.optional(),
     skill: skillId.optional(),
     command: z.union([text, z.array(text).min(1)]).optional(),
+    completedTests: z.literal(true).optional(),
     minimum: natural,
     maximum: natural.optional(),
     onUnobservable: z.enum(["fail", "insufficient"]).default("insufficient"),
@@ -197,6 +200,7 @@ export const caseSchema = stage.extend({
   description: text,
   objective: text,
   family: identifier,
+  lineage: z.array(identifier).min(1).max(16).optional(),
   datasets: z.array(datasetId).min(1),
   level,
   skills: z.array(skillId).min(1),
@@ -237,6 +241,29 @@ export const datasetSchema = z.strictObject({
   cases: z.array(caseId).min(1),
   owner: text,
   provenance: text,
+  selection: z
+    .strictObject({
+      version: z.literal(1),
+      frozenAt: z.iso.datetime(),
+      population: text,
+      frame: text,
+      custodian: identifier,
+      candidates: z
+        .array(
+          z.strictObject({
+            case: caseId,
+            family: identifier,
+            origin: text,
+            exposure: z.enum(["unexposed", "exposed", "unknown"]),
+            disposition: z.enum(["included", "excluded"]),
+            reason: text,
+            digest: digest.optional(),
+          }),
+        )
+        .min(1)
+        .max(10000),
+    })
+    .optional(),
   review: z.strictObject({
     status: reviewStatus,
     reviewer: text.optional(),

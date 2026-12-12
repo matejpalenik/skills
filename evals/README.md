@@ -143,6 +143,12 @@ Complete `assessment.json` using [the review schema](schemas/review.schema.json)
 
 The property cases require review of the submitted generated-input tests in addition to mutation probes. `application.customer-state` requires review of reproduction evidence. The three technical design cases, `debugging.unknown-transient`, `formal.method-scope`, and `general.review-pages` require a review of the structured decision and the narrative together, using the supplied fixture context. The three TLA+ cases require review of the verification notes or design against the checked model. Pending required reviews leave the overall verdict indeterminate when the other criteria pass. An unconditional required criterion cannot be marked not applicable.
 
+## Run an automated semantic programme
+
+The harness can run a bounded diagnostic calibration through Promptfoo. An independent signed release and replayable qualification evidence are required to attach a live semantic policy to a new programme.
+See the [semantic evaluation runbook](SEMANTIC_EVALUATION.md) for admission
+rules, resource limits, the offline demonstration, and the live commands.
+
 ## Run a longitudinal evaluation
 
 The maintainability pilot uses two provisional development cases. Each pair
@@ -169,7 +175,14 @@ npm run --silent eval -- longitudinal run --live --plan longitudinal-pilot.json
 npm run --silent eval -- longitudinal report "$RUN_ID" --out trajectory-results.json
 ```
 
-The plan schedules four pairs and at most 24 single-attempt stages. Each stage
+The default plan schedules four pairs and at most 24 single-attempt stages.
+Repeat `--case` to select specific longitudinal cases, use `--repetitions` to
+set the paired repeat count, and use `--seed` for seeded matched assignment.
+For example, plan only the export case with
+`longitudinal plan --case general.longitudinal-export-jobs --repetitions 2 --seed 42 --out export.plan.json`.
+Fresh plans screen distinctive fragments of future briefs before inheritance.
+This screen detects substantial copied text and leaves paraphrase and knowledge
+transfer to study design and review. Each stage
 has a four-minute agent limit and a two-minute inactivity limit. Admission
 reserves three stage allocations for each arm before beginning a pair. With the
 pilot's 175,000-token estimate per stage, the programme budget is 4.2 million
@@ -224,10 +237,11 @@ under the current contract, including replacement requirements. A semantic
 quality criterion can compare complete current and predecessor evidence.
 Mandatory requirements need a visible source in the task or project contract.
 An optional ownership or maintainability finding cannot reverse a mandatory
-verdict. The Node suite gate requires a successful nonempty TAP result.
-Mutation probes separately require a failing assertion for the selected
-regression. Project test execution observed in the agent trace is a third
-measurement.
+verdict. The export case runs the submitted suite on the original project and a
+behaviorally equivalent interface. The tests must pass both and expose
+independently injected faults in output formatting and retry delay through
+assertions on exercised behavior. A recorded test command provides a separate
+process observation when the operation completed and returned test results.
 
 The unit of analysis is a paired three-stage trajectory. Count failed initial
 changes in the assigned denominator. Compare extension, requirement-change
@@ -237,6 +251,34 @@ failed and incomplete attempts. Time, tokens and actual reported cost have
 separate fields. Treat reviewer findings on inherited repairs and documentation
 quality as evidence about the artifacts. The pilot has four paired trajectories
 and supports exploratory comparisons.
+
+## Plan and read a matched study
+
+With two variants and a seed, ordinary planning shuffles case and repetition
+blocks and assigns the first arm within each block. Family, case and model
+identify a block. Use one agent worker for a prespecified study. The report
+shows planned and observed order, counts unresolved pairs with their
+plausible extremes, and reports win, loss and tie counts. Complete-case
+estimates weight cases equally within families and use one weight per family.
+The interval assumes independent family blocks. A zero control success rate
+leaves the relative rate undefined.
+
+A named experiment can freeze a `study` with a population, observation
+window, minimum family count and sample-size basis, effect margin and
+confidence, and maximum added agent duration. Prespecify superiority,
+non-inferiority or equivalence and the family weights if needed. Record the
+sample-size simulation and any claims requiring separate comparisons before
+dispatch. The duration limit is a sample mean for matched successful arms.
+Review sampling, interference, missingness and family independence before
+generalizing or using the result for a release decision. Current provisional
+cases and development data support exploratory observations.
+
+Validation datasets require a frozen `selection` register with population,
+sampling frame, custodian, included and excluded candidates, case versions,
+reasons and prior exposure. Declared lineage, identical fixture contents across
+renamed paths, and task and fixture similarity can quarantine overlap with
+development or regression. Independent custody and review establish exposure
+and semantic overlap beyond the screening rules.
 
 ## Add a case
 

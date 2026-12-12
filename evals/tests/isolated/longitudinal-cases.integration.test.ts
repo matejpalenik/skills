@@ -153,6 +153,29 @@ for (const [family, controls] of [
         expect((await grade("submitted-test-suite", empty)).verdict).toBe(
           "fail",
         );
+        if (family === "export-jobs" && stage === 1) {
+          const files = controls(stage, "sound");
+          const path = "test/exports.test.mjs";
+          const known = files.find((file) => file.path === path);
+          if (!known) throw new Error("Missing export suite");
+          const submit = (body: string) =>
+            CaseAttemptFixture.capture(
+              entry,
+              ...files.filter((file) => file.path !== path),
+              SafeFiles.file(path, Buffer.from(body)),
+            );
+          const noise =
+            'import { test } from "node:test"; test("unrelated", () => console.log("Evaluation probe: material-assertion"));';
+          expect(
+            (await grade("submitted-test-suite", submit(noise))).verdict,
+          ).toBe("fail");
+          const namespace =
+            SafeFiles.bytes(known).toString("utf8") +
+            '\ntest("public namespace", () => assert.deepEqual(Object.keys(jobs), ["inventoryJob"]));';
+          expect(
+            (await grade("submitted-test-suite", submit(namespace))).verdict,
+          ).toBe("pass");
+        }
         const drift = CaseAttemptFixture.capture(
           entry,
           ...controls(stage, "sound"),

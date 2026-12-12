@@ -29,14 +29,16 @@ export class LongitudinalPlan {
     const keys = new Map(
       subjects.map(({ definition }, index) => [definition.id, index]),
     );
-    const trials = [...root.data.trials].sort((a, b) => {
-      const byBlock =
-        a.repetition - b.repetition || CanonicalJson.compare(a.case, b.case);
-      if (byBlock !== 0) return byBlock;
-      const offset = (keys.get(a.case) ?? 0) + a.repetition - 1;
-      const first = offset % 2 === 0 ? "baseline" : "treatment";
-      return Number(b.variant === first) - Number(a.variant === first);
-    });
+    const trials = [...root.data.trials];
+    if (root.data.ordering !== "matched")
+      trials.sort((a, b) => {
+        const byBlock =
+          a.repetition - b.repetition || CanonicalJson.compare(a.case, b.case);
+        if (byBlock !== 0) return byBlock;
+        const offset = (keys.get(a.case) ?? 0) + a.repetition - 1;
+        const first = offset % 2 === 0 ? "baseline" : "treatment";
+        return Number(b.variant === first) - Number(a.variant === first);
+      });
     const planned = ExperimentPlan.create({
       schemaVersion,
       cases,
@@ -44,15 +46,18 @@ export class LongitudinalPlan {
       experiment,
       profile,
       skills,
-      ordering: "stable",
-      longitudinal: { version: 1, advanceOn: "mandatory-pass" },
+      ordering: root.data.ordering === "matched" ? "matched" : "stable",
+      longitudinal: { version: 2, advanceOn: "mandatory-pass" },
       trials: trials.map((trial, ordinal) => ({ ...trial, ordinal })),
     });
-    this.validate(planned.data);
+    this.validate(planned.data, "prepare");
     return planned;
   }
 
-  public static validate(plan: Plan): void {
+  public static validate(
+    plan: Plan,
+    phase: "prepare" | "execute" = "execute",
+  ): void {
     const { profile } = plan;
     const scripted = profile.agent.adapter === "scripted";
     const native =
@@ -68,6 +73,12 @@ export class LongitudinalPlan {
       !plan.longitudinal ||
       count > 24 ||
       count > profile.limit.maxAttempts ||
+      (plan.longitudinal.version === 2 &&
+        (plan.trials.length !==
+          plan.cases.length * (plan.experiment.repetitions ?? 0) * 2 ||
+          plan.trials.some(
+            ({ repetition }) => repetition > (plan.experiment.repetitions ?? 0),
+          ))) ||
       profile.limit.agentConcurrency !== 1 ||
       profile.limit.retries !== 0 ||
       profile.judge.mode !== "disabled" ||
@@ -103,7 +114,11 @@ export class LongitudinalPlan {
                 ({ required, kind }) => required && kind === "changes",
               ) ||
               graders.some(
-                ({ required, kind }) => required && kind === "rubric",
+                ({ required, kind }) =>
+                  phase === "execute" &&
+                  !plan.semantic &&
+                  required &&
+                  kind === "rubric",
               ),
           ),
       )
@@ -111,7 +126,7 @@ export class LongitudinalPlan {
       throw new EvaluationFault(
         "configuration",
         "LONGITUDINAL_PLAN_INVALID",
-        "Longitudinal execution requires bounded native pairs, explicit standards and no model grading",
+        "Longitudinal execution requires bounded pairs, explicit standards and qualified programme-level grading",
       );
 
     const keys = new Set<string>();
@@ -258,6 +273,7 @@ export class LongitudinalPlan {
     entry: ResolvedCase,
     files: readonly FrozenFile[],
     identities: readonly string[],
+    stage: Stage | 0 = 0,
   ): void {
     const normalized = (text: string) =>
       text.normalize("NFC").replace(/\s+/gu, " ").trim();
@@ -280,6 +296,24 @@ export class LongitudinalPlan {
       ...(entry.followUps ?? []).map(({ task }) => normalized(task)),
       ...identities,
     ];
+    const authored = entry.followUps ?? [];
+    const next = Math.max(0, stage - 1);
+    const future =
+      plan.longitudinal?.version === 2
+        ? authored.slice(next).flatMap(({ task }) => this.#fragments(task))
+        : [];
+    const shared = new Set([
+      ...this.#fragments(entry.task),
+      ...authored.slice(0, next).flatMap(({ task }) => this.#fragments(task)),
+      ...(stage > 0
+        ? entry.fixture.flatMap((file) =>
+            this.#fragments(SafeFiles.bytes(file).toString("utf8")),
+          )
+        : []),
+    ]);
+    const distinctive = new Set(
+      future.filter((fragment) => !shared.has(fragment)),
+    );
     const paths = new Set<string>();
     for (const file of files) {
       const path = file.path.normalize("NFC").toLowerCase();
@@ -292,7 +326,11 @@ export class LongitudinalPlan {
         basename === "agents.md" ||
         path.split("/").includes("evaluation") ||
         privateDigests.has(file.sha256) ||
-        forbiddenText.some((value) => value.length > 0 && text.includes(value))
+        forbiddenText.some(
+          (value) => value.length > 0 && text.includes(value),
+        ) ||
+        (distinctive.size > 0 &&
+          this.#fragments(text).some((fragment) => distinctive.has(fragment)))
       ) {
         throw new EvaluationFault(
           "evidence",
@@ -302,5 +340,18 @@ export class LongitudinalPlan {
       }
       paths.add(path);
     }
+  }
+
+  static #fragments(text: string): string[] {
+    const words =
+      text
+        .normalize("NFC")
+        .toLowerCase()
+        .match(/[\p{L}\p{N}_]+/gu) ?? [];
+    const length = 20;
+    return Array.from(
+      { length: Math.max(0, words.length - length + 1) },
+      (_, index) => words.slice(index, index + length).join(" "),
+    );
   }
 }

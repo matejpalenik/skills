@@ -1,8 +1,14 @@
 import { expect, it } from "vitest";
 import { Harness } from "../../src/bootstrap/harness.js";
 import { Configuration } from "../../src/feature/experiment/application/configuration.js";
+import { ExperimentPlan } from "../../src/feature/experiment/domain/experiment-plan.js";
+import { CanonicalJson } from "../../src/shared/canonical.js";
 import { SafeFiles } from "../../src/shared/safe-files.js";
-import { identifier, relativePath } from "../../src/shared/identifiers.js";
+import {
+  identifier,
+  relativePath,
+  trialId,
+} from "../../src/shared/identifiers.js";
 
 it("resolves defaults, repository options, profile options and invocation overrides in order", () => {
   const profile = Configuration.profile(
@@ -74,4 +80,38 @@ it("rejects paths with parent segments and path-like identifiers", () => {
   expect(relativePath.safeParse("app/../private").success).toBe(false);
   expect(identifier.safeParse("/private").success).toBe(false);
   expect(() => SafeFiles.resolve("/managed", "../unmanaged")).toThrow();
+});
+
+it("reconstructs matched assignment and rejects a missing pair or treatment exposure", async () => {
+  const harness = await Harness.open(
+    new URL("../../", import.meta.url).pathname,
+  );
+  const request = {
+    controlled: true,
+    overrides: {},
+    selection: { dataset: "offline", seed: 42, repetitions: 2 },
+  };
+  const { data: plan } = await harness.plan(request);
+  expect(plan.ordering).toBe("matched");
+  expect((await harness.plan(request)).data.trials).toEqual(plan.trials);
+  const { digest, ...body } = plan;
+  expect(CanonicalJson.digest(body)).toBe(digest);
+  expect(() =>
+    ExperimentPlan.create({ ...body, trials: plan.trials.slice(0, 2) }),
+  ).toThrow(expect.objectContaining({ code: "MATCHED_ASSIGNMENT_MISMATCH" }));
+  const lost = plan.trials.map((trial) => {
+    if (trial.variant !== "treatment") return trial;
+    const { id, ordinal, ...original } = trial;
+    const altered = {
+      ...original,
+      skillDigests: [],
+      routing: "disabled" as const,
+    };
+    const newId = trialId.parse(CanonicalJson.digest(altered));
+    expect(newId).not.toBe(id);
+    return { ...altered, ordinal, id: newId };
+  });
+  expect(() => ExperimentPlan.create({ ...body, trials: lost })).toThrow(
+    expect.objectContaining({ code: "INVALID_TRIAL_EXPOSURE" }),
+  );
 });

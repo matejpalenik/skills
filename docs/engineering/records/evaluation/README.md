@@ -12,6 +12,8 @@ These reports document how the engineering skills and evaluation harness were te
 | [Historical evaluation repeats](historical-repeats-2026-12-10.md) | [Comparative results, sealed run audit, and independent test replay](evidence/historical-repeats-2026-12-10/) |
 | [Longitudinal qualification](longitudinal-qualification-2026-12-10.md) | [Plan, fixture packaging, coverage, and preflight checks](evidence/longitudinal-qualification-2026-12-10/) |
 | [Longitudinal live pilot](longitudinal-live-pilot-2026-12-10.md) | [Stage outcomes, effort, and review counts](evidence/longitudinal-live-pilot-2026-12-10/) |
+| [Automated semantic evaluation](automated-semantic-evaluation-2026-12-12.md) | [Offline checks and historical replay](evidence/automated-semantic-evaluation-2026-12-12/) |
+| [Harness audit and remediation](harness-audit-2026-12-12.md) | [Independent follow-up](harness-audit-2026-12-12.md#independent-follow-up-review) and [launch plan](harness-audit-2026-12-12.md#launch-and-scale-plan) |
 
 The evidence files are publication copies of saved results. They retain the recorded verdicts, measures, and cited content digests. Session and workspace identifiers, machine paths, raw agent responses, and reviewer identities were removed where present. Digests refer to the original inputs and sealed results. Raw traces, blinded review packets and indexes, and protected holdout data are held in restricted storage.
 

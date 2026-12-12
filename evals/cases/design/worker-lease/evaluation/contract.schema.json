@@ -22,11 +22,11 @@
           },
           "scenario": {
             "type": "string",
-            "minLength": 8
+            "pattern": "\\S"
           },
           "observable": {
             "type": "string",
-            "minLength": 10
+            "pattern": "\\S"
           }
         },
         "required": ["requirement", "scenario", "observable"],

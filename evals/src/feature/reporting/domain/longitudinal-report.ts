@@ -1,3 +1,4 @@
+import type { SemanticResourceUsage } from "../../grading/domain/semantic-judgment.js";
 import type { Stored } from "../../evidence/application/artifacts.port.js";
 import type { Budget } from "../../execution/domain/budget.js";
 import type { RunId } from "../../execution/application/ports.js";
@@ -19,6 +20,7 @@ import type {
 } from "../../experiment/domain/plan.schema.js";
 import { CanonicalJson } from "../../../shared/canonical.js";
 import { EvaluationFault } from "../../../shared/fault.js";
+import { PairedEffects } from "./paired-effects.js";
 
 type StageOutcome =
   | "not-started"
@@ -30,7 +32,8 @@ type StageOutcome =
   | "grading-error"
   | "missing-evidence"
   | "pending-assessment"
-  | "contaminated";
+  | "contaminated"
+  | "indeterminate";
 
 export interface StageObservation {
   readonly stage: Stage;
@@ -45,6 +48,8 @@ export interface StageObservation {
   readonly seal: string | null;
   readonly attempted: boolean;
   readonly execution: Attempt["agent"]["status"] | null;
+  readonly started?: string;
+  readonly ended?: string;
   readonly failure: Failure | null;
   readonly evidenceError: Failure | null;
   readonly session: string | null;
@@ -206,6 +211,7 @@ export class LongitudinalReport {
     plan: Plan,
     observed: readonly TrajectoryObservation[],
     budget: Budget["status"],
+    judgeProgramme?: SemanticResourceUsage,
   ) {
     const trajectories = observed.map((trajectory) => ({
       ...trajectory,
@@ -302,9 +308,48 @@ export class LongitudinalReport {
           (estimate.mode === "estimated" ? estimate.perOperation : 0)),
       0,
     );
+    const pairedEffects =
+      plan.longitudinal?.version === 2
+        ? PairedEffects.build(
+            plan,
+            pairs.map((pair) => {
+              const control = results.get(pair.baseline);
+              const treatment = results.get(pair.treatment);
+              const outcome = (
+                trajectory: TrajectoryObservation | undefined,
+              ) =>
+                trajectory?.outcome === "passed"
+                  ? true
+                  : trajectory?.outcome === "engineering-failure"
+                    ? false
+                    : null;
+              const startA = control?.stages[0]?.started;
+              const startB = treatment?.stages[0]?.started;
+              return {
+                case: pair.case,
+                repetition: pair.repetition,
+                control: outcome(control),
+                treatment: outcome(treatment),
+                addedDurationMs:
+                  pair.conditionalTreatmentMinusBaseline.lifecycle
+                    ?.durationMs ?? null,
+                scheduledFirst:
+                  pair.first === "baseline" ? "control" : "treatment",
+                startedFirst:
+                  startA && startB && startA !== startB
+                    ? startA < startB
+                      ? "control"
+                      : "treatment"
+                    : null,
+              };
+            }),
+            false,
+          )
+        : null;
     return {
       schemaVersion: 1,
       record: "longitudinal-summary",
+      ...(judgeProgramme ? { judgeProgramme } : {}),
       run,
       plan: plan.digest,
       assignedTrajectories: plan.trials.length,
@@ -326,6 +371,7 @@ export class LongitudinalReport {
       },
       programmeEffort: this.#effort(observations),
       pairs,
+      ...(pairedEffects && { pairedEffects }),
       trajectories,
       comparisons: {
         wins: pairs.filter(({ comparison }) => comparison === "win").length,

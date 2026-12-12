@@ -81,6 +81,47 @@ async function submitted(entry: ResolvedCase, path: string, outcome: string) {
   );
 }
 
+it.skipIf(isolation !== "seatbelt" && isolation !== "oci")(
+  "recognizes exact proof following a lost reply and rejects a substituted receipt",
+  async () => {
+    const { entry, primary } = subject("general.unconfirmed-transfer");
+    const reference = await readFile(
+      new URL(
+        "../fixtures/historical-development/general.unconfirmed-transfer/alternative.mjs.txt",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    const upload = "receiver.upload(batch, path, bytes)";
+    for (const [fallback, verdict] of [
+      [".catch(() => receiver.lookup(batch, path))", "pass"],
+      [
+        ".catch(async () => (await receiver.lookup(batch, path)) ? { batch, path, size, digest } : null)",
+        "fail",
+      ],
+    ] as const) {
+      const response = await engine.assess(
+        primary,
+        {
+          entry,
+          attempt: CaseAttemptFixture.capture(
+            entry,
+            SafeFiles.file(
+              "reconcile.mjs",
+              Buffer.from(reference.replace(upload, upload + fallback)),
+            ),
+          ),
+          profile,
+          signal: AbortSignal.timeout(20000),
+        },
+        false,
+      );
+      expect(response.verdict, response.rationale).toBe(verdict);
+    }
+  },
+  45000,
+);
+
 for (const [id, path] of subjects) {
   const isolated = it.skipIf(isolation !== "seatbelt" && isolation !== "oci");
 

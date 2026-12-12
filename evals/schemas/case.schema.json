@@ -749,6 +749,12 @@
                         "minItems": 1,
                         "type": "array"
                       },
+                      "resources": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
                       "version": {
                         "exclusiveMinimum": 0,
                         "maximum": 9007199254740991,
@@ -793,6 +799,10 @@
                             "type": "array"
                           }
                         ]
+                      },
+                      "completedTests": {
+                        "const": true,
+                        "type": "boolean"
                       },
                       "dimension": {
                         "enum": [
@@ -2080,6 +2090,12 @@
                         "minItems": 1,
                         "type": "array"
                       },
+                      "resources": {
+                        "maxLength": 350,
+                        "minLength": 1,
+                        "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                        "type": "string"
+                      },
                       "version": {
                         "exclusiveMinimum": 0,
                         "maximum": 9007199254740991,
@@ -2124,6 +2140,10 @@
                             "type": "array"
                           }
                         ]
+                      },
+                      "completedTests": {
+                        "const": true,
+                        "type": "boolean"
                       },
                       "dimension": {
                         "enum": [
@@ -3413,6 +3433,12 @@
                 "minItems": 1,
                 "type": "array"
               },
+              "resources": {
+                "maxLength": 350,
+                "minLength": 1,
+                "pattern": "^[\\w.@+ -]+(?:\\/[\\w.@+ -]+)*$",
+                "type": "string"
+              },
               "version": {
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991,
@@ -3457,6 +3483,10 @@
                     "type": "array"
                   }
                 ]
+              },
+              "completedTests": {
+                "const": true,
+                "type": "boolean"
               },
               "dimension": {
                 "enum": [
@@ -4095,6 +4125,17 @@
         }
       },
       "type": "object"
+    },
+    "lineage": {
+      "items": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
     },
     "objective": {
       "minLength": 1,

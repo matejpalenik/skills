@@ -162,6 +162,29 @@ it.each([
     const context = { entry, attempt, profile, signal };
     const grade = await engine.assess(grader, context, false);
     expect(grade.verdict, grade.rationale).toBe("pass");
+    if (id === "design.worker-lease") {
+      const assess = async (payload: unknown) =>
+        await engine.assess(
+          grader,
+          {
+            ...context,
+            attempt: CaseAttemptFixture.capture(
+              entry,
+              SafeFiles.file(grader.path, Buffer.from(JSON.stringify(payload))),
+            ),
+          },
+          false,
+        );
+      for (const observable of ["CAS fails", "CAS fails."]) {
+        const checks = value.checks.map((check) =>
+          check.requirement === "R1" ? { ...check, observable } : check,
+        );
+        expect((await assess({ ...value, checks })).verdict).toBe("pass");
+      }
+      expect((await assess({ ...value, fenceCheck: "read" })).verdict).toBe(
+        "fail",
+      );
+    }
     const invalid = CaseAttemptFixture.capture(
       entry,
       SafeFiles.file(grader.path, Buffer.from("{}")),

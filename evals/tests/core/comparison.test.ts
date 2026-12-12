@@ -5,6 +5,7 @@ import { Harness } from "../../src/bootstrap/harness.js";
 import { Redactor } from "../../src/feature/evidence/infrastructure/redactor.js";
 import { Workspaces } from "../../src/feature/execution/infrastructure/workspaces.js";
 import { Comparison } from "../../src/feature/reporting/domain/comparison.js";
+import { PairedEffects } from "../../src/feature/reporting/domain/paired-effects.js";
 import { RunReport } from "../../src/feature/reporting/domain/run-report.js";
 import {
   manifestSchema,
@@ -12,9 +13,101 @@ import {
 } from "../../src/feature/execution/domain/records.schema.js";
 import { ResourceUsage } from "../../src/feature/execution/domain/usage.js";
 import { acceptanceSchema } from "../../src/feature/experiment/domain/profile.schema.js";
-import { runId } from "../../src/shared/identifiers.js";
+import { caseId, runId } from "../../src/shared/identifiers.js";
 
 const root = new URL("../../", import.meta.url).pathname;
+
+it("keeps unresolved assignments in the effect bounds and exposes a zero control rate", async () => {
+  const harness = await Harness.open(root);
+  const { data: plan } = await harness.plan({
+    controlled: true,
+    overrides: {},
+    selection: { dataset: "offline" },
+  });
+  const id = plan.cases[0]!.definition.id;
+  const common = {
+    case: id,
+    addedDurationMs: null,
+    scheduledFirst: null,
+    startedFirst: null,
+  };
+  const effect = PairedEffects.build(
+    plan,
+    [
+      { ...common, repetition: 1, control: false, treatment: true },
+      { ...common, repetition: 2, control: true, treatment: null },
+      { ...common, repetition: 3, control: null, treatment: null },
+    ],
+    false,
+  );
+  expect(effect).toMatchObject({
+    planned: 3,
+    complete: 1,
+    unresolved: 2,
+    wins: 1,
+    losses: 0,
+    absoluteDifference: 1,
+    relativePassRate: null,
+    relativeRateUnavailable: "zero-control-rate",
+    missingOutcomeBounds: [-1 / 3, 2 / 3],
+    decision: "inconclusive",
+  });
+});
+
+it("requires the observed first arm before applying a frozen benefit and duration rule", async () => {
+  const harness = await Harness.open(root);
+  const { data: base } = await harness.plan({
+    controlled: true,
+    overrides: {},
+    selection: { dataset: "offline" },
+  });
+  const study = {
+    population: "Synthetic fixture",
+    decision: "superiority" as const,
+    window: { starts: "2026-01-01T00:00:00Z", ends: "2026-02-01T00:00:00Z" },
+    margin: 0.1,
+    maximumAddedDurationMs: 100,
+    minimumFamilies: 50,
+    sampleSizeBasis: "Deterministic arithmetic control",
+    confidence: 0.95,
+  };
+  const template = base.cases[0]!;
+  const cases = Array.from({ length: 60 }, (_, index) => ({
+    ...template,
+    definition: {
+      ...template.definition,
+      id: caseId.parse("harness.family-" + index),
+      family: "family-" + index,
+    },
+  }));
+  const plan = { ...base, experiment: { ...base.experiment, study }, cases };
+  const rows = cases.flatMap(({ definition }) =>
+    [1, 2].map((repetition) => ({
+      case: definition.id,
+      repetition,
+      control: repetition === 2,
+      treatment: true,
+      addedDurationMs: repetition === 2 ? 50 : null,
+      scheduledFirst: "control" as const,
+      startedFirst: "control" as const,
+    })),
+  );
+  expect(PairedEffects.build(plan, rows, true)).toMatchObject({
+    decision: "meets-frozen-rule",
+    planned: 120,
+    wins: 60,
+    conditionalAddedDurationMs: { count: 60, mean: 50 },
+  });
+  for (const startedFirst of ["treatment", null] as const) {
+    const changed = PairedEffects.build(
+      plan,
+      rows.map((row) => ({ ...row, startedFirst })),
+      true,
+    );
+    expect(changed).toMatchObject({ decision: "inconclusive", wins: 60 });
+    expect(changed.limitations.join(" ")).toContain("dispatch order");
+  }
+});
 
 it("rejects a same-run live comparison when the selected variants used different models or reasoning", async () => {
   const harness = await Harness.open(root);

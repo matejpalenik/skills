@@ -13,6 +13,7 @@ import { SafeFiles } from "../shared/safe-files.js";
 import { level } from "../feature/catalogue/domain/case.schema.js";
 import { RequirementCoverage } from "../feature/catalogue/domain/coverage.js";
 import { ExperimentPlan } from "../feature/experiment/domain/experiment-plan.js";
+import { semanticPolicySchema } from "../feature/experiment/domain/semantic-policy.schema.js";
 import { LongitudinalPlan } from "../feature/experiment/domain/longitudinal-plan.js";
 import {
   experimentSchema,
@@ -26,6 +27,7 @@ import type {
   PolicyDecision,
   Summary,
 } from "../feature/reporting/domain/run-report.js";
+import { SemanticQualification } from "../feature/grading/application/semantic-qualification.js";
 import { Schemas } from "./schemas.js";
 
 interface Answer {
@@ -152,7 +154,7 @@ const commands = {
     info: "Record a human assessment without replacing the original grade.",
   },
   "longitudinal plan": {
-    flags: ["out"],
+    flags: ["case", "repetitions", "seed", "out"],
     positional: 0,
     info: "Freeze the paired native maintainability pilot without starting agents.",
   },
@@ -185,6 +187,21 @@ const commands = {
     flags: ["store", "input", "index", "out"],
     positional: 1,
     info: "Import authorized human assessments via the private address index.",
+  },
+  "semantic prepare": {
+    flags: ["plan", "suite", "out"],
+    positional: 0,
+    info: "Freeze the independent controls, judge panel and calibration limits without calling a model.",
+  },
+  "semantic qualify": {
+    flags: ["plan", "calibration", "qualified-plan", "out", "live"],
+    positional: 0,
+    info: "Measure a frozen calibration against the judge panel.",
+  },
+  "semantic admit": {
+    flags: ["plan", "report", "out"],
+    positional: 0,
+    info: "Attach a policy with an independently signed approval and replayable qualification report.",
   },
   calibrate: {
     flags: ["store", "restricted", "out"],
@@ -231,7 +248,8 @@ class Cli {
       process.stdout.write(this.#help());
       return 0;
     }
-    const grouped = first === "review" || first === "longitudinal";
+    const grouped =
+      first === "review" || first === "longitudinal" || first === "semantic";
     const label = grouped ? first + " " + (second ?? "") : first;
     const command = z
       .enum(Object.keys(commands) as [Command, ...Command[]])
@@ -242,7 +260,9 @@ class Cli {
     for (const flag of [...definition.flags, "json", "help"]) {
       descriptors[flag] = {
         type: booleanFlags.has(flag) ? "boolean" : "string",
-        multiple: repeatFlags.has(flag),
+        multiple:
+          repeatFlags.has(flag) ||
+          (command === "longitudinal plan" && flag === "case"),
       };
     }
     const parsed = parseArgs({
@@ -306,7 +326,10 @@ class Cli {
       output &&
       command !== "plan" &&
       command !== "longitudinal plan" &&
-      command !== "longitudinal review-export"
+      command !== "longitudinal review-export" &&
+      command !== "semantic prepare" &&
+      command !== "semantic qualify" &&
+      command !== "semantic admit"
     )
       await this.#write(output, result.value);
     process.stdout.write(
@@ -327,8 +350,97 @@ class Cli {
     const run = positionals[0] ?? "";
     const storePath = this.#string(args, "store");
     const live = this.#flag(args, "live");
+    if (
+      command === "semantic prepare" ||
+      command === "semantic qualify" ||
+      command === "semantic admit"
+    ) {
+      const plan = ExperimentPlan.restore(
+        await this.#read(this.#required(args, "plan"), 134217728),
+      );
+      const out = resolve(this.#required(args, "out"));
+      if (command === "semantic admit") {
+        const { candidate } = z
+          .object({ candidate: semanticPolicySchema })
+          .parse(await this.#read(this.#required(args, "report"), 134217728));
+        const admitted = plan.withSemantic(candidate);
+        await harness.semantic.approve(admitted.data, candidate);
+        await this.#write(out, admitted.data, true);
+        return { value: { path: out, digest: admitted.data.digest } };
+      }
+      if (command === "semantic prepare") {
+        const frozen = SemanticQualification.prepare(
+          plan,
+          await this.#read(this.#required(args, "suite"), 8388608),
+        );
+        await this.#write(out, frozen, true);
+        return {
+          value: {
+            path: out,
+            digest: frozen.digest,
+            plannedRequests: frozen.plannedRequests,
+          },
+        };
+      }
+      const requestedPath = this.#string(args, "qualified-plan");
+      const qualified = requestedPath ? resolve(requestedPath) : null;
+      if (qualified === out)
+        throw new EvaluationFault(
+          "configuration",
+          "SEMANTIC_OUTPUT_CONFLICT",
+          "The qualification report and plan need distinct paths",
+        );
+      // Check output paths before authorized inference. Writes still use exclusive creation.
+      await Promise.all(
+        [out, ...(qualified ? [qualified] : [])].map(async (path) => {
+          await SafeFiles.root(dirname(path));
+          if (
+            await lstat(path).then(
+              () => true,
+              (error: unknown) => {
+                if (!SafeFiles.absent(error)) throw error;
+                return false;
+              },
+            )
+          )
+            throw new EvaluationFault(
+              "persistence",
+              "SEMANTIC_OUTPUT_EXISTS",
+              "Use a fresh destination for qualification evidence",
+            );
+        }),
+      );
+      const result = await new SemanticQualification(harness.semantic).qualify(
+        plan,
+        await this.#read(this.#required(args, "calibration"), 8388608),
+        live,
+        signal,
+      );
+      await this.#write(out, result, true);
+      if (result.policy && qualified)
+        await this.#write(
+          qualified,
+          plan.withSemantic(result.policy).data,
+          true,
+        );
+      return {
+        value: {
+          admission: result.admission,
+          report: out,
+          plan: result.policy ? qualified : null,
+          budget: result.budget,
+        },
+        exit: result.admission === "calibration-incomplete-or-failed" ? 5 : 0,
+      };
+    }
     if (command === "longitudinal plan") {
-      const { data } = await harness.longitudinalPlan();
+      const repetitions = this.#string(args, "repetitions");
+      const seed = this.#string(args, "seed");
+      const { data } = await harness.longitudinalPlan(
+        this.#many(args, "case"),
+        repetitions ? this.#number(repetitions) : undefined,
+        seed ? natural.parse(Number(seed)) : undefined,
+      );
       const path = resolve(this.#required(args, "out"));
       await this.#write(path, data, true);
       return {
@@ -345,7 +457,13 @@ class Cli {
       const frozen = this.#required(args, "plan");
       const plan = ExperimentPlan.restore(await this.#read(frozen, 134217728));
       LongitudinalPlan.validate(plan.data);
-      if (command === "longitudinal doctor")
+      if (command === "longitudinal doctor") {
+        if (plan.data.semantic)
+          await harness.semantic.authorizePolicy(
+            plan.data,
+            plan.data.semantic,
+            true,
+          );
         return {
           value: {
             schemaVersion: 1,
@@ -358,6 +476,7 @@ class Cli {
             ),
           },
         };
+      }
       if (plan.data.profile.agent.adapter === "codex" && !live)
         throw new EvaluationFault(
           "configuration",

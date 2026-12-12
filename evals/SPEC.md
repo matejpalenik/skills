@@ -1450,6 +1450,45 @@ Defend model-based graders against instructions embedded in evaluated source fil
 
 Do not rely solely on a textual instruction to ignore prompt injection. Restrict judge permissions, tools, inputs, and output contracts.
 
+### 16.8 Prospective automated semantic adjudication
+
+An explicitly configured frozen programme MAY apply qualified semantic
+judgments to selected rubric criteria. Preserve existing plan digests, human
+approval requirements, and recorded verdicts. A model assessment MUST carry
+model provenance. It MUST NOT enter through the human review contract.
+
+The policy MUST identify its scope, judge settings, qualification, retry limit,
+adjudication rule and judge resource budget. The judge MUST receive the frozen
+rubric, public contracts and blinded evidence. Validate its rubric version and
+evidence references. Persist the request binding, response and result before
+using a verdict for progression. Reserve every request, including retries, and
+charge unconfirmed dispatches against the programme budget.
+
+A required semantic criterion MUST have independent agreement. The policy
+MUST bound adjudication and record unresolved results as indeterminate. A
+failed mandatory criterion MUST stop longitudinal progression. Optional votes
+MUST NOT compensate for a required failure. Other eligible trajectories MAY
+continue. Keep the evaluator credential outside agent workspaces and exclude
+protected holdout evidence from the external judge integration.
+
+A single legacy model review MUST NOT decide a mandatory rubric during
+execution or regrading. A live policy MUST resolve to a current independently
+signed approval and an immutable qualification report. Reproduce the
+qualification against the frozen evidence, approved model identities,
+settings and adjudication rule. Diagnostic calibration MUST NOT authorize
+execution. Reserve each calibration request durably before dispatch and
+account for interrupted requests across restarts.
+
+Calibration and execution MUST use the same evidence projection. Specify
+essential current and predecessor paths and check the response against its
+citation anchors. Reconstruction of a saved decision MUST verify its
+supporting responses and the frozen vote rule before reuse or sealing. Use
+the configured grading concurrency for individual judge requests. Release
+the permit during retry backoff.
+
+See the [semantic evaluation runbook](SEMANTIC_EVALUATION.md) for the current
+policy version and supported commands.
+
 ## 17. Scoring and verdict semantics
 
 ### 17.1 Criterion verdicts

@@ -30,6 +30,8 @@ import { LongitudinalExecution } from "../feature/execution/application/longitud
 import { LongitudinalPlan } from "../feature/experiment/domain/longitudinal-plan.js";
 import { GradingEngine } from "../feature/grading/application/grading-engine.js";
 import { IsolatedVerifier } from "../feature/grading/infrastructure/isolated-verifier.js";
+import { SemanticAuthorization } from "../feature/grading/application/semantic-authorization.js";
+import { SemanticAssessments } from "../feature/grading/application/semantic-assessments.js";
 import { PromptfooJudge } from "../feature/grading/infrastructure/promptfoo-judge.js";
 import { HistoricalAssessments } from "../feature/grading/application/historical-assessments.js";
 import { LongitudinalReviews } from "../feature/grading/application/longitudinal-reviews.js";
@@ -49,6 +51,7 @@ export class Harness {
   readonly #config: z.output<typeof repositorySchema>;
   public readonly environment: EvaluationEnvironment;
   public readonly coordinator: Coordinator;
+  public readonly semantic: SemanticAssessments;
   public readonly historical: HistoricalAssessments;
   public readonly longitudinal: LongitudinalExecution;
   public readonly longitudinalReviews: LongitudinalReviews;
@@ -96,26 +99,34 @@ export class Harness {
       Boolean(judge),
       verifier,
     );
-    const grading = new GradingEngine(
-      verifier,
-      new PromptfooJudge(
-        processRunner,
-        workspaces,
-        judge,
-        this.redactor,
-        join(path, "dist/feature/grading/infrastructure/promptfoo-worker.js"),
+    const promptfoo = new PromptfooJudge(
+      processRunner,
+      workspaces,
+      judge,
+      this.redactor,
+      join(path, "dist/feature/grading/infrastructure/promptfoo-worker.js"),
+    );
+    this.semantic = new SemanticAssessments(
+      promptfoo,
+      this.redactor,
+      new SemanticAuthorization(
+        process.env["EVAL_SEMANTIC_APPROVALS"],
+        process.env["EVAL_SEMANTIC_TRUST_KEY"],
       ),
     );
+    const grading = new GradingEngine(verifier, promptfoo);
     this.coordinator = new Coordinator(
       this.environment,
       workspaces,
       grading,
       this.redactor,
+      this.semantic,
     );
     this.historical = new HistoricalAssessments(grading);
     this.longitudinal = new LongitudinalExecution(
       this.coordinator,
       this.historical,
+      this.semantic,
     );
     this.longitudinalReviews = new LongitudinalReviews(
       this.longitudinal,
@@ -231,7 +242,11 @@ export class Harness {
     );
   }
 
-  public async longitudinalPlan() {
+  public async longitudinalPlan(
+    cases?: readonly string[],
+    repetitions = 2,
+    seed?: number,
+  ) {
     const plan = await this.plan({
       profile: "real-macos",
       controlled: true,
@@ -251,7 +266,13 @@ export class Harness {
           perOperation: 175000,
         },
       },
-      selection: { dataset: "development", longitudinal: true, repetitions: 2 },
+      selection: {
+        dataset: "development",
+        longitudinal: true,
+        repetitions,
+        ...(cases?.length && { cases }),
+        ...(seed !== undefined && { seed }),
+      },
     });
     return LongitudinalPlan.arrange(plan);
   }

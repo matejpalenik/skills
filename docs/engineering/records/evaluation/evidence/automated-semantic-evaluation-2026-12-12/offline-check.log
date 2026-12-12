@@ -1,0 +1,92 @@
+$ npm run check (from evals/)
+> @engineering/evaluation-harness@1.0.0 check
+> npm run format:check && npm run lint && npm run typecheck && npm run build && npm run schemas -- --check && npm run eval -- validate && npm test && npm run test:integration
+
+
+> @engineering/evaluation-harness@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> @engineering/evaluation-harness@1.0.0 lint
+> eslint src tests
+
+
+> @engineering/evaluation-harness@1.0.0 typecheck
+> tsc --noEmit
+
+
+> @engineering/evaluation-harness@1.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> @engineering/evaluation-harness@1.0.0 schemas
+> node dist/cli/main.js schemas --check
+
+{
+  "schemas": [
+    "case",
+    "feedback",
+    "dataset",
+    "experiment",
+    "profile",
+    "repository",
+    "rubric",
+    "plan",
+    "manifest",
+    "attempt",
+    "result",
+    "review",
+    "judge",
+    "semantic-judge",
+    "semantic-policy"
+  ]
+}
+
+> @engineering/evaluation-harness@1.0.0 eval
+> node dist/cli/main.js validate
+
+{
+  "schemaVersion": 1,
+  "skills": 10,
+  "cases": 48,
+  "datasets": 2,
+  "experiments": 1,
+  "profiles": 4,
+  "record": "definitions-valid"
+}
+
+> @engineering/evaluation-harness@1.0.0 test
+> vitest run tests/core
+
+
+ RUN  v5.1.2 evals
+
+
+ Test Files  14 passed (14)
+      Tests  93 passed (93)
+   Start at  09:48:54
+   Duration  3.87s (tests 89%, import 8%, transform 3%)
+
+
+> @engineering/evaluation-harness@1.0.0 test:integration
+> vitest run tests/integration
+
+
+ RUN  v5.1.2 evals
+
+
+ Test Files  6 passed (6)
+      Tests  47 passed (47)
+   Start at  09:48:58
+   Duration  35.93s (tests 99%, import 1%)
+
+$ EVAL_TEST_ISOLATION=seatbelt npx --no-install vitest run tests/isolated/longitudinal-cases.integration.test.ts
+RUN  v5.1.2 evals
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  09:49:35
+   Duration  3.13s (tests 97%, import 2%, transform 1%)

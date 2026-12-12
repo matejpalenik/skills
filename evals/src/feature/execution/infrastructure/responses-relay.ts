@@ -180,8 +180,6 @@ export class ResponsesRelay {
         }),
       });
       this.#lastStatus = response.status;
-      if (response.ok && parsed.data.reasoning?.effort)
-        this.#efforts.add(parsed.data.reasoning.effort);
       res.writeHead(response.status, {
         "content-type":
           response.headers.get("content-type") ?? "application/json",

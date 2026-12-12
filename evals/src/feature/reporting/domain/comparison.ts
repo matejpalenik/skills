@@ -17,6 +17,7 @@ interface RunEvidence {
     string,
     readonly {
       readonly value: {
+        readonly started?: string;
         readonly agent: Pick<
           AgentResult,
           "effectiveModel" | "effectiveReasoning"
@@ -28,6 +29,8 @@ interface RunEvidence {
 }
 import { RunReport } from "./run-report.js";
 import { Statistics } from "./statistics.js";
+import { TrialExposure } from "../../experiment/domain/trial-exposure.js";
+import { PairedEffects } from "./paired-effects.js";
 
 type TreatmentAxis = RunEvidence["plan"]["experiment"]["treatmentAxes"][number];
 
@@ -47,17 +50,22 @@ export class Comparison {
     const { baseline, candidate } = request;
     const left = this.#observations(baseline, request.baselineVariant);
     const right = this.#observations(candidate, request.candidateVariant);
-    const axes =
-      request.axes ??
-      (baseline.plan.experiment.id === candidate.plan.experiment.id
-        ? candidate.plan.experiment.treatmentAxes
-        : []);
+    const frozenAxes = baseline.plan.experiment.treatmentAxes.filter((axis) =>
+      candidate.plan.experiment.treatmentAxes.includes(axis),
+    );
+    const axes = (request.axes ?? frozenAxes).filter((axis) =>
+      frozenAxes.includes(axis),
+    );
     const incompatibilities = this.#differences(
       request,
       left.map(({ trial }) => trial),
       right.map(({ trial }) => trial),
       axes,
     );
+    if (request.axes?.some((axis) => !frozenAxes.includes(axis)))
+      incompatibilities.push(
+        "comparison requests a treatment axis absent from the frozen designs",
+      );
     if (incompatibilities.length && !request.descriptive) {
       throw new EvaluationFault(
         "comparison",
@@ -158,6 +166,69 @@ export class Comparison {
             ],
           }
         : acceptance;
+    const samples = [...cases].flatMap((id) => {
+      const observed = (trials: typeof left) =>
+        new Map(
+          trials
+            .filter(({ trial }) => trial.case === id)
+            .map((item) => [item.trial.repetition, item]),
+        );
+      const controls = observed(left);
+      const treatments = observed(right);
+      const outcome = (result: TrialResult | null | undefined) =>
+        result?.verdict === "pass"
+          ? true
+          : result?.verdict === "fail"
+            ? false
+            : null;
+      return [...new Set([...controls.keys(), ...treatments.keys()])].map(
+        (repetition) => {
+          const a = controls.get(repetition);
+          const b = treatments.get(repetition);
+          const control = outcome(a?.result);
+          const treatment = outcome(b?.result);
+          const durationA = a?.result?.usage.durationMs;
+          const durationB = b?.result?.usage.durationMs;
+          const startA =
+            a && baseline.attemptsByTrial.get(a.trial.id)?.[0]?.value.started;
+          const startB =
+            b && candidate.attemptsByTrial.get(b.trial.id)?.[0]?.value.started;
+          return {
+            case: id,
+            repetition,
+            control,
+            treatment,
+            addedDurationMs:
+              control && treatment && durationA != null && durationB != null
+                ? durationB - durationA
+                : null,
+            scheduledFirst:
+              baseline.manifest.run === candidate.manifest.run && a && b
+                ? a.trial.ordinal < b.trial.ordinal
+                  ? ("control" as const)
+                  : ("treatment" as const)
+                : null,
+            startedFirst:
+              startA && startB && startA !== startB
+                ? startA < startB
+                  ? ("control" as const)
+                  : ("treatment" as const)
+                : null,
+          };
+        },
+      );
+    });
+    const eligible =
+      !incompatibilities.length &&
+      baseline.manifest.run === candidate.manifest.run &&
+      baseline.manifest.classification === "live" &&
+      baseline.manifest.status === "completed" &&
+      baseline.manifest.differences.length === 0 &&
+      PairedEffects.eligible(
+        candidate.plan,
+        candidate.manifest.started,
+        candidate.manifest.ended,
+      );
     return {
       schemaVersion: 2,
       classification: incompatibilities.length
@@ -178,6 +249,7 @@ export class Comparison {
         metrics: after,
       },
       treatmentAxes: axes,
+      pairedEffects: PairedEffects.build(candidate.plan, samples, eligible),
       incompatibilities,
       pairedCases: paired,
       completePairs,
@@ -219,6 +291,12 @@ export class Comparison {
   ): string[] {
     const { baseline, candidate } = request;
     const issues: string[] = [];
+    if (
+      baseline.plan.experiment.id === candidate.plan.experiment.id &&
+      request.baselineVariant === "treatment" &&
+      request.candidateVariant === "baseline"
+    )
+      issues.push("the frozen control and treatment arms are reversed");
     const equal = (name: string, a: unknown, b: unknown): void => {
       if (CanonicalJson.digest(a) !== CanonicalJson.digest(b))
         issues.push(name);
@@ -239,6 +317,7 @@ export class Comparison {
         agent: run.plan.profile.agent,
         limit: run.plan.profile.limit,
         judge: run.plan.profile.judge,
+        semantic: run.plan.semantic ?? null,
         budget: run.plan.profile.budget,
         acceptance:
           run.plan.experiment.acceptance ?? run.plan.profile.acceptance,
@@ -315,9 +394,17 @@ export class Comparison {
       candidate.manifest.classification,
     );
     equal(
-      "ordering policy or seed",
-      [baseline.plan.ordering, baseline.plan.experiment.seed ?? null],
-      [candidate.plan.ordering, candidate.plan.experiment.seed ?? null],
+      "ordering policy, seed or prespecified analysis",
+      [
+        baseline.plan.ordering,
+        baseline.plan.experiment.seed ?? null,
+        baseline.plan.experiment.study ?? null,
+      ],
+      [
+        candidate.plan.ordering,
+        candidate.plan.experiment.seed ?? null,
+        candidate.plan.experiment.study ?? null,
+      ],
     );
     const sorted = (trials: PlannedTrial[]) =>
       trials.sort(
@@ -346,6 +433,26 @@ export class Comparison {
     for (const [index, control] of a.entries()) {
       const treatment = b[index];
       if (!treatment || treatment.case !== control.case) break;
+      const realized = (run: RunEvidence, trial: PlannedTrial): boolean => {
+        const entry = run.plan.cases.find(
+          ({ definition }) => definition.id === trial.case,
+        );
+        const variant = run.plan.experiment.variants.find(
+          ({ id }) => id === trial.variant,
+        );
+        return Boolean(
+          entry &&
+          variant &&
+          TrialExposure.matches(
+            entry.definition,
+            variant,
+            trial,
+            run.plan.skills,
+          ),
+        );
+      };
+      if (!realized(baseline, control) || !realized(candidate, treatment))
+        issues.push("observed arm differs from the frozen skill assignment");
       if (
         control.routing !== treatment.routing &&
         !axes.includes("routing") &&
@@ -371,6 +478,23 @@ export class Comparison {
         );
       const old = versions(baseline, control);
       const next = versions(candidate, treatment);
+      const changed =
+        CanonicalJson.digest([...old]) !== CanonicalJson.digest([...next]) ||
+        control.routing !== treatment.routing ||
+        control.scriptedOutcome !== treatment.scriptedOutcome;
+      const placebo =
+        baseline.plan.experiment.placebo === true &&
+        candidate.plan.experiment.placebo === true;
+      const contribution =
+        baseline.plan.experiment.design !== "absolute" ||
+        candidate.plan.experiment.design !== "absolute" ||
+        request.baselineVariant !== request.candidateVariant;
+      if ((placebo && changed) || (contribution && !placebo && !changed))
+        issues.push(
+          placebo
+            ? "placebo arms differ"
+            : "no realized contribution intervention",
+        );
       if (!axes.includes("skill-presence"))
         equal(
           "undeclared skill selection difference",
