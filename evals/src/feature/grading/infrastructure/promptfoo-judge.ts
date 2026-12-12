@@ -8,6 +8,13 @@ import type {
   JudgeOutput,
   Usage,
 } from "../../execution/domain/records.schema.js";
+import { semanticReasoning } from "../../experiment/domain/semantic-policy.schema.js";
+import type { SemanticSettings } from "../../experiment/domain/semantic-policy.schema.js";
+import type {
+  SemanticJudge,
+  SemanticPrompt,
+  SemanticReply,
+} from "../domain/semantic-judgment.js";
 import { ResourceUsage } from "../../execution/domain/usage.js";
 import { ManagedProcess } from "../../execution/infrastructure/managed-process.js";
 import type { Workspaces } from "../../execution/infrastructure/workspaces.js";
@@ -27,9 +34,15 @@ const workerOutput = z.strictObject({
   cachedInputTokens: counter,
   reasoningTokens: counter,
   providerTotalTokens: counter,
+  responseId: z.string().nullable().optional(),
+  reasoning: semanticReasoning.nullable().optional(),
+  rawResponse: z.string().nullable().optional(),
+  costMicros: counter.optional(),
+  retryable: z.boolean().optional(),
 });
 
-export class PromptfooJudge implements ModelJudge {
+export class PromptfooJudge implements ModelJudge, SemanticJudge {
+  public readonly adapter = "openai-responses";
   readonly #process: ManagedProcess;
   readonly #workspaces: Workspaces;
   readonly #key: string | undefined;
@@ -187,7 +200,133 @@ export class PromptfooJudge implements ModelJudge {
       );
     }
     const input = PromptfooJudge.request(request);
-    const root = await this.#workspaces.temporary(request.owner);
+    const { payload, durationMs } = await this.#call(
+      { model, maximumTokens: request.profile.judge.maxOutputTokens, ...input },
+      request.profile.limit.graderMs,
+      request.profile.limit.outputBytes,
+      request.signal,
+      request.owner,
+    );
+    const configuration = {
+      requested: model,
+      effective: payload.effective,
+      usage: {
+        ...ResourceUsage.empty(),
+        durationMs,
+        inputTokens: payload.inputTokens,
+        outputTokens: payload.outputTokens,
+        cachedInputTokens: payload.cachedInputTokens,
+        reasoningTokens: payload.reasoningTokens,
+        providerTotalTokens: payload.providerTotalTokens,
+        providerCalls: 1,
+        turns: 1,
+      },
+    };
+    try {
+      if (payload.error)
+        throw new EvaluationFault(
+          "provider",
+          "JUDGE_PROVIDER_ERROR",
+          payload.error,
+        );
+      const assessed = PromptfooJudge.validate(payload.output, request);
+      return {
+        configuration,
+        output: {
+          ...assessed,
+          rationale: this.#redactor.clean(assessed.rationale),
+        },
+        failure: null,
+      };
+    } catch (issue) {
+      if (!(issue instanceof EvaluationFault)) throw issue;
+      return {
+        configuration,
+        output: null,
+        failure: {
+          category: issue.category,
+          code: issue.code,
+          message: issue.message,
+          retryable: issue.retryable,
+        },
+      };
+    }
+  }
+
+  public get available(): boolean {
+    return Boolean(this.#key);
+  }
+
+  public async request(
+    prompt: SemanticPrompt,
+    settings: SemanticSettings,
+    signal: AbortSignal,
+  ): Promise<SemanticReply> {
+    if (!this.available || settings.adapter !== "openai-responses")
+      throw new EvaluationFault(
+        "configuration",
+        "JUDGE_DISABLED",
+        "A scoped Responses judge credential is required",
+      );
+    if (Buffer.byteLength(prompt.messages) > settings.inputBytes)
+      throw new EvaluationFault(
+        "evidence",
+        "JUDGE_INPUT_LIMIT",
+        "Complete judge messages exceed the qualified limit",
+      );
+    const { payload, durationMs } = await this.#call(
+      { protocol: "semantic-v1", ...prompt, settings },
+      settings.timeoutMs,
+      2_097_152,
+      signal,
+    );
+    const providerTotalTokens = payload.providerTotalTokens;
+    const knownUsage = providerTotalTokens !== null && providerTotalTokens > 0;
+    return {
+      responseId: payload.responseId ?? null,
+      effectiveModel: payload.effective,
+      effectiveReasoning: payload.reasoning ?? null,
+      rawResponse:
+        payload.rawResponse === undefined || payload.rawResponse === null
+          ? null
+          : this.#redactor.clean(payload.rawResponse),
+      usage: {
+        ...ResourceUsage.empty(),
+        durationMs,
+        providerCalls: 1,
+        turns: 1,
+        inputTokens: knownUsage ? payload.inputTokens : null,
+        outputTokens: knownUsage ? payload.outputTokens : null,
+        cachedInputTokens: knownUsage ? payload.cachedInputTokens : null,
+        reasoningTokens: knownUsage ? payload.reasoningTokens : null,
+        providerTotalTokens: knownUsage ? providerTotalTokens : null,
+        costMicros: knownUsage ? (payload.costMicros ?? null) : null,
+      },
+      failure: payload.error
+        ? {
+            category: "provider",
+            code: "JUDGE_PROVIDER_ERROR",
+            message: payload.error,
+            retryable: payload.retryable ?? false,
+          }
+        : null,
+    };
+  }
+
+  async #call(
+    input: unknown,
+    timeoutMs: number,
+    outputBytes: number,
+    signal: AbortSignal,
+    owner?: JudgeRequest["owner"],
+  ): Promise<{ payload: z.output<typeof workerOutput>; durationMs: number }> {
+    if (!this.#key)
+      throw new EvaluationFault(
+        "configuration",
+        "JUDGE_DISABLED",
+        "A scoped evaluator credential is required",
+      );
+    const root = await this.#workspaces.temporary(owner);
     try {
       const result = await this.#process.run({
         executable: process.execPath,
@@ -200,14 +339,10 @@ export class PromptfooJudge implements ModelJudge {
           PROMPTFOO_CONFIG_DIR: root,
         },
         cwd: root,
-        timeoutMs: request.profile.limit.graderMs,
-        outputBytes: request.profile.limit.outputBytes,
-        signal: request.signal,
-        input: JSON.stringify({
-          model,
-          maximumTokens: request.profile.judge.maxOutputTokens,
-          ...input,
-        }),
+        timeoutMs,
+        outputBytes,
+        signal,
+        input: JSON.stringify(input),
       });
       const frames = result.stdout
         .split("\n")
@@ -216,60 +351,24 @@ export class PromptfooJudge implements ModelJudge {
         result.status !== "exited" ||
         result.exit !== 0 ||
         frames.length !== 1
-      ) {
+      )
         throw new EvaluationFault(
           "grading",
           "JUDGE_PROCESS_FAILED",
           "Promptfoo child ended with " + result.status,
+          true,
         );
-      }
-      const payload = workerOutput.parse(
+      const payload = workerOutput.safeParse(
         JSON.parse(frames[0]?.slice(11) ?? ""),
       );
-      const configuration = {
-        requested: model,
-        effective: payload.effective,
-        usage: {
-          ...ResourceUsage.empty(),
-          durationMs: result.durationMs,
-          inputTokens: payload.inputTokens,
-          outputTokens: payload.outputTokens,
-          cachedInputTokens: payload.cachedInputTokens,
-          reasoningTokens: payload.reasoningTokens,
-          providerTotalTokens: payload.providerTotalTokens,
-          providerCalls: 1,
-          turns: 1,
-        },
-      };
-      try {
-        if (payload.error)
-          throw new EvaluationFault(
-            "provider",
-            "JUDGE_PROVIDER_ERROR",
-            payload.error,
-          );
-        const assessed = PromptfooJudge.validate(payload.output, request);
-        return {
-          configuration,
-          output: {
-            ...assessed,
-            rationale: this.#redactor.clean(assessed.rationale),
-          },
-          failure: null,
-        };
-      } catch (issue) {
-        if (!(issue instanceof EvaluationFault)) throw issue;
-        return {
-          configuration,
-          output: null,
-          failure: {
-            category: issue.category,
-            code: issue.code,
-            message: issue.message,
-            retryable: issue.retryable,
-          },
-        };
-      }
+      if (!payload.success)
+        throw new EvaluationFault(
+          "grading",
+          "JUDGE_PROCESS_RESPONSE",
+          "Promptfoo child produced an invalid response envelope",
+          true,
+        );
+      return { payload: payload.data, durationMs: result.durationMs };
     } finally {
       await this.#workspaces.discard(root);
     }

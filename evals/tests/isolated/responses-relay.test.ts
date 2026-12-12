@@ -5,6 +5,57 @@ import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { ResponsesRelay } from "../../src/feature/execution/infrastructure/responses-relay.js";
 
+it("keeps requested reasoning separate when a successful response omits it", async () => {
+  const root = await mkdtemp(join(tmpdir(), "eeh-relay-effort-"));
+  const socketPath = join(root, "relay.sock");
+  const relay = new ResponsesRelay(
+    "synthetic-key",
+    "pinned-model",
+    1,
+    100,
+    "xhigh",
+  );
+  vi.stubGlobal("fetch", () =>
+    Promise.resolve(
+      new Response('data: {"response":{"model":"pinned-model"}}\n\n', {
+        status: 200,
+        headers: { "content-type": "text/event-stream" },
+      }),
+    ),
+  );
+  const stop = await relay.listen(socketPath, AbortSignal.timeout(5000));
+  try {
+    const response = await new Promise<number | undefined>(
+      (resolve, reject) => {
+        const client = request(
+          { socketPath, path: "/v1/responses", method: "POST" },
+          (reply) => {
+            reply.resume();
+            reply.on("end", () => resolve(reply.statusCode));
+          },
+        );
+        client.on("error", reject);
+        client.end(
+          JSON.stringify({
+            model: "pinned-model",
+            stream: true,
+            reasoning: { effort: "xhigh" },
+          }),
+        );
+      },
+    );
+    expect(response).toBe(200);
+    expect(relay.status).toMatchObject({
+      effective: "pinned-model",
+      effectiveReasoning: null,
+    });
+  } finally {
+    await stop();
+    vi.unstubAllGlobals();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 it.skipIf(
   !["seatbelt", "oci"].includes(process.env["EVAL_TEST_ISOLATION"] ?? ""),
 )(

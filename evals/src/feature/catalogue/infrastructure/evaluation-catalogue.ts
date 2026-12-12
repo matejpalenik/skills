@@ -11,6 +11,7 @@ import {
   rubricSchema,
 } from "../domain/case.schema.js";
 import { ExecutionPolicy } from "../../experiment/domain/execution-policy.js";
+import { DatasetIndependence } from "../domain/dataset-independence.js";
 import type { CaseDefinition, Rubric } from "../domain/case.schema.js";
 import type { Catalogue, DatasetEntry } from "../domain/catalogue.js";
 import type {
@@ -132,33 +133,26 @@ export class EvaluationCatalogue {
         "CATALOGUE_EMPTY",
         "Catalogue has no cases or datasets",
       );
-    const validationFamilies = new Set(
-      cases
-        .filter((entry) =>
+    if (!protectedSource) {
+      const members = (category: "development" | "validation" | "regression") =>
+        cases.filter(({ definition }) =>
           datasets.some(
             (dataset) =>
-              dataset.definition.category === "validation" &&
-              entry.definition.datasets.includes(dataset.definition.id),
+              dataset.definition.category === category &&
+              definition.datasets.includes(dataset.definition.id),
           ),
-        )
-        .map((entry) => entry.definition.family),
-    );
-    if (
-      cases.some(
-        (entry) =>
-          validationFamilies.has(entry.definition.family) &&
-          datasets.some(
-            (dataset) =>
-              dataset.definition.category === "development" &&
-              entry.definition.datasets.includes(dataset.definition.id),
-          ),
-      )
-    ) {
-      throw new EvaluationFault(
-        "dataset",
-        "VALIDATION_OVERLAP",
-        "Development and validation datasets share a case family",
+        );
+      DatasetIndependence.quarantine(
+        [...members("development"), ...members("regression")],
+        members("validation"),
       );
+      for (const { definition } of datasets)
+        DatasetIndependence.validate(
+          definition,
+          cases.filter((entry) =>
+            definition.cases.includes(entry.definition.id),
+          ),
+        );
     }
     return {
       cases: cases.sort((a, b) =>
@@ -444,6 +438,7 @@ export class EvaluationCatalogue {
           break;
         }
         case "command":
+        case "tests":
           if (grader.resources) {
             if (
               !["node", "python3"].includes(grader.invocation.tool) ||
@@ -457,8 +452,7 @@ export class EvaluationCatalogue {
             }
             await addPrivate(grader.resources);
           }
-          break;
-        case "tests":
+          if (grader.kind === "command") break;
           this.#unique(
             grader.probes.map((probe) => probe.id),
             "test probe",

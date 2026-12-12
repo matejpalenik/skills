@@ -12,6 +12,7 @@ import { ResourceUsage } from "../../execution/domain/usage.js";
 import type { Profile } from "../../experiment/domain/profile.schema.js";
 import { TrialAssessment } from "../domain/assessment.js";
 import { GradingEngine } from "./grading-engine.js";
+import { SemanticRun } from "./semantic-assessments.js";
 
 export class HistoricalAssessments {
   readonly #grading: GradingEngine;
@@ -22,33 +23,25 @@ export class HistoricalAssessments {
 
   public async export(artifacts: RunRecords, subject: string) {
     const record = await this.#subject(artifacts, subject);
-    const available = GradingEngine.references(record.attempt.value);
     const rubrics = record.entry.definition.graders.flatMap((grader) => {
       if (grader.kind !== "human" && grader.kind !== "rubric") return [];
       const rubric = record.entry.rubrics[grader.id];
       if (!rubric) return [];
-      const evidence = GradingEngine.evidence(
+      const { complete, files } = GradingEngine.reviewEvidence(
         record.attempt.value,
-        grader.paths,
+        grader,
+        record.plan.stageOrigin
+          ? (record.attempt.value.snapshot ?? []).map(({ path }) => path)
+          : [],
       );
-      const supporting = record.plan.stageOrigin
-        ? GradingEngine.evidence(
-            record.attempt.value,
-            (record.attempt.value.snapshot ?? [])
-              .map(({ path }) => path)
-              .filter((path) => !grader.paths.includes(path)),
-          )
-        : [];
       return [
         {
           criterion: grader.id,
           version: rubric.version,
           required: grader.required,
           instructions: rubric.instructions,
-          evidenceComplete:
-            evidence.length === grader.paths.length &&
-            grader.evidence.every((reference) => available.has(reference)),
-          evidence: [...evidence, ...supporting],
+          evidenceComplete: complete,
+          evidence: files,
         },
       ];
     });
@@ -207,6 +200,16 @@ export class HistoricalAssessments {
           "GRADER_UNKNOWN",
           "No matching planned grader",
         );
+      if (
+        options.live &&
+        record.manifest.visibility === "restricted" &&
+        (options.model || record.plan.profile.judge.mode === "promptfoo")
+      )
+        throw new EvaluationFault(
+          "configuration",
+          "JUDGE_EVIDENCE_RESTRICTED",
+          "Restricted evidence is ineligible for external grading",
+        );
       const original = record.plan.profile;
       const profile: Profile =
         options.model === undefined
@@ -227,18 +230,20 @@ export class HistoricalAssessments {
         );
       const reviews = new Map<string, HumanReview>();
       for (const id of options.reviews ?? []) {
-        const review = (
-          await artifacts.read(
-            "reviews/" +
-              z
-                .string()
-                .regex(/^[a-f0-9]{64}$/)
-                .parse(id) +
-              ".json",
-            reviewSchema,
-          )
-        ).value;
+        const digest = z
+          .string()
+          .regex(/^[a-f0-9]{64}$/)
+          .parse(id);
+        const { sha256, value: review } = await artifacts.read(
+          "reviews/" + digest + ".json",
+          reviewSchema,
+        );
+        const grader = selected.find(({ id }) => id === review.criterion);
+        const rubric = record.entry.rubrics[review.criterion];
         if (
+          sha256 !== digest ||
+          (grader?.kind !== "human" && grader?.kind !== "rubric") ||
+          rubric?.version !== review.rubricVersion ||
           review.trial !== record.trial.id ||
           review.run !== record.manifest.run ||
           review.evidenceDigest !== record.attempt.sha256 ||
@@ -269,7 +274,7 @@ export class HistoricalAssessments {
         const eligible =
           options.live &&
           profile.judge.mode === "promptfoo" &&
-          grader.kind === "rubric";
+          GradingEngine.legacyJudgeEligible(grader);
         const grade = await this.#grading.assess(
           grader,
           {
@@ -294,15 +299,27 @@ export class HistoricalAssessments {
                 estimate)
               : estimate;
         }
-        if (
-          review &&
-          review.rubricVersion === grader.version &&
-          (grader.kind === "human" || grader.kind === "rubric")
-        ) {
-          HistoricalAssessments.#requirePassEvidence(
-            review,
-            grade.evidence.length === grader.paths.length,
+        if (review && (grader.kind === "human" || grader.kind === "rubric")) {
+          const evidence = GradingEngine.reviewEvidence(
+            record.attempt.value,
+            grader,
+            record.plan.stageOrigin
+              ? (record.attempt.value.snapshot ?? []).map(({ path }) => path)
+              : [],
           );
+          HistoricalAssessments.#requirePassEvidence(review, evidence.complete);
+          if (
+            review.evidence.some(
+              (ref) => !evidence.files.some((file) => file.ref === ref),
+            )
+          )
+            throw new EvaluationFault(
+              "grading",
+              "REVIEW_SUBJECT_MISMATCH",
+              "Assessment references evidence outside the selected rubric",
+            );
+          if (record.plan.stageOrigin)
+            HistoricalAssessments.#requireBinaryScore(review);
           const verdict =
             review.verdict === "pass" &&
             review.score !== null &&
@@ -450,6 +467,14 @@ export class HistoricalAssessments {
       );
     }
     const result = await artifacts.result(trial, finalized ?? undefined);
+    if (plan.data.semantic && result) {
+      const replay = await SemanticRun.load(
+        artifacts,
+        plan.data,
+        plan.data.semantic,
+      );
+      await replay.verifyTrial(trial, attempts, result);
+    }
     return { trial, manifest, entry, attempt, result, plan: plan.data };
   }
 }

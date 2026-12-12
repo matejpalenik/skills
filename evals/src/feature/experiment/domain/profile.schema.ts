@@ -143,6 +143,17 @@ export const variantDefinition = z.strictObject({
     .enum(["fixture-pass", "corrupt", "no-output", "transient-once", "stall"])
     .optional(),
 });
+export const studySchema = z.strictObject({
+  population: text,
+  window: z.strictObject({ starts: z.iso.datetime(), ends: z.iso.datetime() }),
+  decision: z.enum(["superiority", "non-inferiority", "equivalence"]),
+  margin: fraction.gt(0),
+  confidence: z.number().gt(0.5).lt(1),
+  maximumAddedDurationMs: natural,
+  familyWeights: z.record(identifier, positive).optional(),
+  minimumFamilies: positive.min(2),
+  sampleSizeBasis: text,
+});
 export const experimentSchema = z.strictObject({
   schemaVersion,
   id: identifier,
@@ -160,6 +171,8 @@ export const experimentSchema = z.strictObject({
   treatmentAxes: z.array(
     z.enum(["skill-presence", "skill-revision", "routing", "scripted-outcome"]),
   ),
+  placebo: z.literal(true).optional(),
+  study: studySchema.optional(),
   repetitions: positive.max(50).optional(),
   seed: natural.optional(),
   acceptance: acceptanceSchema.optional(),
@@ -168,4 +181,5 @@ export type Profile = z.output<typeof profileSchema>;
 export type ProfileLayer = z.input<typeof profileLayer>;
 export type VariantDefinition = z.output<typeof variantDefinition>;
 export type Experiment = z.output<typeof experimentSchema>;
+export type Study = z.output<typeof studySchema>;
 export type AcceptancePolicy = z.output<typeof acceptanceSchema>;

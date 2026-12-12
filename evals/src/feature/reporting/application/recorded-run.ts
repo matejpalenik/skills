@@ -7,6 +7,7 @@ import type {
   TrialResult,
 } from "../../execution/domain/records.schema.js";
 import type { Stored } from "../../evidence/application/artifacts.port.js";
+import { SemanticRun } from "../../grading/application/semantic-assessments.js";
 
 export class RecordedRun {
   private constructor() {}
@@ -25,6 +26,10 @@ export class RecordedRun {
         "Completed run is missing its evidence seal",
       );
     const results = new Map<string, TrialResult>();
+    const semantic =
+      plan.data.semantic && !plan.data.longitudinal
+        ? await SemanticRun.load(artifacts, plan.data, plan.data.semantic)
+        : null;
     const attemptsByTrial = new Map<string, readonly Stored<Attempt>[]>();
     const effectiveModels = new Set<string>();
     for (const trial of plan.data.trials) {
@@ -38,6 +43,7 @@ export class RecordedRun {
         if (value.agent.effectiveModel)
           effectiveModels.add(value.agent.effectiveModel);
       if (result) {
+        if (semantic) await semantic.verifyTrial(trial, attempts, result);
         const source = plan.data.cases.find(
           ({ definition }) => definition.id === trial.case,
         )?.definition.provenance;

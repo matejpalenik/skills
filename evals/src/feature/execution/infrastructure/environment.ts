@@ -118,6 +118,15 @@ export class EvaluationEnvironment implements AgentRunner {
     }
     if (
       profile.judge.mode === "promptfoo" &&
+      profile.artifacts.visibility === "restricted"
+    )
+      throw new EvaluationFault(
+        "configuration",
+        "JUDGE_EVIDENCE_RESTRICTED",
+        "Restricted evidence is ineligible for external grading",
+      );
+    if (
+      profile.judge.mode === "promptfoo" &&
       (!liveAuthorized || !this.#judgeAvailable)
     ) {
       throw new EvaluationFault(

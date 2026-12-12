@@ -3,6 +3,13 @@ import { EvaluationFault } from "../../../shared/fault.js";
 import { planSchema } from "./plan.schema.js";
 import type { FrozenFile, Plan, PlanBody } from "./plan.schema.js";
 import { ExecutionPolicy } from "./execution-policy.js";
+import { TrialExposure } from "./trial-exposure.js";
+import { MatchedOrder } from "./matched-order.js";
+import { DatasetIndependence } from "../../catalogue/domain/dataset-independence.js";
+import { SkillManifest } from "../../catalogue/domain/skill-manifest.js";
+import { SafeFiles } from "../../../shared/safe-files.js";
+import { SemanticAdmission } from "./semantic-policy.js";
+import type { SemanticPolicy } from "./semantic-policy.schema.js";
 
 export class ExperimentPlan {
   readonly #plan: Plan;
@@ -96,8 +103,18 @@ export class ExperimentPlan {
     }
     for (const skill of plan.skills) {
       this.#files(skill.files);
+      const source = skill.files.find(({ path }) => path === "SKILL.md");
+      const metadata = source
+        ? SkillManifest.parse(
+            SafeFiles.bytes(source).toString("utf8"),
+            skill.manifest,
+          )
+        : null;
       this.#check(
-        skill.files.some(({ path }) => path === "SKILL.md") &&
+        metadata?.id === skill.id &&
+          metadata.name === skill.name &&
+          CanonicalJson.digest(metadata.dependencies) ===
+            CanonicalJson.digest(skill.dependencies) &&
           CanonicalJson.digest(
             skill.files.map(({ path, sha256, executable }) => ({
               path,
@@ -106,7 +123,7 @@ export class ExperimentPlan {
             })),
           ) === skill.digest,
         "SKILL_DIGEST_MISMATCH",
-        "Frozen skill manifest or bundle changed",
+        "Frozen skill manifest, dependencies or bundle changed",
       );
     }
     for (const [ordinal, trial] of plan.trials.entries()) {
@@ -133,13 +150,91 @@ export class ExperimentPlan {
           new Set(selected.map((skill) => skill?.id)).size ===
             selected.length &&
           (trial.routing === "disabled") === (selected.length === 0) &&
+          (plan.stageOrigin !== undefined ||
+            (entry !== undefined &&
+              variant !== undefined &&
+              TrialExposure.matches(
+                entry.definition,
+                variant,
+                trial,
+                plan.skills,
+              ))) &&
           (trial.scriptedOutcome === undefined ||
             plan.profile.agent.adapter === "scripted"),
         "INVALID_TRIAL_EXPOSURE",
         "Trial has unresolved skills or an invalid adapter treatment",
       );
     }
+    if (plan.ordering === "matched" && !plan.stageOrigin) {
+      const { seed, variants } = plan.experiment;
+      this.#check(
+        seed !== undefined &&
+          variants.length === 2 &&
+          plan.trials.length ===
+            plan.cases.length *
+              (plan.experiment.repetitions ?? 0) *
+              variants.length &&
+          new Set(
+            plan.trials.map(({ case: id, variant, repetition }) =>
+              CanonicalJson.serialize([id, variant, repetition]),
+            ),
+          ).size === plan.trials.length &&
+          plan.trials.every(
+            ({ repetition }) =>
+              repetition <= (plan.experiment.repetitions ?? 0),
+          ) &&
+          MatchedOrder.arrange(
+            plan.trials,
+            plan.cases,
+            plan.profile.agent.model,
+            seed,
+          ).every((trial, index) => trial.id === plan.trials[index]?.id) &&
+          plan.trials.length % 2 === 0 &&
+          plan.trials.every((trial, index) => {
+            const adjacent = plan.trials[index ^ 1];
+            return (
+              adjacent?.case === trial.case &&
+              adjacent.repetition === trial.repetition &&
+              adjacent.variant !== trial.variant
+            );
+          }),
+        "MATCHED_ASSIGNMENT_MISMATCH",
+        "Matched arms must be adjacent and follow the frozen block assignment",
+      );
+    }
+    if (plan.experiment.study && !plan.stageOrigin) {
+      const { window, familyWeights } = plan.experiment.study;
+      const families = new Set(
+        plan.cases.map(({ definition }) => definition.family),
+      );
+      this.#check(
+        plan.ordering === "matched" &&
+          Date.parse(window.starts) < Date.parse(window.ends) &&
+          (!familyWeights ||
+            (Object.keys(familyWeights).length === families.size &&
+              Object.keys(familyWeights).every((family) =>
+                families.has(family),
+              ))),
+        "STUDY_DESIGN_MISMATCH",
+        "The frozen study requires matched assignment, an ordered time window and weights for its selected families",
+      );
+      for (const { definition } of plan.datasets)
+        DatasetIndependence.validate(
+          definition,
+          plan.cases.filter((entry) =>
+            definition.cases.includes(entry.definition.id),
+          ),
+        );
+    }
+    if (plan.semantic) SemanticAdmission.validate(plan, plan.semantic);
     return new ExperimentPlan(plan);
+  }
+
+  public withSemantic(semantic: SemanticPolicy): ExperimentPlan {
+    SemanticAdmission.requireProtocol(semantic);
+    const { digest, ...body } = this.#plan;
+    const qualified = ExperimentPlan.create({ ...body, semantic });
+    return qualified.data.digest === digest ? this : qualified;
   }
 
   public get data(): Plan {

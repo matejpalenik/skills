@@ -15,8 +15,10 @@ import type {
   PlannedTrial,
   ResolvedCase,
 } from "../../experiment/domain/plan.schema.js";
+import { SemanticRun } from "../../grading/application/semantic-assessments.js";
+import type { SemanticAssessments } from "../../grading/application/semantic-assessments.js";
 import { TrialAssessment } from "../../grading/domain/assessment.js";
-import type { GradingEngine } from "../../grading/application/grading-engine.js";
+import { GradingEngine } from "../../grading/application/grading-engine.js";
 import { Reporting } from "../../reporting/application/reporting.js";
 import { RunReport } from "../../reporting/domain/run-report.js";
 import type { Summary } from "../../reporting/domain/run-report.js";
@@ -67,6 +69,7 @@ interface ExecutionContext {
   readonly budget: BudgetAdmission;
   readonly grades: Permits;
   readonly environment: Environment;
+  readonly semantic: SemanticRun | null;
 }
 
 interface RunOutput {
@@ -100,17 +103,20 @@ export class Coordinator {
   readonly #workspaces: WorkspaceManager;
   readonly #grading: GradingEngine;
   readonly #redactor: SecretRedaction;
+  readonly #semantic: SemanticAssessments | undefined;
 
   public constructor(
     agents: AgentRunner,
     workspaces: WorkspaceManager,
     grading: GradingEngine,
     redactor: SecretRedaction,
+    semantic?: SemanticAssessments,
   ) {
     this.#agents = agents;
     this.#workspaces = workspaces;
     this.#grading = grading;
     this.#redactor = redactor;
+    this.#semantic = semantic;
   }
 
   public async run(
@@ -136,12 +142,7 @@ export class Coordinator {
     );
     const release = await artifacts.claim(false);
     try {
-      return await this.#execute(
-        manifest,
-        resolved.data,
-        artifacts,
-        options.signal,
-      );
+      return await this.#execute(manifest, resolved.data, artifacts, options);
     } finally {
       await release();
     }
@@ -154,6 +155,7 @@ export class Coordinator {
     previous?: Manifest,
   ): Promise<{ manifest: Manifest; artifacts: RunRecords }> {
     const plan = resolved.data;
+    if (!plan.longitudinal) await this.#authorizeSemantic(plan, options.live);
     const environment = await this.#agents.inspect(
       plan,
       options.live,
@@ -195,7 +197,9 @@ export class Coordinator {
         datasets: plan.datasets.map(({ digest }) => digest),
         cases: plan.cases.map(({ digest }) => digest),
         skills: plan.skills.map(({ digest }) => digest),
-        settings: CanonicalJson.digest(plan.profile),
+        settings: CanonicalJson.digest(
+          plan.semantic ? [plan.profile, plan.semantic] : plan.profile,
+        ),
       },
       sourceRun: previous?.run ?? null,
       created: this.#now(),
@@ -230,6 +234,7 @@ export class Coordinator {
     try {
       const plan = (await artifact.plan()).data;
       await artifact.seals();
+      await this.#authorizeSemantic(plan, options.live);
       let previous = await artifact.manifest();
       if (previous.status === "completed")
         throw new EvaluationFault(
@@ -268,7 +273,7 @@ export class Coordinator {
         };
         await artifact.write("manifest.json", previous, true);
       }
-      return await this.#execute(previous, plan, artifact, options.signal);
+      return await this.#execute(previous, plan, artifact, options);
     } finally {
       await release();
     }
@@ -278,7 +283,7 @@ export class Coordinator {
     const finalized = await artifact.finalization();
     if (!finalized) return;
     const sealed = new Set(finalized.records);
-    const directories = ["budget"];
+    const directories = plan.semantic ? ["budget", "semantic"] : ["budget"];
     for (const { id } of plan.trials) {
       const base = "trials/" + id;
       if (
@@ -305,12 +310,26 @@ export class Coordinator {
     }
   }
 
+  async #authorizeSemantic(plan: Plan, live: boolean): Promise<void> {
+    if (!plan.semantic) return;
+    if (!this.#semantic)
+      throw new EvaluationFault(
+        "configuration",
+        "SEMANTIC_JUDGE_UNAVAILABLE",
+        "Semantic execution requires an evaluator service",
+      );
+    await this.#semantic.authorizePolicy(plan, plan.semantic, live);
+  }
+
   async #execute(
     previous: Manifest,
     plan: Plan,
     artifacts: RunRecords,
-    signal: AbortSignal,
+    options: ExecutionOptions,
   ): Promise<RunOutput> {
+    const { signal, live } = options;
+    const semantic =
+      (await this.#semantic?.open(artifacts, plan, live)) ?? null;
     Lifecycle.run(previous.status, "running");
     const started: Manifest = {
       ...previous,
@@ -339,6 +358,7 @@ export class Coordinator {
       budget,
       grades: new Permits(plan.profile.limit.graderConcurrency),
       environment: started.environment,
+      semantic,
     };
     const results = new Map<string, TrialResult>();
     const pending: PlannedTrial[] = [];
@@ -348,8 +368,15 @@ export class Coordinator {
       for (const trial of plan.trials) {
         await this.#recoverAttempts(context, trial);
         const existing = await artifacts.result(trial);
-        if (existing) results.set(trial.id, existing);
-        else pending.push(trial);
+        if (existing) {
+          if (semantic)
+            await semantic.verifyTrial(
+              trial,
+              await artifacts.attempts(trial),
+              existing,
+            );
+          results.set(trial.id, existing);
+        } else pending.push(trial);
       }
       for (const file of (await artifacts.files("budget")).filter((entry) =>
         entry.endsWith(".started.json"),
@@ -448,6 +475,18 @@ export class Coordinator {
       results.set(trial.id, outcome);
     }
     budget.releaseUnused();
+    if (plan.semantic) {
+      const replay = await SemanticRun.load(artifacts, plan, plan.semantic);
+      for (const trial of plan.trials) {
+        const result = results.get(trial.id);
+        if (result)
+          await replay.verifyTrial(
+            trial,
+            await artifacts.attempts(trial),
+            result,
+          );
+      }
+    }
     Lifecycle.run("running", "finalizing");
     await artifacts.write(
       "manifest.json",
@@ -457,9 +496,17 @@ export class Coordinator {
     const budgetFailure = [...results.values()].some(
       (result) =>
         result.status === "budget-exhausted" ||
-        result.grades.some((grade) => grade.failure?.category === "budget"),
+        result.grades.some(
+          (grade) =>
+            grade.failure?.category === "budget" &&
+            (!grade.semantic || grade.required),
+        ),
     );
-    if (budgetFailure || budget.status.overshoot > 0)
+    if (
+      budgetFailure ||
+      budget.status.overshoot > 0 ||
+      (semantic?.usage.overshootUsdMicros ?? 0) > 0
+    )
       failure ??= {
         category: "budget",
         code: "RUN_BUDGET_EXHAUSTED",
@@ -483,6 +530,7 @@ export class Coordinator {
       finalized,
       results,
       budget.status,
+      semantic?.usage,
     );
     const attemptNumbers = new Map<string, number>();
     const records = ["plan.json"];
@@ -527,6 +575,12 @@ export class Coordinator {
     records.push(
       ...(await artifacts.files("budget")).map((name) => "budget/" + name),
     );
+    if (semantic)
+      records.push(
+        ...(await artifacts.files("semantic")).map(
+          (name) => "semantic/" + name,
+        ),
+      );
     const integrity = await artifacts.seal(terminal, plan.digest, records);
     await artifacts.write("manifest.json", { ...finalized, integrity }, true);
     await artifacts.log({
@@ -877,7 +931,7 @@ export class Coordinator {
       entry.definition.graders.map((grader) =>
         context.grades.use(async () => {
           const judge =
-            grader.kind === "rubric" &&
+            GradingEngine.legacyJudgeEligible(grader) &&
             profile.judge.mode === "promptfoo" &&
             !context.signal.aborted;
           const reservation = judge
@@ -919,10 +973,21 @@ export class Coordinator {
         }),
       ),
     );
-    const grades = assessed.map((result) => {
+    let grades = assessed.map((result) => {
       if (result.status === "rejected") throw result.reason;
       return result.value;
     });
+    const captured = attempts.at(-1);
+    if (context.semantic && captured && !context.signal.aborted)
+      grades = await context.semantic.apply(
+        trial,
+        0,
+        captured,
+        entry.fixture,
+        grades,
+        context.dispatch,
+        (dispatch) => context.grades.use(dispatch),
+      );
     if (context.signal.aborted)
       return this.#terminal(context, trial, "cancelled", null, attempts);
     const verdict = TrialAssessment.verdict("succeeded", grades);
@@ -955,7 +1020,13 @@ export class Coordinator {
         attempts.map(({ value }) => value.agent.usage),
       ),
       gradeUsage: ResourceUsage.total(
-        grades.flatMap((grade) => (grade.judge ? [grade.judge.usage] : [])),
+        grades.flatMap(({ judge, semantic }) =>
+          judge
+            ? [judge.usage]
+            : semantic?.requests.length
+              ? [semantic.usage]
+              : [],
+        ),
       ),
     };
   }

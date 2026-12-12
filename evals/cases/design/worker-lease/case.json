@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "design.worker-lease",
-  "version": 2,
+  "version": 3,
   "title": "Design fencing for recovered background jobs",
   "description": "Design fencing for recovered background jobs.",
   "objective": "The artifact answers the required decisions and preserves their semantic constraints.",
@@ -34,7 +34,7 @@
   "graders": [
     {
       "id": "structured-outcome",
-      "version": 1,
+      "version": 2,
       "kind": "json",
       "dimension": "outcome",
       "required": true,

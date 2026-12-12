@@ -3,6 +3,7 @@ import { Ajv } from "ajv";
 import { z } from "zod";
 import { CanonicalJson } from "../../../shared/canonical.js";
 import { EvaluationFault } from "../../../shared/fault.js";
+import { SemanticJudgment } from "../domain/semantic-judgment.js";
 import { SafeFiles } from "../../../shared/safe-files.js";
 import type {
   GraderDefinition,
@@ -36,6 +37,10 @@ export class GradingEngine {
     this.#judge = judge;
   }
 
+  public static legacyJudgeEligible(grader: GraderDefinition): boolean {
+    return grader.kind === "rubric" && !grader.required;
+  }
+
   public static evidence(
     attempt: Pick<Attempt, "snapshot">,
     paths: readonly string[],
@@ -50,6 +55,27 @@ export class GradingEngine {
       const content = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       return [{ ref: "file/" + path, content }];
     });
+  }
+
+  public static reviewEvidence(
+    attempt: Attempt,
+    grader: Pick<GraderDefinition, "evidence"> & {
+      readonly paths: readonly string[];
+    },
+    supportingPaths: readonly string[],
+  ) {
+    const required = this.evidence(attempt, grader.paths);
+    const available = this.references(attempt);
+    const supporting = this.evidence(
+      attempt,
+      supportingPaths.filter((path) => !grader.paths.includes(path)),
+    );
+    return {
+      complete:
+        required.length === grader.paths.length &&
+        grader.evidence.every((ref) => available.has(ref)),
+      files: [...required, ...supporting],
+    };
   }
 
   public static references(attempt: Attempt): Set<string> {
@@ -128,7 +154,7 @@ export class GradingEngine {
             evidence: evidence.map((item) => item.ref),
           };
         }
-        if (grader.kind === "human" || !judgeAllowed) {
+        if (!GradingEngine.legacyJudgeEligible(grader) || !judgeAllowed) {
           return {
             ...base,
             verdict: "insufficient",
@@ -136,7 +162,9 @@ export class GradingEngine {
             rationale:
               grader.kind === "human"
                 ? "Human assessment pending"
-                : "Independent model grading unavailable",
+                : grader.required
+                  ? "Mandatory rubric requires qualified panel agreement or an authorized human review"
+                  : "Independent model grading unavailable",
             evidence: evidence.map((item) => item.ref),
           };
         }
@@ -341,6 +369,12 @@ export class GradingEngine {
               event.details["skill"] === grader.skill) &&
             (grader.tool === undefined ||
               event.details["type"] === grader.tool) &&
+            (!grader.completedTests ||
+              GradingEngine.#completedTests(
+                command,
+                event.details["exit_code"],
+                event.details["aggregated_output"],
+              )) &&
             (commands.length === 0 ||
               (typeof command === "string" &&
                 commands.some((pattern) => command.includes(pattern))))
@@ -402,7 +436,7 @@ export class GradingEngine {
         rationale: "Workspace snapshot missing",
         evidence: [],
       };
-    const resource = grader.kind === "command" ? grader.resources : undefined;
+    const resource = grader.resources;
     const resources = context.entry.privateFiles.find(
       ({ path }) => path === resource,
     );
@@ -509,5 +543,30 @@ export class GradingEngine {
           evidence,
         }
       : { verdict: "pass", score: 1, rationale: grader.expected, evidence };
+  }
+
+  static #completedTests(
+    command: unknown,
+    exit: unknown,
+    output: unknown,
+  ): boolean {
+    if (typeof command !== "string" || exit !== 0 || typeof output !== "string")
+      return false;
+    const direct = SemanticJudgment.directCommand(command);
+    const tokens = direct.split(/\s+/u);
+    return (
+      /^(?:\/[\w./+-]+\/)?node$/u.test(tokens[0] ?? "") &&
+      tokens.every((token) => /^[\w./@=,+-]+$/u.test(token)) &&
+      (tokens.includes("--test") ||
+        tokens
+          .slice(1)
+          .some((token) =>
+            /^(?:@project\/|\.\/)?tests?\/[\w./-]+\.(?:test|spec)\.[cm]?js$/u.test(
+              token,
+            ),
+          )) &&
+      /^(?:#|ℹ) pass [1-9]\d*[ \t]*$/mu.test(output) &&
+      /^(?:#|ℹ) fail 0[ \t]*$/mu.test(output)
+    );
   }
 }

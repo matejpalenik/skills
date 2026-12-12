@@ -1,0 +1,9 @@
+{
+  "canonicalReportMatch": true,
+  "attemptedStages": 23,
+  "outcomes": {
+    "passed": 4,
+    "engineering-failure": 1,
+    "pending": 3
+  }
+}

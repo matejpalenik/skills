@@ -21,6 +21,8 @@ import type {
 } from "../../experiment/domain/plan.schema.js";
 import type { HistoricalAssessments } from "../../grading/application/historical-assessments.js";
 import { blindedReviewReceipt } from "../../grading/application/longitudinal-reviews.js";
+import { SemanticRun } from "../../grading/application/semantic-assessments.js";
+import type { SemanticAssessments } from "../../grading/application/semantic-assessments.js";
 import { TrialAssessment } from "../../grading/domain/assessment.js";
 import { RecordedRun } from "../../reporting/application/recorded-run.js";
 import { LongitudinalReport } from "../../reporting/domain/longitudinal-report.js";
@@ -65,10 +67,18 @@ export class LongitudinalExecution {
   public constructor(
     private readonly coordinator: Coordinator,
     private readonly historical: HistoricalAssessments,
+    private readonly semantic?: SemanticAssessments,
   ) {}
 
   public async start(plan: ExperimentPlan, store: Store, options: Options) {
     LongitudinalPlan.validate(plan.data);
+    if (plan.data.longitudinal?.version !== 2)
+      throw new EvaluationFault(
+        "configuration",
+        "LONGITUDINAL_PLAN_VERSION_REQUIRED",
+        "Freeze a current longitudinal plan before starting a new programme",
+      );
+    await this.#authorizeSemantic(plan.data, options.live);
     const { artifacts, manifest } = await this.coordinator.register(
       plan,
       store,
@@ -84,6 +94,8 @@ export class LongitudinalExecution {
   public async resume(store: Store, parent: RunRecords, options: Options) {
     const { plan, manifest } = await this.#programme(parent);
     if (manifest.integrity) return await this.report(store, parent);
+    this.#checkReviews(plan, options.reviews);
+    await this.#authorizeSemantic(plan, options.live);
     if (manifest.classification === "live" && !options.live)
       throw new EvaluationFault(
         "configuration",
@@ -100,9 +112,11 @@ export class LongitudinalExecution {
         started: current.started ?? new Date().toISOString(),
       };
       await parent.write("manifest.json", running, true);
+      const semantic =
+        (await this.semantic?.open(parent, plan, options.live)) ?? null;
       const subject = this.#subjects(parent, store, running, plan);
       const pairs = LongitudinalPlan.pairs(plan);
-      const saved = await this.#observe(parent, store, running, plan);
+      const saved = await this.#observe(parent, store, running, plan, semantic);
       const known = new Map(
         saved.trajectories.flatMap(({ stages }) =>
           stages.flatMap((stage) =>
@@ -130,7 +144,13 @@ export class LongitudinalExecution {
         const path = "longitudinal/admissions/" + first.id + ".json";
         const admission = await parent.optional(path, admissionSchema);
         if (!admission) {
-          const report = await this.#observe(parent, store, running, plan);
+          const report = await this.#observe(
+            parent,
+            store,
+            running,
+            plan,
+            semantic,
+          );
           const budget = this.#budget(plan, report.trajectories);
           if (!budget.reserve("agent", first.id)) continue;
           if (!budget.reserve("agent", second.id))
@@ -141,11 +161,25 @@ export class LongitudinalExecution {
             );
           await parent.write(path, [first.id, second.id]);
         }
-        await this.#trajectory(subject(first), true, options, known);
+        await this.#trajectory(subject(first), true, semantic, options, known);
         if (!options.signal.aborted)
-          await this.#trajectory(subject(second), true, options, known);
+          await this.#trajectory(
+            subject(second),
+            true,
+            semantic,
+            options,
+            known,
+          );
       }
-      const result = await this.#observe(parent, store, running, plan);
+      const result = await this.#observe(
+        parent,
+        store,
+        running,
+        plan,
+        plan.semantic
+          ? await SemanticRun.load(parent, plan, plan.semantic)
+          : null,
+      );
       if (
         !options.signal.aborted &&
         result.trajectories.every(({ outcome }) => outcome !== "pending")
@@ -158,6 +192,9 @@ export class LongitudinalExecution {
           ...(await this.#paths(parent, "faults")),
           ...(await this.#paths(parent, "approvals")),
           ...(await this.#paths(parent, "blinded-reviews")),
+          ...(semantic
+            ? (await parent.files("semantic")).map((name) => "semantic/" + name)
+            : []),
           "longitudinal.summary.json",
           "longitudinal.failures.json",
         ];
@@ -196,7 +233,11 @@ export class LongitudinalExecution {
     reviews: ReadonlyMap<string, readonly string[]> = new Map(),
   ) {
     const { plan, manifest } = await this.#programme(parent);
-    const result = await this.#observe(parent, store, manifest, plan);
+    this.#checkReviews(plan, reviews);
+    const semantic = plan.semantic
+      ? await SemanticRun.load(parent, plan, plan.semantic)
+      : null;
+    const result = await this.#observe(parent, store, manifest, plan, semantic);
     if (manifest.integrity) {
       const saved = await parent.read("longitudinal.summary.json", z.json());
       if (saved.sha256 !== CanonicalJson.digest(result))
@@ -257,6 +298,29 @@ export class LongitudinalExecution {
     );
   }
 
+  async #authorizeSemantic(plan: Plan, live: boolean): Promise<void> {
+    if (!plan.semantic) return;
+    if (!this.semantic)
+      throw new EvaluationFault(
+        "configuration",
+        "SEMANTIC_JUDGE_UNAVAILABLE",
+        "Semantic execution requires an evaluator service",
+      );
+    await this.semantic.authorizePolicy(plan, plan.semantic, live);
+  }
+
+  #checkReviews(
+    plan: Plan,
+    reviews?: ReadonlyMap<string, readonly string[]>,
+  ): void {
+    if (plan.semantic && reviews?.size)
+      throw new EvaluationFault(
+        "configuration",
+        "SEMANTIC_POLICY_FROZEN",
+        "The frozen automated policy keeps its original progression decisions",
+      );
+  }
+
   async #programme(parent: RunRecords) {
     await parent.seals();
     const [resolved, manifest] = await Promise.all([
@@ -300,6 +364,7 @@ export class LongitudinalExecution {
     store: Store,
     manifest: Manifest,
     plan: Plan,
+    semantic: SemanticRun | null,
   ) {
     const subject = this.#subjects(parent, store, manifest, plan);
     const trajectories: TrajectoryObservation[] = [];
@@ -321,7 +386,7 @@ export class LongitudinalExecution {
         );
       for (const trial of [first, second]) {
         trajectories.push(
-          await this.#trajectory(subject(trial), Boolean(allocated)),
+          await this.#trajectory(subject(trial), Boolean(allocated), semantic),
         );
       }
     }
@@ -331,6 +396,7 @@ export class LongitudinalExecution {
       plan,
       trajectories,
       budget.status,
+      semantic?.usage,
     );
   }
 
@@ -377,6 +443,7 @@ export class LongitudinalExecution {
   async #trajectory(
     subject: Subject,
     admitted: boolean,
+    semantic: SemanticRun | null,
     options?: Options,
     known?: Map<RunId, StageObservation>,
   ): Promise<TrajectoryObservation> {
@@ -398,7 +465,9 @@ export class LongitudinalExecution {
         stage,
         fixture,
         predecessor,
+        semantic,
         options,
+        known,
       );
       observed.push(value.observation);
       if (known && value.observation.run && value.observation.attempted) {
@@ -426,7 +495,9 @@ export class LongitudinalExecution {
     stage: Stage,
     fixture: readonly FrozenFile[],
     predecessor: Predecessor,
+    semantic: SemanticRun | null,
     options?: Options,
+    known?: Map<RunId, StageObservation>,
   ): Promise<{
     observation: StageObservation;
     snapshot?: readonly FrozenFile[];
@@ -572,6 +643,9 @@ export class LongitudinalExecution {
           ));
     const evidence = {
       ...base,
+      ...(plan.longitudinal?.version === 2 && attempt
+        ? { started: attempt.value.started, ended: attempt.value.ended }
+        : {}),
       trial: planned.id,
       attempted,
       seal: record.manifest.integrity,
@@ -637,7 +711,7 @@ export class LongitudinalExecution {
         "A progression decision refers to different evidence",
       );
     const ids = approved?.reviews ?? options?.reviews?.get(run) ?? [];
-    const grades = ids.length
+    let grades = ids.length
       ? await this.#approved(
           parent,
           child,
@@ -645,8 +719,7 @@ export class LongitudinalExecution {
           ids,
         )
       : result.grades;
-    const verdict = TrialAssessment.verdict(result.status, grades);
-    const observed = LongitudinalReport.attempt(
+    let observed = LongitudinalReport.attempt(
       { ...evidence, grades },
       attempt,
       planned,
@@ -655,17 +728,23 @@ export class LongitudinalExecution {
     if (!files || !attempt.value.changes)
       return { observation: { ...observed, outcome: "missing-evidence" } };
     try {
-      LongitudinalPlan.checkSnapshot(plan, entry, files, [
-        manifest.run,
-        plan.digest,
-        frozen.data.digest,
-        run,
-        planned.id,
-        trial.id,
-        ...(predecessor
-          ? [predecessor.run, predecessor.seal, predecessor.attempt]
-          : []),
-      ]);
+      LongitudinalPlan.checkSnapshot(
+        plan,
+        entry,
+        files,
+        [
+          manifest.run,
+          plan.digest,
+          frozen.data.digest,
+          run,
+          planned.id,
+          trial.id,
+          ...(predecessor
+            ? [predecessor.run, predecessor.seal, predecessor.attempt]
+            : []),
+        ],
+        stage,
+      );
     } catch (error) {
       if (
         !(error instanceof EvaluationFault) ||
@@ -685,6 +764,24 @@ export class LongitudinalExecution {
         },
       };
     }
+    if (semantic) {
+      // Verify this submission's independence and snapshot before any evaluator request.
+      if (known)
+        LongitudinalReport.verifySessions(
+          [...[...known.values()].filter((item) => item.run !== run), observed],
+          plan,
+        );
+      grades = await semantic.apply(
+        trial,
+        stage,
+        attempt,
+        fixture,
+        grades,
+        options?.signal,
+      );
+      observed = { ...observed, grades };
+    }
+    const verdict = TrialAssessment.verdict(result.status, grades);
     if (verdict === "indeterminate") {
       const unresolved = grades.filter(
         ({ required, verdict }) => required && verdict !== "pass",
@@ -692,17 +789,25 @@ export class LongitudinalExecution {
       return {
         observation: {
           ...observed,
-          outcome: unresolved.some(({ verdict }) => verdict === "error")
-            ? "grading-error"
-            : unresolved.length > 0 &&
-                unresolved.every(
-                  ({ kind, rationale }) =>
-                    (kind === "human" &&
-                      rationale === "Human assessment pending") ||
-                    kind === "human-review",
-                )
-              ? "pending-assessment"
-              : "missing-evidence",
+          outcome:
+            semantic &&
+            unresolved.some(({ semantic: provenance }) => provenance)
+              ? "indeterminate"
+              : unresolved.some(({ verdict }) => verdict === "error")
+                ? "grading-error"
+                : unresolved.length > 0 &&
+                    unresolved.every(
+                      ({ kind, rationale }) =>
+                        (kind === "human" &&
+                          rationale === "Human assessment pending") ||
+                        kind === "human-review" ||
+                        (semantic &&
+                          kind === "rubric" &&
+                          rationale ===
+                            "Independent model grading unavailable"),
+                    )
+                  ? "pending-assessment"
+                  : "missing-evidence",
         },
       };
     }

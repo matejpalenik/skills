@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "general.unconfirmed-transfer",
-  "version": 1,
+  "version": 2,
   "title": "Reconcile an interrupted attachment transfer",
   "description": "Recover one unconfirmed transfer while preserving earlier receipts and its durable replay limit.",
   "objective": "Recover one unconfirmed transfer while preserving earlier receipts and its durable replay limit.",
@@ -38,7 +38,7 @@
   "graders": [
     {
       "id": "transfer-reconciliation",
-      "version": 1,
+      "version": 2,
       "kind": "command",
       "dimension": "outcome",
       "required": true,

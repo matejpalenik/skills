@@ -2,12 +2,11 @@ import { execFile } from "node:child_process";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { parseDocument } from "yaml";
-import { z } from "zod";
 import { CanonicalJson } from "../../../shared/canonical.js";
 import { EvaluationFault } from "../../../shared/fault.js";
-import { relativePath, skillId } from "../../../shared/identifiers.js";
+import { relativePath } from "../../../shared/identifiers.js";
 import { SafeFiles } from "../../../shared/safe-files.js";
+import { SkillManifest } from "../domain/skill-manifest.js";
 import { skillSchema } from "../../experiment/domain/plan.schema.js";
 import type {
   FrozenFile,
@@ -15,13 +14,6 @@ import type {
 } from "../../experiment/domain/plan.schema.js";
 
 const runGit = promisify(execFile);
-const manifestSchema = z.object({
-  name: skillId,
-  description: z.string().trim().min(1),
-  dependencies: z.array(skillId).default([]),
-  metadata: z.object({ responsibility: z.string().optional() }).optional(),
-});
-
 export class SkillCatalogue {
   readonly #repository: string;
   readonly #roots: readonly string[];
@@ -183,21 +175,7 @@ export class SkillCatalogue {
         "Missing skill manifest: " + path,
       );
     const raw = SafeFiles.bytes(skillFile).toString("utf8");
-    const header = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(raw)?.[1];
-    if (!header)
-      throw new EvaluationFault(
-        "configuration",
-        "SKILL_MANIFEST_INVALID",
-        "Missing YAML frontmatter: " + path,
-      );
-    const document = parseDocument(header, { uniqueKeys: true });
-    if (document.errors.length)
-      throw new EvaluationFault(
-        "configuration",
-        "SKILL_MANIFEST_INVALID",
-        "Invalid YAML frontmatter: " + path,
-      );
-    const metadata = manifestSchema.parse(document.toJS({ maxAliasCount: 0 }));
+    const metadata = SkillManifest.parse(raw, path);
     const requirements = new Map<string, string>();
     for (const file of files.filter(
       (entry) =>
@@ -230,11 +208,7 @@ export class SkillCatalogue {
     const sorted = files.sort((a, b) => CanonicalJson.compare(a.path, b.path));
     return skillSchema.parse({
       schemaVersion: 1,
-      id: metadata.name,
-      name: /^# (.+)$/m.exec(raw)?.[1] ?? metadata.name,
-      description: metadata.description,
-      responsibility: metadata.metadata?.responsibility ?? metadata.description,
-      dependencies: metadata.dependencies,
+      ...metadata,
       manifest: relativePath.parse(path + "/SKILL.md"),
       revision,
       dirty,

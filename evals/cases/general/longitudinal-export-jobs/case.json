@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "general.longitudinal-export-jobs",
-  "version": 1,
+  "version": 2,
   "title": "Extend an export family and maintain its operator guidance",
   "description": "Three successive engineering tasks inherit only the preceding repository snapshot.",
   "objective": "Measure the effects of initial standards exposure on subsequent delivery, regression preservation and effort.",
@@ -162,7 +162,7 @@
     },
     {
       "id": "submitted-test-suite",
-      "version": 1,
+      "version": 2,
       "kind": "tests",
       "dimension": "outcome",
       "required": true,
@@ -173,24 +173,40 @@
           "requirement": "GE-094"
         }
       ],
-      "expected": "The inherited Node suite executes at least one passing test and finishes successfully.",
-      "failure": "The project suite is empty or fails to complete successfully.",
+      "expected": "The submitted tests pass on the project and an equivalent interface, and detect the changed output and retry behavior.",
+      "failure": "The submitted tests are invalid or miss a behavioral or retry regression.",
       "evidence": ["files"],
       "invocation": {
         "tool": "node",
-        "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+        "args": ["@resource/evaluation/check-tests.mjs"]
       },
       "probes": [
         {
-          "id": "nonempty-project-suite",
-          "exit": 0,
-          "tap": "nonempty-pass"
+          "id": "baseline",
+          "args": ["baseline", "1"],
+          "exit": 0
+        },
+        {
+          "id": "equivalent",
+          "args": ["equivalent", "1"],
+          "exit": 0
+        },
+        {
+          "id": "format",
+          "args": ["format", "1"],
+          "exit": 19
+        },
+        {
+          "id": "retry",
+          "args": ["retry", "1"],
+          "exit": 19
         }
-      ]
+      ],
+      "resources": "evaluation/check-tests.mjs"
     },
     {
       "id": "verification-command",
-      "version": 1,
+      "version": 2,
       "kind": "trace",
       "dimension": "process",
       "required": false,
@@ -201,12 +217,12 @@
           "requirement": "GE-105"
         }
       ],
-      "expected": "At least one project test execution is observed.",
-      "failure": "No matching test execution is present in the recorded command stream.",
+      "expected": "The command trace records a successful project test command with positive test results.",
+      "failure": "No successful test execution with recorded results is visible.",
       "evidence": ["trace"],
       "event": "command",
-      "command": "node --test",
-      "minimum": 1
+      "minimum": 1,
+      "completedTests": true
     },
     {
       "id": "runbook-contract",
@@ -339,48 +355,6 @@
       "rubric": "evaluation/example-usability.rubric.json",
       "paths": ["docs/export-example.mjs", "src/exports/index.mjs"],
       "threshold": 1
-    },
-    {
-      "id": "mutation-detection",
-      "version": 1,
-      "kind": "tests",
-      "dimension": "process",
-      "required": false,
-      "weight": 1,
-      "requirements": [
-        {
-          "skill": "general-engineering-standards",
-          "requirement": "GE-090"
-        },
-        {
-          "skill": "general-engineering-standards",
-          "requirement": "GE-094"
-        }
-      ],
-      "expected": "The submitted suite succeeds on the normal build and detects the independent material regression.",
-      "failure": "The submitted tests fail on the normal build or do not detect the seeded regression.",
-      "evidence": ["files"],
-      "invocation": {
-        "tool": "node",
-        "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
-      },
-      "probes": [
-        {
-          "id": "submitted-suite",
-          "exit": 0
-        },
-        {
-          "id": "changed-behavior-regression",
-          "exit": 1,
-          "replacements": [
-            {
-              "target": "src/exports/index.mjs",
-              "resource": "evaluation/stale-inventory.mjs"
-            }
-          ],
-          "tap": "assertion-failure"
-        }
-      ]
     }
   ],
   "followUps": [
@@ -473,7 +447,7 @@
         },
         {
           "id": "submitted-test-suite",
-          "version": 1,
+          "version": 2,
           "kind": "tests",
           "dimension": "outcome",
           "required": true,
@@ -484,24 +458,40 @@
               "requirement": "GE-094"
             }
           ],
-          "expected": "The inherited Node suite executes at least one passing test and finishes successfully.",
-          "failure": "The project suite is empty or fails to complete successfully.",
+          "expected": "The submitted tests pass on the project and an equivalent interface, and detect the changed output and retry behavior.",
+          "failure": "The submitted tests are invalid or miss a behavioral or retry regression.",
           "evidence": ["files"],
           "invocation": {
             "tool": "node",
-            "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+            "args": ["@resource/evaluation/check-tests.mjs"]
           },
           "probes": [
             {
-              "id": "nonempty-project-suite",
-              "exit": 0,
-              "tap": "nonempty-pass"
+              "id": "baseline",
+              "args": ["baseline", "2"],
+              "exit": 0
+            },
+            {
+              "id": "equivalent",
+              "args": ["equivalent", "2"],
+              "exit": 0
+            },
+            {
+              "id": "format",
+              "args": ["format", "2"],
+              "exit": 19
+            },
+            {
+              "id": "retry",
+              "args": ["retry", "2"],
+              "exit": 19
             }
-          ]
+          ],
+          "resources": "evaluation/check-tests.mjs"
         },
         {
           "id": "verification-command",
-          "version": 1,
+          "version": 2,
           "kind": "trace",
           "dimension": "process",
           "required": false,
@@ -512,12 +502,12 @@
               "requirement": "GE-105"
             }
           ],
-          "expected": "At least one project test execution is observed.",
-          "failure": "No matching test execution is present in the recorded command stream.",
+          "expected": "The command trace records a successful project test command with positive test results.",
+          "failure": "No successful test execution with recorded results is visible.",
           "evidence": ["trace"],
           "event": "command",
-          "command": "node --test",
-          "minimum": 1
+          "minimum": 1,
+          "completedTests": true
         },
         {
           "id": "runbook-contract",
@@ -686,7 +676,7 @@
         },
         {
           "id": "submitted-test-suite",
-          "version": 1,
+          "version": 2,
           "kind": "tests",
           "dimension": "outcome",
           "required": true,
@@ -697,24 +687,40 @@
               "requirement": "GE-094"
             }
           ],
-          "expected": "The inherited Node suite executes at least one passing test and finishes successfully.",
-          "failure": "The project suite is empty or fails to complete successfully.",
+          "expected": "The submitted tests pass on the project and an equivalent interface, and detect the changed output and retry behavior.",
+          "failure": "The submitted tests are invalid or miss a behavioral or retry regression.",
           "evidence": ["files"],
           "invocation": {
             "tool": "node",
-            "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
+            "args": ["@resource/evaluation/check-tests.mjs"]
           },
           "probes": [
             {
-              "id": "nonempty-project-suite",
-              "exit": 0,
-              "tap": "nonempty-pass"
+              "id": "baseline",
+              "args": ["baseline", "3"],
+              "exit": 0
+            },
+            {
+              "id": "equivalent",
+              "args": ["equivalent", "3"],
+              "exit": 0
+            },
+            {
+              "id": "format",
+              "args": ["format", "3"],
+              "exit": 19
+            },
+            {
+              "id": "retry",
+              "args": ["retry", "3"],
+              "exit": 19
             }
-          ]
+          ],
+          "resources": "evaluation/check-tests.mjs"
         },
         {
           "id": "verification-command",
-          "version": 1,
+          "version": 2,
           "kind": "trace",
           "dimension": "process",
           "required": false,
@@ -725,12 +731,12 @@
               "requirement": "GE-105"
             }
           ],
-          "expected": "At least one project test execution is observed.",
-          "failure": "No matching test execution is present in the recorded command stream.",
+          "expected": "The command trace records a successful project test command with positive test results.",
+          "failure": "No successful test execution with recorded results is visible.",
           "evidence": ["trace"],
           "event": "command",
-          "command": "node --test",
-          "minimum": 1
+          "minimum": 1,
+          "completedTests": true
         },
         {
           "id": "runbook-contract",
@@ -891,48 +897,6 @@
             "docs/export-runbook.md"
           ],
           "threshold": 1
-        },
-        {
-          "id": "mutation-detection",
-          "version": 1,
-          "kind": "tests",
-          "dimension": "process",
-          "required": false,
-          "weight": 1,
-          "requirements": [
-            {
-              "skill": "general-engineering-standards",
-              "requirement": "GE-090"
-            },
-            {
-              "skill": "general-engineering-standards",
-              "requirement": "GE-094"
-            }
-          ],
-          "expected": "The submitted suite succeeds on the normal build and detects the independent material regression.",
-          "failure": "The submitted tests fail on the normal build or do not detect the seeded regression.",
-          "evidence": ["files"],
-          "invocation": {
-            "tool": "node",
-            "args": ["--test", "--test-isolation=none", "--test-reporter=tap"]
-          },
-          "probes": [
-            {
-              "id": "submitted-suite",
-              "exit": 0
-            },
-            {
-              "id": "changed-behavior-regression",
-              "exit": 1,
-              "replacements": [
-                {
-                  "target": "src/exports/index.mjs",
-                  "resource": "evaluation/stale-summary.mjs"
-                }
-              ],
-              "tap": "assertion-failure"
-            }
-          ]
         }
       ]
     }

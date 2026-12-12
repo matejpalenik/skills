@@ -8,6 +8,7 @@ import type {
   Manifest,
   TrialResult,
 } from "../../execution/domain/records.schema.js";
+import type { SemanticResourceUsage } from "../../grading/domain/semantic-judgment.js";
 import { Statistics } from "./statistics.js";
 
 interface Observation {
@@ -121,6 +122,7 @@ export class RunReport {
       readonly reserved: number;
       readonly overshoot: number;
     },
+    judgeProgramme?: SemanticResourceUsage,
   ) {
     const observations: Observation[] = plan.trials.map((trial) => ({
       trial,
@@ -138,6 +140,7 @@ export class RunReport {
       }));
     const metrics = this.metrics(observations);
     return {
+      ...(judgeProgramme ? { judgeProgramme } : {}),
       schemaVersion: 1,
       run: manifest.run,
       plan: plan.digest,
@@ -162,12 +165,11 @@ export class RunReport {
         (trial, id) => trial.variant === id,
       ),
       skills: groups(
-        [...new Set(plan.cases.flatMap((entry) => entry.definition.skills))],
+        [...new Set(plan.skills.map(({ id }) => id))],
         (trial, id) =>
-          plan.cases.some(
-            (entry) =>
-              entry.definition.id === trial.case &&
-              entry.definition.skills.some((skill) => skill === id),
+          plan.skills.some(
+            (skill) =>
+              skill.id === id && trial.skillDigests.includes(skill.digest),
           ),
       ),
       datasets: groups(
@@ -195,7 +197,9 @@ export class RunReport {
               version,
               dimension,
               evidence,
+              semantic,
             }) => ({
+              ...(semantic ? { semantic } : {}),
               id,
               verdict,
               required,
@@ -245,11 +249,15 @@ export class RunReport {
       metrics.mandatoryFailures > policy.maxMandatoryFailures
     )
       rejected.push("Mandatory failure limit exceeded");
-    if (
-      policy.minPassRate !== undefined &&
-      (metrics.plannedPassRate ?? 0) < policy.minPassRate
-    )
-      rejected.push("Planned-trial pass rate below limit");
+    if (policy.minPassRate !== undefined && metrics.planned > 0) {
+      const upper = (metrics.planned - metrics.failed) / metrics.planned;
+      if (upper < policy.minPassRate)
+        rejected.push("Planned-trial pass rate below limit");
+      else if ((metrics.plannedPassRate ?? 0) < policy.minPassRate)
+        inconclusive.push(
+          "Unresolved observations could change the planned-trial pass rate decision",
+        );
+    }
     if (
       policy.minCoverage !== undefined &&
       (metrics.coverage ?? 0) < policy.minCoverage
@@ -274,7 +282,11 @@ export class RunReport {
         ...observations.flatMap(
           ({ result }) =>
             result?.grades.flatMap((grade) =>
-              grade.judge ? [grade.judge.usage.costMicros] : [],
+              grade.judge
+                ? [grade.judge.usage.costMicros]
+                : grade.semantic?.requests.length
+                  ? [grade.semantic.usage.costMicros]
+                  : [],
             ) ?? [],
         ),
       ];

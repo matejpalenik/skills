@@ -12,6 +12,7 @@ import {
   trialId,
 } from "../../../shared/identifiers.js";
 import { dimension, eventKind } from "../../catalogue/domain/case.schema.js";
+import { judgeOutputSchema } from "../../grading/domain/semantic-protocol.js";
 import { fileSchema } from "../../experiment/domain/plan.schema.js";
 
 export const executionStatus = z.enum([
@@ -157,6 +158,24 @@ export const attemptSchema = z.strictObject({
   changes: z.array(changeSchema).nullable(),
   evidenceError: failureSchema.nullable(),
 });
+export const semanticProvenanceSchema = z.strictObject({
+  source: z.enum(["model", "automated-policy"]),
+  policy: digest,
+  rubricVersion: positive,
+  evidenceDigest: digest,
+  requests: z.array(digest),
+  resolution: z.enum([
+    "single",
+    "agreement",
+    "adjudicated",
+    "indeterminate",
+    "budget-exhausted",
+    "evidence-incomplete",
+    "evidence-withheld",
+    "input-limit",
+  ]),
+  usage: usageSchema,
+});
 export const gradeSchema = z.strictObject({
   schemaVersion,
   id: identifier,
@@ -180,6 +199,7 @@ export const gradeSchema = z.strictObject({
       redacted: z.boolean(),
     }),
   ),
+  semantic: semanticProvenanceSchema.optional(),
   judge: z
     .strictObject({
       requested: z.string(),
@@ -258,15 +278,6 @@ export const reviewSchema = z.strictObject({
   evidence: z.array(z.string()).min(1),
   assessed: timestamp,
 });
-export const judgeOutputSchema = z.strictObject({
-  criterion: identifier,
-  verdict: z.enum(["pass", "fail", "insufficient"]),
-  score: fraction.nullable(),
-  evidence: z.array(z.string()).min(1),
-  rationale: z.string().trim().min(1).max(3000),
-  insufficientEvidence: z.boolean(),
-});
-
 export type ExecutionStatus = z.output<typeof executionStatus>;
 export type TrialStage = z.output<typeof trialStage>;
 export type RunState = z.output<typeof runState>;
@@ -281,4 +292,5 @@ export type TrialResult = z.output<typeof resultSchema>;
 export type Environment = z.output<typeof environmentSchema>;
 export type Manifest = z.output<typeof manifestSchema>;
 export type HumanReview = z.output<typeof reviewSchema>;
+export { judgeOutputSchema };
 export type JudgeOutput = z.output<typeof judgeOutputSchema>;

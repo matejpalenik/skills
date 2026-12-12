@@ -13,7 +13,8 @@ import { z } from "zod";
 import { expect, it } from "vitest";
 import { Harness } from "../../src/bootstrap/harness.js";
 import { CanonicalJson } from "../../src/shared/canonical.js";
-import { runId } from "../../src/shared/identifiers.js";
+import { caseId, runId } from "../../src/shared/identifiers.js";
+import { DatasetIndependence } from "../../src/feature/catalogue/domain/dataset-independence.js";
 import { SafeFiles } from "../../src/shared/safe-files.js";
 import { SkillCatalogue } from "../../src/feature/catalogue/infrastructure/skill-catalogue.js";
 import { RequirementCoverage } from "../../src/feature/catalogue/domain/coverage.js";
@@ -26,6 +27,46 @@ const packagePath = new URL("../../", import.meta.url).pathname.replace(
   "",
 );
 const temp = async () => await mkdtemp(join(tmpdir(), "eeh-conformance-"));
+
+it("quarantines a renamed fixture and task across development and validation", async () => {
+  const harness = await Harness.open(packagePath);
+  const { data } = await harness.plan({
+    controlled: false,
+    overrides: {},
+    selection: { dataset: "offline" },
+  });
+  const source = data.cases[0]!;
+  const candidate = {
+    ...source,
+    definition: {
+      ...source.definition,
+      id: caseId.parse("fixture.renamed"),
+      family: "different-family",
+    },
+    task: "Perform the check below. " + source.task,
+    fixture: source.fixture.map((file) => ({
+      ...file,
+      path: "renamed/" + file.path,
+    })),
+  };
+  expect(() => DatasetIndependence.quarantine([source], [candidate])).toThrow(
+    expect.objectContaining({ code: "VALIDATION_OVERLAP" }),
+  );
+  expect(() =>
+    DatasetIndependence.quarantine(
+      [source],
+      [
+        {
+          ...candidate,
+          task: "Review type-safe database migration boundaries.",
+          fixture: [
+            SafeFiles.file("brief.md", Buffer.from("Different fixture")),
+          ],
+        },
+      ],
+    ),
+  ).not.toThrow();
+});
 
 it("preserves the original evaluation catalogue as new skills are discovered", async () => {
   const harness = await Harness.open(packagePath);

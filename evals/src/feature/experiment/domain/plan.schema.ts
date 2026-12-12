@@ -23,6 +23,8 @@ import {
   variantDefinition,
 } from "./profile.schema.js";
 
+import { semanticPolicySchema } from "./semantic-policy.schema.js";
+
 export const fileSchema = z.strictObject({
   path: relativePath,
   sha256: digest,
@@ -79,10 +81,11 @@ const planBody = z.strictObject({
   cases: z.array(resolvedCaseSchema).min(1),
   skills: z.array(skillSchema),
   trials: z.array(trialSchema).min(1),
-  ordering: z.enum(["stable", "seeded"]),
+  ordering: z.enum(["stable", "seeded", "matched"]),
+  semantic: semanticPolicySchema.optional(),
   longitudinal: z
     .strictObject({
-      version: z.literal(1),
+      version: z.union([z.literal(1), z.literal(2)]),
       advanceOn: z.literal("mandatory-pass"),
     })
     .optional(),
